@@ -30,6 +30,7 @@ interface ProductionOrderAttributes {
   notes: string | null;
   created_by: number | null;
   item_id?: string | null;
+  bom_id: number | null;
   readonly createdAt?: Date;
   readonly updatedAt?: Date;
 }
@@ -64,13 +65,19 @@ const ProductionOrder = sequelize.define('ProductionOrder', {
   },
   notes: { type: DataTypes.TEXT, allowNull: true },
   created_by: { type: DataTypes.INTEGER, allowNull: true, comment: 'FK → users.id (criador)' },
-  item_id: { type: DataTypes.UUID, allowNull: true, comment: 'FK → items.id (Fase 4.4 expand-contract)' }
+  item_id: { type: DataTypes.UUID, allowNull: true, comment: 'FK → items.id (Fase 4.4 expand-contract)' },
+  bom_id: {
+    type: DataTypes.INTEGER,
+    allowNull: true,
+    comment: 'FK → bill_of_materials.id. BOM (revisão) pinada na liberação da OP; conclusão explode esta BOM específica em vez da "ativa" no momento (ver migration 20260825-000053). NULL = histórico legado ou liberação sem BOM ativa encontrada.'
+  }
 }, {
   tableName: 'production_orders',
   underscored: true,
   timestamps: true,
   indexes: [
-    { fields: ['department_id'] }
+    { fields: ['department_id'] },
+    { fields: ['bom_id'] }
   ]
 });
 

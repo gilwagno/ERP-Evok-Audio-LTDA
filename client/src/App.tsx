@@ -336,20 +336,23 @@ export default function App() {
             />
           </Route>
 
+          <Route element={<ModuleRoute module="bom" />}>
+            <Route
+              path="/production/bom"
+              element={
+                <Suspense fallback={<PageFallback />}>
+                  <BomPage />
+                </Suspense>
+              }
+            />
+          </Route>
+
           <Route element={<ModuleRoute module="producao" />}>
             <Route
               path="/production"
               element={
                 <Suspense fallback={<PageFallback />}>
                   <ProductionOrdersPage />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/production/bom"
-              element={
-                <Suspense fallback={<PageFallback />}>
-                  <BomPage />
                 </Suspense>
               }
             />

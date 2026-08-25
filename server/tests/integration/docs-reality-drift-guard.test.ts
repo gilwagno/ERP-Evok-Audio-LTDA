@@ -30,12 +30,12 @@
  *
  * 1. Migration citada como NÃO aplicada/pendente numa linha VIVA de qualquer
  *    documento deve estar de fato ausente de `SequelizeMeta`.
- * 2. O número de migrations dos DOIS pontos de medição canônica
- *    (`docs/project-memory/product/ERP_SSOT.md` §1 e `docs/database/00-INDICE.md`) deve bater com
- *    `SequelizeMeta`. Esses dois pontos são, por decisão de 2026-08-11, os
- *    únicos lugares do projeto autorizados a carregar o número — todos os
- *    outros apontam para eles. Guardar dois pontos é barato; era a
- *    repetição do número em N documentos que produzia contagens divergentes.
+ * 2. O número de migrations do ponto de medição canônica
+ *    (`docs/database/00-INDICE.md`) deve bater com `SequelizeMeta`. Esse é,
+ *    desde a remoção da camada histórica de auditoria (`chore: clean
+ *    development audit artifacts`, que apagou o antigo segundo ponto em
+ *    `docs/project-memory/product/ERP_SSOT.md`), o único lugar do projeto
+ *    autorizado a carregar o número — todos os outros apontam para ele.
  *
  * Não tenta validar prosa ("tela pendente", "bloqueia o servidor") — juízo
  * humano não é grep.
@@ -129,7 +129,7 @@ function numeroCanonicoDeMigrations(relativo: string, ancora: RegExp): number {
   if (!encontrado) {
     throw new Error(
       `Marcador de medição canônica não encontrado em ${relativo} (regex ${ancora}).\n` +
-      'Os dois pontos canônicos são CLAUDE.md §1 e docs/database/00-INDICE.md.\n' +
+      'O ponto canônico é docs/database/00-INDICE.md.\n' +
       'Se o texto foi reescrito, restaure o marcador "medição canônica" — sem ele ' +
       'esta guarda para de conferir o número e ninguém percebe.',
     );
@@ -226,35 +226,19 @@ descreveIntegracao('drift entre documentação e banco', () => {
     });
   });
 
-  it('os dois pontos de medição canônica declaram o total real de migrations', () => {
+  it('o ponto de medição canônica declara o total real de migrations', () => {
     const total = aplicadas.length;
 
-    const declarados = [
-      {
-        documento: 'docs/project-memory/product/ERP_SSOT.md',
-        valor: numeroCanonicoDeMigrations(
-          'docs/project-memory/product/ERP_SSOT.md',
-          /MEDI[ÇC][ÃA]O CAN[ÔO]NICA[^:]*:\s*\*{0,2}(\d+)\*{0,2}\s*migrations/i,
-        ),
-      },
-      {
-        documento: 'docs/database/00-INDICE.md',
-        valor: numeroCanonicoDeMigrations(
-          'docs/database/00-INDICE.md',
-          /Medi[çc][ãa]o can[ôo]nica[\s\S]{0,600}?\|\s*Migrations aplicadas\s*\|\s*\*{0,2}(\d+)\*{0,2}\s*\|/i,
-        ),
-      },
-    ];
+    const documento = 'docs/database/00-INDICE.md';
+    const valor = numeroCanonicoDeMigrations(
+      documento,
+      /Medi[çc][ãa]o can[ôo]nica[\s\S]{0,600}?\|\s*Migrations aplicadas\s*\|\s*\*{0,2}(\d+)\*{0,2}\s*\|/i,
+    );
 
-    const divergentes = declarados.filter((d) => d.valor !== total);
-
-    if (divergentes.length > 0) {
-      const detalhe = divergentes
-        .map((d) => `  ${d.documento} declara ${d.valor}, SequelizeMeta tem ${total}`)
-        .join('\n');
+    if (valor !== total) {
       throw new Error(
-        `Medição canônica de migrations desatualizada:\n${detalhe}\n\n` +
-        'Quem aplica migration atualiza os DOIS pontos canônicos na mesma rodada. ' +
+        `Medição canônica de migrations desatualizada:\n  ${documento} declara ${valor}, SequelizeMeta tem ${total}\n\n` +
+        'Quem aplica migration atualiza este ponto canônico na mesma rodada. ' +
         'Nenhum outro documento deve repetir esse número — deve apontar para cá.',
       );
     }

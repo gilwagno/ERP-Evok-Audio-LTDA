@@ -85,7 +85,7 @@ class ChangeProductionOrderStatusUseCase extends UseCase<ChangeProductionOrderSt
       });
 
       if (input.status === 'released') {
-        await this.reserveMaterials(order, input.user_id, t);
+        await this.reserveMaterials(order, input.user_id, t, updateData);
         await this.materializeTrackingFromActiveRoute(order, t);
       }
 
@@ -409,16 +409,28 @@ class ChangeProductionOrderStatusUseCase extends UseCase<ChangeProductionOrderSt
       // estoque com custo ZERO, contaminando o custo medio de todo o resto
       // (gap G2 da auditoria da cadeia do produto). Concluir sem BOM ativa
       // passa a ser erro de negocio explicito.
+      //
+      // `order.bom_id` (migration 20260825-000053): se a liberacao pinou uma
+      // BOM, a conclusao explode ESSA revisao especifica — nao "a ativa
+      // agora" — para nao divergir da reserva feita na liberacao caso uma
+      // revisao nova tenha sido aprovada nesse meio-tempo. OPs liberadas
+      // antes desta migration (bom_id NULL) mantem o comportamento legado.
       let explosion: any = null;
       try {
-        explosion = await BomService.explodeBOM(order.product_id, producedQty, { includeCost: true });
+        explosion = await BomService.explodeBOM(order.product_id, producedQty, {
+          includeCost: true,
+          bomId: order.bom_id || undefined,
+        });
       } catch (bomError: any) {
         if (bomError.statusCode !== 404) throw bomError;
         throw new BusinessRuleError(
-          `Nao e possivel concluir a OP ${order.order_number}: o produto nao tem estrutura (BOM) ativa. `
-          + 'Sem ela o sistema nao sabe o que consumir nem quanto o produto custa — concluir assim faria o '
-          + 'produto acabado entrar em estoque com custo zero. Ative uma BOM para este produto e conclua novamente.',
-          { rule: 'G2', productId: order.product_id, orderNumber: order.order_number },
+          order.bom_id
+            ? `Nao e possivel concluir a OP ${order.order_number}: a BOM ID ${order.bom_id} pinada na liberacao nao foi encontrada. `
+              + 'Isso nao deveria acontecer sem edicao manual do banco — verifique se a BOM nao foi excluida.'
+            : `Nao e possivel concluir a OP ${order.order_number}: o produto nao tem estrutura (BOM) ativa. `
+              + 'Sem ela o sistema nao sabe o que consumir nem quanto o produto custa — concluir assim faria o '
+              + 'produto acabado entrar em estoque com custo zero. Ative uma BOM para este produto e conclua novamente.',
+          { rule: 'G2', productId: order.product_id, orderNumber: order.order_number, bomId: order.bom_id || undefined },
         );
       }
 
@@ -679,12 +691,21 @@ class ChangeProductionOrderStatusUseCase extends UseCase<ChangeProductionOrderSt
    * Reserva materiais da BOM ao liberar a OP, **vinculando cada reserva a
    * esta OP** (`production_order_reservations`, gap G3 — 2026-08-09).
    *
+   * Também **pina a BOM usada** em `updateData.bom_id` (migration
+   * `20260825-000053`, pesquisa `docs/producao/PESQUISA_BOM_REFERENCIAS.md`):
+   * sem isso, a conclusão da OP reexplode "a BOM ativa" na hora, que pode já
+   * ser uma revisão diferente da que foi reservada aqui — desvio silencioso
+   * de componentes/custo se alguém aprovar uma nova revisão da BOM enquanto
+   * a OP está em andamento. `completeOrder` deve explodir por este `bom_id`
+   * pinado, não pelo produto.
+   *
    * @param order - Ordem travada.
    * @param userId - Usuario executor.
    * @param transaction - Transacao ativa.
+   * @param updateData - Objeto persistido ao final da transicao; recebe `bom_id`.
    * @returns void
    */
-  private async reserveMaterials(order: any, userId: number, transaction: any): Promise<void> {
+  private async reserveMaterials(order: any, userId: number, transaction: any, updateData: Record<string, any>): Promise<void> {
     const availability = await BomService.checkAvailability(order.product_id, Number(order.quantity));
     if (!availability.available) {
       throw new BusinessRuleError(
@@ -699,6 +720,7 @@ class ChangeProductionOrderStatusUseCase extends UseCase<ChangeProductionOrderSt
     }
 
     const explosion = await BomService.explodeBOM(order.product_id, Number(order.quantity), { includeCost: false });
+    updateData.bom_id = explosion.bom_id;
     for (const component of explosion.components) {
       await InventoryService.reserve(component.component_id, component.quantity, userId, transaction, {
         productionOrderId: order.id,

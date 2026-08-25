@@ -9,7 +9,7 @@
 
 ## 🎯 Papel do Módulo na Fábrica
 
-O módulo **BOM (Bill of Materials)** é o coração da Engenharia do Produto. Ele define **DO QUE** cada alto-falante é feito e **COMO** é montado.
+O módulo **BOM (Bill of Materials)** é o coração da Engenharia do Produto. Ele define **DO QUE** cada alto-falante é feito; o **COMO** operacional fica no roteiro de fabricação, vinculado à BOM quando necessário.
 
 ### Por que a BOM é crítica para a EVOK ÁUDIO?
 
@@ -447,6 +447,16 @@ graph TD
 - Quantidade deve ser maior que zero (mínimo 0.0001)
 - Percentual de perda técnica (`scrap_percentage`) entre 0 e 100%
 - Nível hierárquico (`bom_level`) entre 0 e 10 — a explosão recursiva para automaticamente em profundidade 10 para evitar loop infinito em BOM mal cadastrada (`BomService.MAX_BOM_DEPTH`)
+
+### 3. Quando usar BOM normal, subconjunto estocável ou phantom
+
+Pesquisa completa e critérios de decisão em `docs/producao/PESQUISA_BOM_REFERENCIAS.md`. Resumo operacional:
+
+- **BOM normal** — é o padrão. Um produto acabado (`product_type = 'finished'`) tem uma BOM listando os componentes que ele consome diretamente. Use sempre que não houver um motivo específico para as duas opções abaixo.
+- **Subconjunto estocável** (`is_phantom = false` na linha do pai, o padrão) — o componente tem BOM própria E existe fisicamente em estoque (é comprado pronto, vendido separadamente, ou fabricado por OP própria antes de entrar na montagem do pai). A OP do produto pai reserva, consome e custeia o subconjunto como **peça pronta** — não desce nos componentes dele. Exemplo real do Evok: o REPARO (conjunto móvel do alto-falante), que a empresa também vende no balcão.
+- **Phantom BOM** (`is_phantom = true` na linha do pai) — o componente tem BOM própria mas **não existe fisicamente em estoque**: é só um agrupamento de engenharia (ex.: "kit de fixação" que nunca é comprado nem produzido como item isolado, só existe na hora de montar o pai). A explosão desce direto para os netos, sem reservar/consumir/custear o "meio-termo" como se fosse peça. Use só quando houver essa necessidade real de agrupar por engenharia — não crie phantom por comodidade de organização, cada nível adicional é mais uma revisão para manter sincronizada.
+
+Regra prática: se o componente **tem saldo em `products.quantity`/aparece em inventário**, ele não é phantom, mesmo que tenha BOM própria.
 
 ---
 
