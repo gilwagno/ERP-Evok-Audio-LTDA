@@ -77,6 +77,7 @@ npm run migration:status
 npm run test:unit
 npm run test:integration
 npm run test:edge
+npm run test:e2e --prefix client
 ```
 
 ## Estrutura

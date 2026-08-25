@@ -9,9 +9,8 @@ seção "Schema Strategy & Migrations (ADR-DB-001)".
 
 > 🔒 **Por que os exemplos abaixo usam `erp_evok_audio_test`, não `erp_evok_audio`**
 >
-> `erp_evok_audio` é o banco classificado **PRODUÇÃO REAL** por decisão
-> humana explícita (`APR-2026-016`), e a **regra permanente de segurança de
-> dado real** (`docs/ROADMAP.md`) proíbe
+> `erp_evok_audio` é o banco classificado **PRODUÇÃO REAL**, e a regra de
+> segurança de dado real proíbe
 > qualquer agente de executar comando que abra conexão com ele, mesmo
 > somente leitura. Os comandos desta seção são **introspecção de schema**
 > (`pg_dump --schema-only`, `SELECT` em `information_schema`), não operação
@@ -20,8 +19,7 @@ seção "Schema Strategy & Migrations (ADR-DB-001)".
 > (`cross-database-drift-guard`, ver `docs/database/DATABASE.md`). Um humano
 > que precise regenerar este artefato a partir do banco real pode substituir
 > o nome do banco manualmente — mas o exemplo versionado aqui nunca deve
-> apontar por padrão para dado real. Referência: `APR-2026-016` +
-> `controle de execucao segura`.
+> apontar por padrão para dado real.
 
 `docs/database/schema.sql` (anexo deste diretório) é o resultado literal
 de:
@@ -40,14 +38,9 @@ garante que o DDL documentado é **exatamente** o que roda, não uma
 reconstrução manual sujeita a divergir do real (o mesmo risco que o
 `server/database/postgresql/01_schema.sql` legado já materializou —
 está marcado HISTÓRICO/DEPRECATED e não deve ser usado para provisionar
-banco novo, ver `docs/infra/DEPLOY_UBUNTU.md`). **Nota histórica:** a
-execução original de 2026-08-06 é anterior a `APR-2026-016`
-(13/08/2026) e ao aviso acima — não se sabe, sem checar o log daquela
-sessão, se rodou contra o banco real ou o de teste; como os dois têm
-schema idêntico (guarda `cross-database-drift-guard`), o DDL resultante é
-válido de qualquer forma. **Toda execução futura deste comando, por
-qualquer agente, deve usar `erp_evok_audio_test`**, conforme o aviso
-acima.
+banco novo, ver `docs/infra/DEPLOY_UBUNTU.md`). **Toda execução futura
+deste comando, por qualquer agente, deve usar `erp_evok_audio_test`**,
+conforme o aviso acima.
 
 ## Quando regenerar
 

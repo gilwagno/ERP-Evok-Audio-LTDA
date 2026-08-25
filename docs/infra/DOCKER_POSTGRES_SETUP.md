@@ -31,8 +31,7 @@ cp server/.env.example server/.env    # server — para rodar o Node local
 >
 > Este guia descreve como subir o **único banco do projeto**
 > (`erp_evok_audio`, atrás de `docker-compose.yml`) — não existe banco de
-> produção separado. Por decisão humana explícita (`APR-2026-016`, em
-> `docs/ROADMAP.md`), ele é classificado **PRODUÇÃO REAL**
+> produção separado. Ele é classificado **PRODUÇÃO REAL**
 > (catálogo de itens/categorias/departamentos, conta `admin`, `auth`,
 > `auditLogs`), mesmo rodando localmente via Docker.
 >
@@ -40,13 +39,8 @@ cp server/.env.example server/.env    # server — para rodar o Node local
 >   próprio ambiente de desenvolvimento.
 > - **Quem NÃO PODE, sem exceção:** nenhum agente automatizado (IA) pode
 >   executar comando que conecte a `erp_evok_audio` (nem `pg_isready`, nem
->   `psql -c "SELECT ..."`, nem para diagnóstico) — a **regra permanente de
->   segurança de dado real**
->   (`docs/ROADMAP.md`) veda isso em
->   qualquer passo do programa `ERP-LEGACY-001` (21-40).
-> - **Referência normativa:** `APR-2026-016` + `PROJECT_STATE.md` (seção
->   "Regra permanente de segurança de dado real"). Aviso adicionado após o
->   pendencia `controle de execucao segura`.
+>   `psql -c "SELECT ..."`, nem para diagnóstico). Inspecionar dado real exige
+>   decisão humana explícita, caso a caso.
 
 - Se você só quer o **banco** em Docker e roda o **backend Node direto no seu
   PC** (fluxo mais comum em dev): use `server/.env` com `DB_HOST=localhost`.

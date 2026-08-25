@@ -25,8 +25,7 @@
 > 🔒 **AVISO — `erp_evok_audio` (usado nos exemplos abaixo) é DADO REAL de produção**
 >
 > `erp_evok_audio` é o único banco do projeto — não existe banco de produção
-> separado. Por decisão humana explícita (`APR-2026-016`, em
-> `docs/ROADMAP.md`), ele é classificado **PRODUÇÃO REAL**
+> separado. Ele é classificado **PRODUÇÃO REAL**
 > (catálogo de itens/categorias/departamentos, conta `admin`, `auth`,
 > `auditLogs`), inclusive quando referido aqui como "Desenvolvimento Local".
 >
@@ -35,12 +34,8 @@
 >   ambiente ou fazendo migração de dados real.
 > - **Quem NÃO PODE, sem exceção:** nenhum agente automatizado (IA) pode
 >   executar comando que conecte a `erp_evok_audio` — nem migration, nem
->   backfill, nem validação, nem leitura. A **regra permanente de segurança
->   de dado real** (`docs/ROADMAP.md`) veda
->   isso em qualquer passo do programa `ERP-LEGACY-001` (21-40).
-> - **Referência normativa:** `APR-2026-016` + `PROJECT_STATE.md` (seção
->   "Regra permanente de segurança de dado real"). Aviso adicionado após o
->   pendencia `controle de execucao segura`.
+>   backfill, nem validação, nem leitura. Inspecionar ou alterar dado real
+>   exige decisão humana explícita, caso a caso.
 
 ## Resumo Executivo
 
@@ -270,4 +265,3 @@ Se falhar, revisar:
 - [Docker Compose Postgres](https://hub.docker.com/_/postgres)
 - [Sequelize Migrations](https://sequelize.org/docs/v6/other-topics/migrations/)
 - [ERP EVOK README](../README.md)
-

@@ -29,8 +29,7 @@
 > 🔒 **AVISO — todo comando abaixo que usa `-d erp_evok_audio` toca DADO REAL de produção**
 >
 > `erp_evok_audio` é, hoje, o único banco do projeto — não existe banco de
-> produção separado. Por decisão humana explícita (`APR-2026-016`, em
-> `docs/ROADMAP.md`), ele é classificado **PRODUÇÃO REAL**
+> produção separado. Ele é classificado **PRODUÇÃO REAL**
 > (catálogo de itens/categorias/departamentos, conta `admin`, `auth`,
 > `auditLogs`), independentemente de não haver Go-Live formal. Todo comando
 > `docker exec`/`psql`/`pg_dump`/`pg_restore` deste arquivo que aponta para
@@ -42,17 +41,8 @@
 >   pessoa.
 > - **Quem NÃO PODE executar, sem exceção:** nenhum agente automatizado (IA)
 >   em nenhuma circunstância — nem leitura, nem "só contar linhas", nem
->   diagnóstico. A **regra permanente de segurança de dado real**
->   (`docs/ROADMAP.md`) veda a qualquer
->   agente, em qualquer passo do programa `ERP-LEGACY-001` (21-40), executar
->   comando que abra conexão com este banco. Inspecionar dado real exige
->   aprovação humana explícita, caso a caso — nunca por inferência.
-> - **Referência normativa:** `APR-2026-016` +
->   `docs/ROADMAP.md` (seção "Regra
->   permanente de segurança de dado real"). Este aviso foi adicionado após o
->   pendencia `controle de execucao segura` (HIGH, CONFIRMED) apurar que um agente
->   executou um comando contra o banco real seguindo, entre outras causas, a
->   documentação deste projeto.
+>   diagnóstico. Inspecionar dado real exige aprovação humana explícita,
+>   caso a caso — nunca por inferência.
 
 ---
 

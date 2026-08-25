@@ -48,3 +48,4 @@ retirados do fluxo principal para manter o repositorio focado no produto.
 - Pendencias atuais devem ir para [ROADMAP.md](ROADMAP.md).
 - Auditoria funcional do ERP, como `audit_logs` e rastreabilidade de acoes, e
   parte do produto e permanece documentada quando relevante.
+- Testes E2E/browser do frontend usam Playwright em `client/tests/e2e`.

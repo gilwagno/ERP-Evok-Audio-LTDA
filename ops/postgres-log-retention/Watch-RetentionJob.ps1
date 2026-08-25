@@ -1,21 +1,13 @@
 <#
 .SYNOPSIS
-    Vigia o job diario de retencao (CE-06) e alerta quando ele falha ou nao roda.
+    Vigia o job diario de retencao de logs PostgreSQL e alerta quando ele falha ou nao roda.
 
 .DESCRIPTION
-    Aprovado em APR-2026-030, texto do dono:
-
-        "Configure um alerta simples para falha do job diario de retencao --
-         mesmo que seja so um e-mail ou notificacao local quando o exit code
-         nao for 0, ou quando o job nao rodar no horario esperado. Nao precisa
-         ser sofisticado; precisa existir, dado que a margem real do buffer e
-         de 5-6 dias, nao 'indefinida' como se estimou antes."
-
     POR QUE EXISTE. A medicao real feita na ativacao (EXECUCAO_JANELA.md secao 5)
     mostrou ~55.400 linhas e ~8,7 MB por dia -- o healthcheck do container e o
     pool do evok-api abrem conexao a cada 10s. Com os 50 MB de rotation do
     Docker, a margem antes de PERDER log e de ~5-6 dias. Um job que falha em
-    silencio por uma semana significa evidencia perdida, e a evidencia perdida
+    silencio por uma semana significa registro perdido, e o registro perdido
     so aparece quando alguem precisa dela -- ou seja, tarde demais.
 
     TRES CONDICOES DE ALERTA:
@@ -24,11 +16,11 @@
       3. nao existe arquivo de log do dia (o job "rodou" mas nao produziu nada).
 
     O codigo 2 -- replicacao para fora do host ainda pendente -- E tratado como
-    alerta, de proposito. Ele nao e ruido: e o lembrete diario de que o CE-06
-    nao esta satisfeito. Silencia-lo seria voltar a fingir que esta.
+    alerta, de proposito. Ele nao e ruido: e o lembrete diario de que a
+    retencao operacional ainda nao esta completa.
 
 .NOTES
-    LIMITE DECLARADO, para nao virar descoberta de auditoria futura: este
+    LIMITE DECLARADO: este
     vigilante e ele proprio uma tarefa agendada. Se a maquina estiver desligada
     ou a tarefa for desabilitada, ninguem alerta sobre o alerta. Nao ha
     watchdog do watchdog aqui, e isso e escolha consciente de proporcao --
@@ -37,7 +29,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $TarefaNome    = 'CE-06 Retencao Log PostgreSQL',
+    [string] $TarefaNome    = 'Retencao Log PostgreSQL',
     [string] $TarefaCaminho = '\EvokAudio\',
     # Vazio de proposito -- ver a mesma nota em Export-PostgresLogs.ps1:
     # $PSScriptRoot nao existe na avaliacao do param() sob `powershell.exe -File`.
@@ -54,7 +46,7 @@ $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($LogDir)) {
     $raiz = $PSScriptRoot
     if ([string]::IsNullOrWhiteSpace($raiz)) { $raiz = Split-Path -Parent $MyInvocation.MyCommand.Path }
-    $LogDir = Join-Path $raiz '..\..\coretriad\evidence\postgres-connection-logs'
+    $LogDir = Join-Path $raiz 'exports'
 }
 $ArquivoAlertas = Join-Path $LogDir 'ALERTAS.log'
 
@@ -86,7 +78,7 @@ function Get-VeredictoRetencao {
     $nunca = ($UltimaExecucao -le (Get-Date '2000-01-01')) -or ($UltimoCodigo -eq $NUNCA_EXECUTOU)
 
     if ($nunca) {
-        [void]$motivos.Add('O job NUNCA executou pelo agendador. Enquanto isso, nenhuma evidencia esta sendo retida.')
+        [void]$motivos.Add('O job NUNCA executou pelo agendador. Enquanto isso, nenhum registro esta sendo retido.')
     } elseif ($UltimoCodigo -eq $EM_EXECUCAO) {
         # Em execucao no momento nao e falha nem sucesso: nao alerta por isso.
         $UltimoCodigo = 0
@@ -99,13 +91,13 @@ function Get-VeredictoRetencao {
         # ja reportado acima; nao acumular "o job FALHOU" por cima
     } elseif ($UltimoCodigo -eq 2) {
         [void]$motivos.Add(
-            'Codigo 2: replicacao para fora do host ainda PENDENTE. A copia existe so nesta maquina, entao CE-06 nao esta satisfeito.')
+            'Codigo 2: replicacao para fora do host ainda PENDENTE. A copia existe so nesta maquina, entao a retencao operacional nao esta completa.')
     } elseif ($UltimoCodigo -ne 0) {
         [void]$motivos.Add(("Codigo {0}: o job FALHOU. Log de conexao pode estar sendo perdido." -f $UltimoCodigo))
     }
 
     if (-not $ArquivoDoDiaExiste) {
-        [void]$motivos.Add('Nao existe arquivo de log com a data de hoje: o job rodou sem produzir evidencia, ou nao rodou.')
+        [void]$motivos.Add('Nao existe arquivo de log com a data de hoje: o job rodou sem produzir registro, ou nao rodou.')
     }
 
     return [pscustomobject]@{
@@ -165,12 +157,12 @@ $v = Get-VeredictoRetencao -UltimaExecucao $ultimaExecucao -UltimoCodigo $ultimo
 if ($erroAgendador) {
     $v = [pscustomobject]@{
         Alerta  = $true
-        Motivos = @(("A tarefa agendada nao foi encontrada: {0}. O controle do CE-06 deixou de existir." -f $erroAgendador))
+        Motivos = @(("A tarefa agendada nao foi encontrada: {0}. O controle de retencao deixou de existir." -f $erroAgendador))
         Horas   = 0
     }
 }
 
-Write-Output ("[{0}] verificacao do job de retencao (CE-06)" -f $agora.ToString('yyyy-MM-dd HH:mm:ss'))
+Write-Output ("[{0}] verificacao do job de retencao" -f $agora.ToString('yyyy-MM-dd HH:mm:ss'))
 Write-Output ("  ultima execucao : {0}" -f $ultimaExecucao)
 Write-Output ("  ultimo codigo   : {0}" -f $ultimoCodigo)
 Write-Output ("  arquivo de hoje : {0}" -f $existeHoje)
@@ -192,12 +184,12 @@ if (-not (Test-Path -LiteralPath $LogDir)) {
     New-Item -ItemType Directory -Path $LogDir -Force | Out-Null
 }
 $bloco = @()
-$bloco += ("=== {0} ALERTA -- job de retencao CE-06" -f $agora.ToString('yyyy-MM-dd HH:mm:ss'))
+$bloco += ("=== {0} ALERTA -- job de retencao" -f $agora.ToString('yyyy-MM-dd HH:mm:ss'))
 $bloco += ("    ultima execucao: {0} | codigo: {1} | arquivo de hoje: {2}" -f $ultimaExecucao, $ultimoCodigo, $existeHoje)
 foreach ($m in $v.Motivos) { $bloco += ("    - {0}" -f $m) }
 Add-Content -LiteralPath $ArquivoAlertas -Value $bloco -Encoding utf8
 
-$notificou = Send-Notificacao 'CE-06 -- job de retencao de log' $texto
+$notificou = Send-Notificacao 'Job de retencao de log PostgreSQL' $texto
 Write-Output ("  registrado em   : {0}" -f $ArquivoAlertas)
 Write-Output ("  notificacao     : {0}" -f $notificou)
 exit 1

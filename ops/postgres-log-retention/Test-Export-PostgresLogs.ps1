@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Bateria de prova do job de retencao (CE-06 / RC-PROC-01 / APR-2026-028).
+    Bateria de prova do job de retencao de logs PostgreSQL.
 
 .DESCRIPTION
     PRIMEIRA METADE da prova, executavel ANTES da ativacao de log_connections:
@@ -48,7 +48,7 @@ $Replica = Join-Path $BaseTemp 'replica'
 New-Item -ItemType Directory -Path $BaseTemp -Force | Out-Null
 
 Write-Output ''
-Write-Output 'CE-06 -- prova do job de retencao de log (primeira metade)'
+Write-Output 'Prova do job de retencao de log PostgreSQL (primeira metade)'
 Write-Output ("temp: {0}" -f $BaseTemp)
 Write-Output ''
 
@@ -162,7 +162,7 @@ Assert 'R-17' 'todo arquivo local tem copia no destino de replicacao' `
 # --------------------------------------------------------------------------
 $dentroDoVolume = $LogDir -match 'postgres_data|/var/lib/postgresql'
 Assert 'R-18' 'o diretorio de retencao esta FORA do volume do container' (-not $dentroDoVolume) `
-    "se estivesse dentro, recriar o container levaria a evidencia junto"
+    "se estivesse dentro, recriar o container levaria o registro junto"
 
 # --------------------------------------------------------------------------
 # R-19/20 -- a poda funciona sobre arquivo QUE TEM a ACL append-only
@@ -203,7 +203,7 @@ Write-Output '      reinicia o banco de PRODUCAO. R-18 prova a independencia por
 Write-Output '      caminho, que e o que importa e nao custa indisponibilidade.'
 Write-Output ''
 Write-Output ("{0} PASS, {1} FALHA de {2} casos executados." -f $script:ok, $script:falhas, ($script:ok + $script:falhas))
-Write-Output 'Nenhuma conexao de banco foi aberta por esta bateria (APR-2026-016).'
+Write-Output 'Nenhuma conexao de banco foi aberta por esta bateria.'
 
 # Limpeza: usa a funcao real de reversao do script, a mesma que a poda usa.
 Get-ChildItem -LiteralPath $LogDir -Filter '*.log' -ErrorAction SilentlyContinue | ForEach-Object {

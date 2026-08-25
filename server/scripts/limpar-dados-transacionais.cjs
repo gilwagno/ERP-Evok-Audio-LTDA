@@ -68,8 +68,8 @@
  *
  * ⚠️ **Faça backup antes.** `pg_dump` do banco inteiro leva segundos — comando
  * de exemplo abaixo, contra `erp_evok_audio` (DADO REAL de produção, sem
- * sufixo `_test`/`_ci` — `APR-2026-016`). Adapte `-d` para o banco que você
- * de fato pretende esvaziar antes de copiar e colar:
+ * sufixo `_test`/`_ci`). Adapte `-d` para o banco que você de fato pretende
+ * esvaziar antes de copiar e colar:
  * `docker exec evok-postgres pg_dump -U evok_admin -d erp_evok_audio --format=custom > backup.dump`
  *
  * ⚠️ **Recusa rodar em produção** (`NODE_ENV === 'production'`) — mas isso
@@ -330,7 +330,7 @@ async function main() {
     console.error('  docker cp <backup>.dump evok-postgres:/tmp/b.dump');
     console.error('  MSYS_NO_PATHCONV=1 docker exec evok-postgres \\');
     // ⚠️ Exemplo de restauração — "-d erp_evok_audio" abaixo é o banco REAL de
-    // produção (APR-2026-016). Adapte "-d" para o banco correto antes de rodar.
+    // produção. Adapte "-d" para o banco correto antes de rodar.
     console.error('    pg_restore -U evok_admin -d erp_evok_audio --data-only -t <tabela> /tmp/b.dump');
     process.exitCode = 1;
   } else {

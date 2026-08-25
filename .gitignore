@@ -10,23 +10,15 @@ Thumbs.db
 server/dist/
 server/tmp/
 server/=1
-# CoreTriad: runtime versionado (agentes, hooks, skills, settings compartilhados).
-# Apenas estado local de sessão permanece fora do repositório.
-.claude/*
-!.claude/agents/
-!.claude/hooks/
-!.claude/skills/
-!.claude/settings.json
-.claude/settings.local.json
 backups/
 # Credenciais de teste geradas por server/scripts/seed-usuarios-departamentos.cjs
 *.local.txt
 
-# Evidência de conexão do PostgreSQL capturada por
-# ops/postgres-log-retention/Export-PostgresLogs.ps1 (CE-06 / APR-2026-028).
-# Fica no disco local para cópia manual e NUNCA vai para o GitHub: o log nomeia
-# usuário, banco e host de produção. O que é versionado é o job e a prova de que
-# ele funciona — jamais o conteúdo capturado. O README fica de fora do ignore
-# para que a pasta continue explicada no repositório.
-coretriad/evidence/postgres-connection-logs/*
-!coretriad/evidence/postgres-connection-logs/README.md
+# Logs de conexão do PostgreSQL capturados por
+# ops/postgres-log-retention/Export-PostgresLogs.ps1.
+# Ficam no disco local para copia manual e NUNCA vao para o GitHub: o log nomeia
+# usuario, banco e host de producao. O que e versionado e o job; jamais o
+# conteudo capturado. O README fica de fora do ignore para que a pasta continue
+# explicada no repositorio.
+ops/postgres-log-retention/exports/*
+!ops/postgres-log-retention/exports/README.md

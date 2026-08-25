@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Bateria de prova do vigilante do job de retencao (CE-06 / APR-2026-030).
+    Bateria de prova do vigilante do job de retencao de logs PostgreSQL.
 
 .DESCRIPTION
     Exercita a funcao real Get-VeredictoRetencao carregada por -AsModule, nao
@@ -26,7 +26,7 @@ $agora = Get-Date '2026-08-17 04:00:00'
 $hoje  = $agora.AddHours(-1)     # rodou as 03h, dentro do esperado
 
 Write-Output ''
-Write-Output 'CE-06 -- prova do vigilante do job de retencao'
+Write-Output 'Prova do vigilante do job de retencao de logs PostgreSQL'
 Write-Output ''
 
 # --- caminho feliz -------------------------------------------------------

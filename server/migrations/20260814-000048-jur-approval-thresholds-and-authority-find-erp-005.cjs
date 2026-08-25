@@ -3,21 +3,21 @@
 /**
  * Estruturas de banco da política de alçada jurídica.
  *
- * - **Falha 1** — `jur_approval_thresholds` (configuração persistida da
+ * - **Regra 1** — `jur_approval_thresholds` (configuração persistida da
  *   alçada, com faixa, papéis, nível exigido, `contract_type` e vigência) +
  *   `jur_approval_threshold_history` (histórico/auditoria das alterações,
- *   exigido nominalmente pela decisão 3 da `APR-2026-021`). Seed com os
- *   valores que hoje estão em código (50.000 / 300.000) para
+ *   exigido para rastreabilidade da política). Seed com os valores que hoje
+ *   estão em código (50.000 / 300.000) para
  *   `contract_type = '*'`, preservando o comportamento observável — a partir
  *   daqui eles são DADO, não código.
- * - **Falha 1 (R1(d))** — `jur_contracts.approval_policy_snapshot`: qual
+ * - **Regra 1 (snapshot)** — `jur_contracts.approval_policy_snapshot`: qual
  *   política vigia no instante da ativação, recuperável a posteriori.
- * - **Falha 3** — `jur_contract_approvals.approved_value`: vincula a
+ * - **Regra 3** — `jur_contract_approvals.approved_value`: vincula a
  *   aprovação ao valor aprovado (a tabela não tinha coluna de valor, §7.2 da
  *   triagem), e `invalidated_at`/`invalidated_reason`/`invalidated_by_addendum_id`
  *   para que o aditivo que eleva a faixa INVALIDE as aprovações antigas
  *   preservando o histórico (em vez de apagá-las).
- * - **Falha 4** — índice único parcial por (contrato, PESSOA): o banco tinha
+ * - **Regra 4** — índice único parcial por (contrato, PESSOA): o banco tinha
  *   apenas `uq_jur_contract_approvals_contract_role`, que institucionalizava
  *   a falha ao garantir unicidade por PAPEL. Agora a mesma pessoa não
  *   registra duas aprovações vivas do mesmo contrato nem por caminho que
@@ -138,7 +138,7 @@ module.exports = {
       new_values: JSON.stringify({
         source: 'server/src/modules/juridico/domain/constants.ts (literais removidos)',
         pendencia: 'politica-alcada-juridica',
-        approval: 'APR-2026-021 Parte B decisao 3',
+        origem: 'politica de alcada juridica',
       }),
       changed_by: null,
       change_reason: 'Carga inicial da politica de alcada a partir dos literais de codigo.',

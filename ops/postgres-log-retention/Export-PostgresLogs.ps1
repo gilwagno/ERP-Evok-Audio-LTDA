@@ -4,19 +4,11 @@
     com retencao de 90 dias e replicacao para fora do host.
 
 .DESCRIPTION
-    Requisito de saida do criterio CE-06 da classe de risco RC-PROC-01
-    (coretriad/governance/RISK_CLASS-RC-PROC-01_CONTENCAO_POR_DISCIPLINA.md).
-    Aprovado em APR-2026-028 secao 3, texto do dono:
-
-        "Aprovo a retencao proposta: copia diaria para arquivo append-only
-         fora do container, 90 dias, replicado para fora do host."
-
     POR QUE ESTE JOB EXISTE. O rotation nativo do Docker configurado em
     docker-compose.yml (json-file, max-size 10m, max-file 5 = ate 50 MB) serve
     para disponibilidade operacional de curto prazo, mas NAO serve como
-    evidencia de auditoria: roda por sobrescrita, nao tem copia externa, e o
-    proprio container pode ser recriado levando o log junto. Evidencia que o
-    auditado pode apagar nao e evidencia.
+    retencao operacional: roda por sobrescrita, nao tem copia externa, e o
+    proprio container pode ser recriado levando o log junto.
 
     ESCOPO. O fluxo de log e do CONTAINER, um so para o cluster inteiro. Nao ha
     separacao por banco: o mesmo arquivo cobre o banco de teste e o de
@@ -24,33 +16,31 @@
     bancos) registrada como PEND-2026-007, e nao um defeito deste job.
 
     NAO ABRE CONEXAO DE BANCO. Este script le `docker logs` e nada mais.
-    Nenhum psql, nenhum pg_dump, nenhuma credencial de banco (APR-2026-016).
+    Nenhum psql, nenhum pg_dump, nenhuma credencial de banco.
 
 .PARAMETER LogDir
     Diretorio no host onde ficam os arquivos diarios. Fora do volume do
-    container por definicao. Default: coretriad/evidence/postgres-connection-logs/
-    dentro do proprio projeto, por decisao do dono em 2026-08-16, para que a
-    evidencia fique a mao para copia manual (pendrive) sem depender de rede.
+    container por definicao. Default: ops/postgres-log-retention/exports/
+    dentro do proprio projeto, para copia local controlada quando necessario.
 
     ESTA PASTA ESTA NO .gitignore DE PROPOSITO. Log de conexao nomeia usuario,
-    banco e host de producao: e evidencia operacional, nao artefato de codigo, e
+    banco e host de producao: e registro operacional, nao artefato de codigo, e
     nao vai para o GitHub. O que e versionado e o job e a prova de que ele
     funciona -- nunca o conteudo capturado.
 
 .PARAMETER ReplicaPath
     Destino da replicacao para FORA do host. Sem este parametro o job grava a
     copia local e termina com codigo 2 (falha ruidosa), nunca com sucesso
-    silencioso: metade do requisito aprovado nao teria sido cumprida.
+    silencioso: metade do requisito operacional nao teria sido cumprida.
 
     ESTADO EM 2026-08-16: nao ha destino definido. A replicacao para fora do
-    host permanece PENDENCIA ABERTA por decisao do dono -- a copia fica so nesta
+    host permanece PENDENCIA ABERTA -- a copia fica so nesta
     maquina por enquanto. O codigo 2 diario e deliberado: e o lembrete de que o
-    requisito aprovado em APR-2026-028 secao 3 ainda nao esta inteiro. Nao
-    silencie esse codigo sem antes resolver a replicacao ou registrar aceitacao
-    do residuo em APPROVALS.md.
+    requisito operacional ainda nao esta inteiro. Nao silencie esse codigo sem
+    antes resolver a replicacao.
 
 .PARAMETER RetentionDays
-    Dias de retencao local. Default 90, conforme APR-2026-028 secao 3.
+    Dias de retencao local. Default 90.
 
 .PARAMETER SkipReplica
     Declara explicitamente que esta execucao nao replica. Use SOMENTE em teste.
@@ -58,7 +48,7 @@
     esquecimento silencioso.
 
 .NOTES
-    Limites declarados, para nao virarem descoberta de auditoria futura:
+    Limites declarados:
 
     1. Append-only vale contra a conta de servico, nao contra Administrador.
        Quem tem privilegio administrativo no host pode tomar posse do arquivo e
@@ -93,7 +83,7 @@ $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($LogDir)) {
     $raiz = $PSScriptRoot
     if ([string]::IsNullOrWhiteSpace($raiz)) { $raiz = Split-Path -Parent $MyInvocation.MyCommand.Path }
-    $LogDir = Join-Path $raiz '..\..\coretriad\evidence\postgres-connection-logs'
+    $LogDir = Join-Path $raiz 'exports'
 }
 
 $EXIT_OK              = 0
@@ -277,9 +267,9 @@ if ($SkipReplica) {
 if ([string]::IsNullOrWhiteSpace($ReplicaPath)) {
     Write-Warning @'
 REPLICACAO NAO CONFIGURADA. A copia local foi gravada, mas o requisito
-aprovado em APR-2026-028 secao 3 exige replicacao para FORA do host. Enquanto
--ReplicaPath nao for definido, o CE-06 NAO pode ser considerado satisfeito:
-log que vive so na maquina auditada nao sobrevive ao incidente que deveria
+operacional exige replicacao para FORA do host. Enquanto -ReplicaPath nao for
+definido, a retencao NAO pode ser considerada completa:
+log que vive so na maquina local nao sobrevive ao incidente que deveria
 documentar. Saindo com codigo 2 de proposito, para que o agendador registre
 falha em vez de sucesso.
 '@

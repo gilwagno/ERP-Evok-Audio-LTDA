@@ -47,6 +47,7 @@ Frontend:
 ```bash
 cd client
 npm run build
+npm run test:e2e
 ```
 
 Use validacoes menores quando a mudanca for pequena e localizada, mas registre
