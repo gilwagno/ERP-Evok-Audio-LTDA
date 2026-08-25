@@ -245,11 +245,34 @@ Use esta pesquisa como referencia quando aparecer duvida sobre BOM:
 
 ## Pontos para backlog
 
-- Revisar a tela de BOM para deixar busca, filtros, revisao, status e explosao
-  por quantidade visiveis no fluxo principal.
-- Garantir que Item Mestre nao ofereca cadastro paralelo de estrutura.
-- Amarrar OP a revisao de BOM usada no momento correto do fluxo produtivo.
-- Adicionar ou manter testes E2E/browser cobrindo criacao, busca, explosao e
-  validacao de BOM.
-- Documentar no manual operacional quando usar BOM normal, subconjunto e
-  eventual phantom BOM.
+- [x] Revisar a tela de BOM para deixar busca, filtros, revisao, status e
+  explosao por quantidade visiveis no fluxo principal (commit
+  `fix(bom): alinha estrutura ao item mestre`).
+- [x] Garantir que Item Mestre nao ofereca cadastro paralelo de estrutura
+  (mesmo commit acima — `StructureSection` do Item Mestre virou link para
+  `/production/bom`).
+- [x] Amarrar OP a revisao de BOM usada no momento correto do fluxo produtivo
+  (commit `fix(bom): pina a revisao de BOM usada na OP...` —
+  `production_orders.bom_id`, migration `20260825-000053`).
+- [x] Adicionar ou manter testes E2E/browser cobrindo criacao, busca, explosao e
+  validacao de BOM (busca/explosao ja existiam; criacao clicando em cada
+  botao — incluindo Adicionar/Remover componente e submit vazio — adicionada
+  em `tests/e2e/bom.spec.ts`, commit `fix(bom): mostra custo/estoque na
+  explosao e corrige erro de validacao invisivel`).
+- [x] Documentar no manual operacional quando usar BOM normal, subconjunto e
+  eventual phantom BOM (secao "Quando usar BOM normal, subconjunto estocavel
+  ou phantom" em `06-BOM.md`).
+
+Achados adicionais descobertos ao trabalhar este backlog (fora do escopo
+original da pesquisa, registrados para nao se perderem):
+
+- O dialogo de explosao descartava `total_cost`/`unit_cost`/`stock_available`
+  ja calculados pela API — corrigido junto com a validacao invisivel acima.
+- O formulario de criacao nunca expunha `scrap_percentage` (perda tecnica),
+  campo que o backend ja aceita e usa no calculo de necessidade liquida —
+  toda BOM cadastrada pela tela nascia com perda 0% (commit `feat(bom):
+  expoe perda percentual...`).
+- Campos que o backend aceita e a UI ainda nao expoe, deixados fora de
+  escopo por impacto menor que scrap_percentage: `is_critical`,
+  `alternative_product_id`, `notes` por item de BOM. Candidatos a um proximo
+  ciclo, nao esquecidos.
