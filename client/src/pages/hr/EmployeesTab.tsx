@@ -459,7 +459,22 @@ function EmployeeDialog({
           <div className="grid grid-cols-3 gap-3">
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="employee-salary">Salário (R$)</Label>
-              <Input id="employee-salary" type="number" step="0.01" min="0" {...register('salary')} />
+              <Input
+                id="employee-salary"
+                type="number"
+                step="0.01"
+                min="0"
+                {...register('salary', {
+                  // `z.coerce.number(...).optional()` sozinho NÃO trata string
+                  // vazia como ausente — `Number('')` é `0`, então o campo em
+                  // branco virava silenciosamente `salary: 0` (um fato de
+                  // negócio falso: "salário zero") em vez de "salário não
+                  // informado" (o que `.optional()` deveria expressar).
+                  // `setValueAs` normaliza a string vazia para `undefined`
+                  // antes da validação/coerção do zod.
+                  setValueAs: (value) => (value === '' ? undefined : value),
+                })}
+              />
               {errors.salary && <p className="text-sm text-destructive">{errors.salary.message}</p>}
             </div>
             <div className="flex flex-col gap-1.5">
