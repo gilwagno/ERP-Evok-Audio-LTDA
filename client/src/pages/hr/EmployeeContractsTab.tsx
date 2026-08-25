@@ -342,7 +342,7 @@ function DecideContractDialog({
               onChange={(event) => setDecision(event.target.value as typeof decision)}
             >
               <option value="efetivar">Efetivar (contrato por prazo indeterminado)</option>
-              <option value="prorrogar">Prorrogar</option>
+              {!contract?.period_2_end_date && <option value="prorrogar">Prorrogar</option>}
               <option value="rescindir">Rescindir (término de experiência)</option>
             </SelectNative>
           </div>
