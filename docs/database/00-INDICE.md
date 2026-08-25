@@ -19,19 +19,19 @@ nota no topo desse arquivo).
 > está desatualizada** — elas já foram aplicadas e estão no baseline congelado
 > (`server/database/postgresql/00_baseline_frozen.sql`).
 >
-> **Medição canônica de 2026-08-19** (contagem direta no PostgreSQL, não
-> estimativa). Este é um dos **dois** pontos canônicos do projeto — o outro é
-> o `docs/project-memory/product/ERP_SSOT.md` §1. A guarda
-> `server/tests/integration/docs-reality-drift-guard.test.ts` confere o número
-> de migrations dos dois contra `SequelizeMeta`; não reescreva o marcador
-> "Medição canônica" nem o rótulo "Migrations aplicadas" da tabela sem ajustar
-> a guarda:
+> **Medição canônica de 2026-08-25** (contagem direta no PostgreSQL, não
+> estimativa). Este é o único ponto canônico do projeto — o antigo segundo
+> ponto (`docs/project-memory/product/ERP_SSOT.md` §1) foi removido na
+> limpeza da camada histórica de auditoria. A guarda
+> `server/tests/integration/docs-reality-drift-guard.test.ts` confere este
+> número contra `SequelizeMeta`; não reescreva o marcador "Medição canônica"
+> nem o rótulo "Migrations aplicadas" da tabela sem ajustar a guarda:
 >
 > | Métrica | Valor |
 > |---|---|
-> | Migrations aplicadas | **172** |
+> | Migrations aplicadas | **173** |
 > | Tabelas (`information_schema.tables`, schema `public`) | **209** |
-> | Foreign keys (`pg_constraint`, `contype='f'`) | **483** |
+> | Foreign keys (`pg_constraint`, `contype='f'`) | **484** |
 > | Tabelas `sst_*` | 35 |
 > | Tabelas `jur_*` | 18 |
 > | Tabelas `marketing_*` | 6 |

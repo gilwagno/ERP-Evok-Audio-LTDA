@@ -809,6 +809,23 @@ describeIntegration('E2E — cadeia completa: insumo cadastrado ate produto acab
   });
 
   it('gate G2: concluir a OP sem BOM ativa falha (e nao entra produto com custo zero)', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const { ProductionOrder } = require('../../src/models/index');
+
+    // Desde a migration `20260825-000053`, a liberacao PINA a BOM usada em
+    // `production_orders.bom_id`, e a conclusao explode ESSA revisao
+    // especifica — mesmo que ela tenha sido desativada depois (ver
+    // `ChangeProductionOrderStatusUseCase.completeOrder`). Ou seja,
+    // desativar a BOM pinada, por si so, NAO bloqueia mais a conclusao: esse
+    // e o comportamento intencional que evita a OP divergir da revisao que
+    // reservou o material — `explodeBOM` com `bomId` explicito ignora
+    // `status`. O gate "sem BOM ativa" so e alcancavel hoje pelo caminho
+    // legado (`bom_id IS NULL`, historico anterior a migration ou liberacao
+    // que nao encontrou BOM ativa), E ainda assim so falha se tambem nao
+    // houver NENHUMA BOM ativa para o produto — por isso o pino e limpo E a
+    // BOM e desativada juntos aqui, simulando uma OP daquela era cujo
+    // produto ficou sem estrutura.
+    await ProductionOrder.update({ bom_id: null }, { where: { id: ctx.productionOrderId } });
     const deactivate = await api()
       .put(`/api/engineering/bom/${ctx.bomId}`)
       .set('Authorization', `Bearer ${token()}`)
@@ -833,7 +850,9 @@ describeIntegration('E2E — cadeia completa: insumo cadastrado ate produto acab
       .set('Authorization', `Bearer ${token()}`);
     expect(order.body.data.status).toBe('in_progress');
 
-    // Reativa a BOM para o caminho feliz seguir.
+    // Restaura o pino e a BOM ativa para o caminho feliz seguir explodindo a
+    // mesma revisao que a liberacao reservou.
+    await ProductionOrder.update({ bom_id: ctx.bomId }, { where: { id: ctx.productionOrderId } });
     const reactivate = await api()
       .put(`/api/engineering/bom/${ctx.bomId}`)
       .set('Authorization', `Bearer ${token()}`)
