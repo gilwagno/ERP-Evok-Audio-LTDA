@@ -22,7 +22,7 @@ mínima), 48-50 superou a expectativa.
 
 | Módulo/subtarefa | Status | Nota | Achado + correção | Cobertura antes → depois | PR |
 |---|---|---|---|---|---|
-| financial/ | aprovado | 47/50 | Selects opcionais "Tipo de nota"/"Centro de custo" no valor padrão (`""`) faziam o zod rejeitar silenciosamente — "Nova conta a pagar" não chamava a API nem mostrava erro. Corrigido com `setValueAs` convertendo `""` → `undefined` antes do resolver. Confirmado pelo crítico: teste falha sem a correção, passa com ela. | 0% → 91,1% linha (agregado do módulo; `FinancialPage.tsx` isolado 86,8%) | branch `test/financial`, PR a abrir |
+| financial/ | aprovado | 47/50 | Selects opcionais "Tipo de nota"/"Centro de custo" no valor padrão (`""`) faziam o zod rejeitar silenciosamente — "Nova conta a pagar" não chamava a API nem mostrava erro. Corrigido com `setValueAs` convertendo `""` → `undefined` antes do resolver. Confirmado pelo crítico: teste falha sem a correção, passa com ela. | 0% → 91,1% linha (agregado do módulo; `FinancialPage.tsx` isolado 86,8%) | branch `test/financial` push feita — abrir em https://github.com/gilwagno/ERP-Evok-Audio-LTDA/pull/new/test/financial |
 
 ### Financial — notas do crítico para a próxima rodada (não bloqueiam a aprovação)
 - `updatePayableCostCenter`/`updateReceivableCostCenter` (reatribuição inline de centro de custo) mockados mas nunca exercitados/asseverados.
