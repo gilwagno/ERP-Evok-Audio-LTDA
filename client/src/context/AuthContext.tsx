@@ -1,4 +1,5 @@
 import * as React from 'react';
+import axios from 'axios';
 
 import * as authApi from '@/api/auth';
 import * as accessProfilesApi from '@/api/accessProfiles';
@@ -109,7 +110,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(loadedUser);
         return loadPermissions();
       })
-      .catch(() => clearStoredToken())
+      .catch((error) => {
+        // Só descarta o token em 401 de fato (token ausente/expirado/
+        // invalidado — já tratado globalmente pelo interceptor do
+        // httpClient). Qualquer outro erro (429 de rate limit, 500, falha
+        // de rede) é transitório: derrubar a sessão aqui forçaria um
+        // usuário legítimo a logar de novo por uma falha momentânea do
+        // servidor, não por token inválido.
+        if (axios.isAxiosError(error) && error.response?.status === 401) {
+          clearStoredToken();
+        }
+      })
       .finally(() => setIsLoading(false));
   }, [loadPermissions]);
 
