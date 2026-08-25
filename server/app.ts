@@ -170,12 +170,12 @@ app.use('/api/employees', require('./src/modules/employees/presentation/routes/e
 app.use('/api/departments', require('./src/modules/departments/presentation/routes/departments'));
 app.use('/api/production-orders', require('./src/modules/production/presentation/routes/productionOrders'));
 app.use('/api/production/downtimes', require('./src/modules/production/presentation/routes/productionDowntimes'));
-// Roteiro de producao (gap G5) — pre-requisito do apontamento obrigatorio (G4).
+app.use('/api/production/cost-settings', require('./src/modules/productionCostSettings/presentation/routes/productionCostSettings'));
+// Roteiro de producao: pre-requisito do apontamento obrigatorio.
 app.use('/api/production/routes', require('./src/modules/production/presentation/routes/productionRoutes'));
-// Plano Mestre de Producao / MPS (gap G17, decisao D-F do dono do produto) — a
-// camada de decisao entre a carteira de pedidos e a ordem de producao. Nao ha
-// gatilho automatico de OP na confirmacao da venda: a OP nasce da liberacao
-// explicita de um plano firmado.
+// Plano Mestre de Producao / MPS: camada de decisao entre a carteira de pedidos
+// e a ordem de producao. Nao ha gatilho automatico de OP na confirmacao da
+// venda: a OP nasce da liberacao explicita de um plano firmado.
 app.use('/api/production/master-plans', require('./src/modules/masterProduction/presentation/routes/masterProductionPlans'));
 app.use('/api/work-centers', require('./src/modules/workCenters/presentation/routes/workCenters'));
 app.use('/api/inventory', require('./src/modules/inventory/presentation/routes/inventory'));
@@ -212,18 +212,15 @@ app.use('/api/jur', require('./src/modules/juridico/presentation/routes/juridico
 app.use('/api/accounting', require('./src/modules/accounting/presentation/routes/accounting'));
 app.use('/api/treasury', require('./src/modules/treasury/presentation/routes/treasury'));
 app.use('/api/budget', require('./src/modules/budget/presentation/routes/budget'));
-// BLOCO 6 RH — modulo NOVO, montado AO LADO de '/api/employees' (que
-// permanece inalterado, RF-RH-006); nao ha conflito de prefixo.
+// Modulo RH dedicado, montado ao lado de '/api/employees' sem conflito de prefixo.
 app.use('/api/rh', require('./src/modules/rh/presentation/routes/rh'));
-// Modulo Diretoria (2026-08-12) — Organograma Executivo, Planejamento
-// Estrategico, Atas de Reuniao e Riscos Corporativos.
+// Modulo Diretoria: organograma executivo, planejamento estrategico, atas de
+// reuniao e riscos corporativos.
 app.use('/api/directorate', require('./src/modules/directorate/presentation/routes/directorate'));
 
-// Achado de auditoria de seguranca (2026-08-12): este diretorio guarda ASO,
-// TRCT de rescisao, contratos e outros documentos sensiveis de RH/Juridico.
-// Servir sem autenticacao deixava qualquer pessoa com a URL acessar o
-// arquivo, sem sessao nem log. `authenticate` exige um JWT valido (mesma
-// checagem usada nas rotas /api/*) antes do express.static liberar o byte.
+// Este diretorio guarda ASO, TRCT de rescisao, contratos e outros documentos
+// sensiveis de RH/Juridico. `authenticate` exige um JWT valido antes do
+// express.static liberar o arquivo.
 app.use('/uploads', authenticate, express.static('uploads'));
 
 app.get('/api', (_req, res) => {

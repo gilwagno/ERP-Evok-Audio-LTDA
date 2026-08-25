@@ -7,23 +7,9 @@ import { describe, expect, it } from 'vitest';
 import { DEPARTMENTS, type DepartmentKey } from '@/lib/departments';
 import { NAV_ITEMS_FOR_TEST } from '@/layouts/AppLayout';
 
-/**
- * 🛡️ Guarda de coerência da navegação por departamento.
- *
- * Nasceu da revisao tecnica de 2026-08-11
- * (`docs/ROADMAP.md`, achados
- * F1–F5). O menu tinha dois itens — "Relatórios de Logística" e
- * "Relatórios de Compras" — apontando para o **mesmo** destino
- * (`/reports?tab=purchasing`). Como o departamento ativo é resolvido pelo
- * primeiro item que casa com a URL, clicar em um levava a barra a acusar o
- * departamento do outro.
- *
- * Aquilo passou por typecheck e pelos 12 arquivos de teste do client sem
- * nenhum ruído, porque **nenhum teste olhava para a coerência do menu** —
- * só para fiação de rota. Este arquivo fecha essa lacuna.
- */
+/** Guarda de coerência da navegação por departamento. */
 describe('navegação por departamento', () => {
-  it('não tem dois itens com o mesmo destino (regressão do achado F1)', () => {
+  it('não tem dois itens com o mesmo destino', () => {
     const seen = new Map<string, string[]>();
     for (const item of NAV_ITEMS_FOR_TEST) {
       seen.set(item.to, [...(seen.get(item.to) ?? []), item.label]);
@@ -82,10 +68,7 @@ describe('navegação por departamento', () => {
   it('o departamento do item bate com o dono do módulo no backend', () => {
     // Cruza o menu com `server/src/shared/domain/accessModules.ts`, onde
     // cada módulo RBAC declara o departamento dono (`owner`, por sigla do
-    // seed). É a guarda que teria pego, em 2026-08-11, "Garantia /
-    // Assistência Técnica" alocada em Qualidade quando os docs a atribuem
-    // a Vendas (pós-venda) — o erro foi encontrado por leitura humana, não
-    // por teste, porque este cruzamento não existia.
+    // seed).
     const HERE = dirname(fileURLToPath(import.meta.url));
     const source = readFileSync(resolve(HERE, '../../../server/src/shared/domain/accessModules.ts'), 'utf8');
 
@@ -118,6 +101,13 @@ describe('navegação por departamento', () => {
       .map(({ item, owner, expected }) => `${item.label}: está em "${item.department}", módulo ${item.module} é de ${owner} (${expected})`);
 
     expect(mismatched).toEqual([]);
+  });
+
+  it('configuração de custeio exige nível approve no menu', () => {
+    expect(NAV_ITEMS_FOR_TEST.find((item) => item.to === '/production/cost-settings')).toMatchObject({
+      module: 'producao',
+      level: 'approve',
+    });
   });
 
   it('destinos com querystring usam uma aba real do ReportsPage', () => {

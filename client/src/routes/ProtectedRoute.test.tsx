@@ -28,6 +28,9 @@ function renderWithRoute(initialPath: string) {
             <Route element={<ModuleRoute module="manutencao" />}>
               <Route path="/maintenance" element={<p>ordens de manutencao</p>} />
             </Route>
+            <Route element={<ModuleRoute module="producao" level="approve" />}>
+              <Route path="/production/cost-settings" element={<p>configuracao de custeio</p>} />
+            </Route>
             <Route element={<AnyModuleRoute modules={['relatorios.producao', 'relatorios.compras']} />}>
               <Route path="/reports" element={<p>relatorios</p>} />
             </Route>
@@ -86,10 +89,9 @@ describe('ProtectedRoute / RoleRoute', () => {
   });
 
   /**
-   * `ModuleRoute` (Bloco E, `docs/ROADMAP.md`)
-   * bloqueia a rota `/maintenance` (nova, ligada a `MaintenanceOrdersTab`)
-   * para um usuario `operator` sem o modulo `manutencao` no perfil de
-   * acesso — mostra a tela de acesso negado, nao a tela do modulo.
+   * `ModuleRoute` bloqueia a rota `/maintenance` para um usuario `operator`
+   * sem o modulo `manutencao` no perfil de acesso — mostra a tela de acesso
+   * negado, nao a tela do modulo.
    */
   it('bloqueia /maintenance para operator sem o modulo manutencao no perfil', async () => {
     localStorage.setItem('evok_erp_token', 'token-valido');
@@ -115,11 +117,30 @@ describe('ProtectedRoute / RoleRoute', () => {
     await waitFor(() => expect(screen.getByText('ordens de manutencao')).toBeInTheDocument());
   });
 
+  it('bloqueia rota de nivel approve para usuario com apenas operate', async () => {
+    localStorage.setItem('evok_erp_token', 'token-valido');
+    mockedAuthApi.getMe.mockResolvedValue({ id: 5, name: 'Operador', email: 'operador@evok.local', role: 'operator' });
+    mockedAccessProfilesApi.getMyPermissions.mockResolvedValue({ modules: { producao: 'operate' }, profile: { id: 4, nome: 'Producao' } });
+
+    renderWithRoute('/production/cost-settings');
+
+    await waitFor(() => expect(screen.queryByText('configuracao de custeio')).not.toBeInTheDocument());
+  });
+
+  it('permite rota de nivel approve para usuario com approve no modulo', async () => {
+    localStorage.setItem('evok_erp_token', 'token-valido');
+    mockedAuthApi.getMe.mockResolvedValue({ id: 6, name: 'Gestor', email: 'gestor@evok.local', role: 'operator' });
+    mockedAccessProfilesApi.getMyPermissions.mockResolvedValue({ modules: { producao: 'approve' }, profile: { id: 5, nome: 'Gestao Producao' } });
+
+    renderWithRoute('/production/cost-settings');
+
+    await waitFor(() => expect(screen.getByText('configuracao de custeio')).toBeInTheDocument());
+  });
+
   /**
-   * `AnyModuleRoute` (Bloco E) libera `/reports` se o usuario tiver
-   * QUALQUER um dos modulos de relatorio informados (OR, nao AND) — aqui
-   * so tem `relatorios.compras`, nao `relatorios.producao`, e ainda assim
-   * acessa (a pagina se auto-filtra por aba dentro dela).
+   * `AnyModuleRoute` libera `/reports` se o usuario tiver QUALQUER um dos
+   * modulos de relatorio informados (OR, nao AND) — aqui so tem
+   * `relatorios.compras`, nao `relatorios.producao`, e ainda assim acessa.
    */
   it('permite acesso a /reports (AnyModuleRoute) com apenas um dos modulos de relatorio', async () => {
     localStorage.setItem('evok_erp_token', 'token-valido');

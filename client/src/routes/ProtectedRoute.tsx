@@ -2,8 +2,14 @@ import { Navigate, Outlet, useLocation } from 'react-router';
 
 import { useAuth } from '@/context/AuthContext';
 import type { UserRole } from '@/api/auth';
-import type { AccessModuleKey } from '@/api/accessProfiles';
+import type { AccessModuleKey, AccessModuleLevel } from '@/api/accessProfiles';
 import { AccessDeniedPage } from '@/pages/AccessDeniedPage';
+
+function hasRequiredModuleLevel(current: AccessModuleLevel | undefined, required: AccessModuleLevel): boolean {
+  if (!current) return false;
+  if (required === 'operate') return true;
+  return current === 'approve';
+}
 
 /**
  * Bloqueia acesso a rotas filhas se não houver sessão autenticada.
@@ -56,8 +62,8 @@ export function RoleRoute({ roles }: { roles: UserRole[] }) {
  * - caso contrário, exige o módulo presente no mapa de permissões
  *   resolvido (`GET /api/auth/me/permissions`).
  */
-export function ModuleRoute({ module }: { module: AccessModuleKey }) {
-  const { hasModuleAccess, permissionsFetchFailed, isPermissionsLoading } = useAuth();
+export function ModuleRoute({ module, level = 'operate' }: { module: AccessModuleKey; level?: AccessModuleLevel }) {
+  const { hasModuleAccess, hasRole, permissions, permissionsFetchFailed, isPermissionsLoading } = useAuth();
 
   if (isPermissionsLoading) {
     return <div className="flex min-h-svh items-center justify-center text-sm text-muted-foreground">Carregando...</div>;
@@ -67,13 +73,17 @@ export function ModuleRoute({ module }: { module: AccessModuleKey }) {
     return <AccessDeniedPage variant="accessDenied" />;
   }
 
+  if (!permissionsFetchFailed && !hasRole('admin') && !hasRequiredModuleLevel(permissions?.[module], level)) {
+    return <AccessDeniedPage variant="accessDenied" />;
+  }
+
   return <Outlet />;
 }
 
 /**
  * Variante de `ModuleRoute` que libera acesso se o usuário tiver QUALQUER
- * um dos módulos em `modules` (OR, não AND) — usado por `/reports` (Bloco
- * E), onde a página se auto-filtra por aba conforme o módulo
+ * um dos módulos em `modules` (OR, não AND) — usado por `/reports`, onde a
+ * página se auto-filtra por aba conforme o módulo
  * (`relatorios.producao`/`relatorios.compras`/`relatorios.custos`), então a
  * rota só precisa bloquear quem não tem acesso a nenhum dos três.
  */

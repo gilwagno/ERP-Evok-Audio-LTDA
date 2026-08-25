@@ -6,18 +6,15 @@ import AppLayout from '@/layouts/AppLayout';
 import LoginPage from '@/pages/LoginPage';
 import ForgotPasswordPage from '@/pages/ForgotPasswordPage';
 import ResetPasswordPage from '@/pages/ResetPasswordPage';
-// Sala de Comando da Diretoria — ocupa `/dashboard`, que era rota órfã
-// (revisao tecnica de 2026-08-11). O antigo `DashboardPage` de 4 KPIs foi
-// substituído por esta visão de cadeia completa.
+// Sala de Comando da Diretoria: visão executiva da cadeia operacional.
 const CommandCenterPage = lazy(() => import('@/pages/executive/CommandCenterPage'));
-// Módulo Diretoria (organograma, planejamento estratégico, atas, riscos
-// corporativos) — entregue em 2026-08-12, `/api/directorate/*`.
+// Módulo Diretoria: organograma, planejamento estratégico, atas e riscos corporativos.
 const DirectoratePage = lazy(() => import('@/pages/executive/DirectoratePage'));
 import HomePage from '@/pages/home/HomePage';
 
 // Landing institucional pública (`/`), exibida ANTES do login — chunk
 // próprio, sem AuthProvider/guard: não deve depender de sessão para
-// renderizar (docs/ROADMAP.md, entrada 2026-08-12).
+// renderizar.
 const LandingPage = lazy(() => import('@/pages/landing/LandingPage'));
 
 // Paginas internas carregadas sob demanda (code-splitting): reduz o bundle
@@ -45,6 +42,7 @@ const MrpPage = lazy(() => import('@/pages/production/MrpPage'));
 const MasterProductionPlanPage = lazy(() => import('@/pages/production/MasterProductionPlanPage'));
 const ShopFloorPage = lazy(() => import('@/pages/production/ShopFloorPage'));
 const WorkCentersPage = lazy(() => import('@/pages/production/WorkCentersPage'));
+const ProductionCostSettingsPage = lazy(() => import('@/pages/production/ProductionCostSettingsPage'));
 const ProductionRoutesPage = lazy(() => import('@/pages/production/ProductionRoutesPage'));
 const ProductionRequisitionsPage = lazy(() => import('@/pages/production/ProductionRequisitionsPage'));
 const QualityPage = lazy(() => import('@/pages/quality/QualityPage'));
@@ -105,9 +103,8 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/home" element={<HomePage />} />
-          {/* Sala de Comando: mesmo módulo da alçada de aprovação da diretoria.
-              Sem esta guarda, qualquer autenticado abria a rota e as 4 queries
-              devolviam 403 (V-2, VARREDURA_DUPLA_2026-08-11.md). */}
+          {/* Sala de Comando: mesmo módulo da alçada de aprovação da diretoria,
+              mantendo a UI alinhada à autorização das APIs executivas. */}
           <Route element={<ModuleRoute module="diretor" />}>
             <Route
               path="/dashboard"
@@ -176,9 +173,9 @@ export default function App() {
             /chamado-predial: auto-serviço de abertura de chamado de
             Manutenção Predial (RF-FAC-040, UC-60) — qualquer usuário
             autenticado abre um chamado, sem exigir o módulo `facilities`,
-            mesmo precedente de /meus-chamados acima (Bloco 2, TI). A gestão
-            completa (triagem/execução) fica em /facilities, atrás de
-            ModuleRoute module="facilities".
+            seguindo o mesmo padrão de /meus-chamados. A gestão completa
+            (triagem/execução) fica em /facilities, atrás de ModuleRoute
+            module="facilities".
           */}
           <Route
             path="/chamado-predial"
@@ -382,8 +379,8 @@ export default function App() {
                 </Suspense>
               }
             />
-            {/* MPS (G17): o caminho é de produção, mas o ator é o PCP — mesmo
-                módulo de acesso de quem opera o MRP, igual ao backend. */}
+            {/* MPS: o caminho é de produção, mas o ator é o PCP; por isso usa
+                o mesmo módulo de acesso de quem opera o MRP. */}
             <Route
               path="/production/master-plans"
               element={
@@ -409,6 +406,16 @@ export default function App() {
               element={
                 <Suspense fallback={<PageFallback />}>
                   <WorkCentersPage />
+                </Suspense>
+              }
+            />
+          </Route>
+          <Route element={<ModuleRoute module="producao" level="approve" />}>
+            <Route
+              path="/production/cost-settings"
+              element={
+                <Suspense fallback={<PageFallback />}>
+                  <ProductionCostSettingsPage />
                 </Suspense>
               }
             />

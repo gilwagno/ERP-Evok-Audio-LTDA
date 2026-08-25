@@ -51,7 +51,7 @@ import {
 
 import { useAuth } from '@/context/AuthContext';
 import type { UserRole } from '@/api/auth';
-import type { AccessModuleKey } from '@/api/accessProfiles';
+import type { AccessModuleKey, AccessModuleLevel } from '@/api/accessProfiles';
 import {
   DEPARTMENTS,
   DIRECTORATES,
@@ -83,12 +83,11 @@ interface NavItem {
    * autenticado, independente de perfil.
    */
   module?: AccessModuleKey;
+  level?: AccessModuleLevel;
   /**
-   * Chave do contador de handoffs (UC-40, Bloco 3, ponto do dono ainda não
-   * respondido — versão mínima e reversível implementada nesta entrega, ver
-   * `docs/ROADMAP.md` rodapé). Mapeia para um valor numérico
-   * derivado de `GET /api/dashboard/handoffs`. Itens sem `badgeKey` nunca
-   * mostram badge.
+   * Chave do contador de handoffs exibido no menu lateral. Mapeia para um
+   * valor numérico derivado de `GET /api/dashboard/handoffs`. Itens sem
+   * `badgeKey` nunca mostram badge.
    */
   badgeKey?: 'recebimento' | 'requisicoes' | 'expedicao' | 'qualidade' | 'compras_devolucoes';
 }
@@ -99,7 +98,7 @@ interface NavSection {
 }
 
 /**
- * 📋 Páginas do sistema, cada uma declarando o **departamento dono**.
+ * Páginas do sistema, cada uma declarando o **departamento dono**.
  *
  * Esta é uma lista PLANA de propósito. As seções do menu não são escritas
  * aqui — elas são **derivadas** em tempo de render, agrupando os itens
@@ -107,13 +106,10 @@ interface NavSection {
  * (`@/lib/departments`). O usuário vê exatamente os departamentos onde o
  * perfil dele tem alguma página, e nada além.
  *
- * Seções fixas escritas à mão já divergiram do organograma real uma vez
- * (F1–F3, `AUDITORIA_AMPLA_2026-08-11.md`) — por isso a derivação.
- *
  * Regras ao mexer nesta lista:
  * 1. `to` é único. Dois itens com o mesmo destino quebram a resolução do
- *    departamento ativo — é literalmente o bug F1. O teste
- *    `AppLayout.navigation.test.tsx` reprova se isso voltar.
+ *    departamento ativo. O teste `AppLayout.navigation.test.tsx` reprova se
+ *    isso voltar.
  * 2. `department` é o **dono do processo**, não quem consulta. Quem
  *    consulta é resolvido pelo módulo de permissão, não pela seção.
  * 3. `module` continua sendo a única regra de acesso (UC-34/UC-35). Este
@@ -130,13 +126,11 @@ const NAV_ITEMS: NavItem[] = [
   { department: 'inicio', label: 'Chamado Predial', to: '/chamado-predial', icon: Wrench },
 
   // ── Diretoria ────────────────────────────────────────────────────────
-  // Módulo `diretor`: o mesmo que já governa a alçada de aprovação
-  // (D-K/RF-JUR-003). Quem aprova é quem enxerga a sala de comando; o
+  // Módulo `diretor`: quem aprova também enxerga a sala de comando; o
   // `admin` entra pelo fallback de papel, como em todo o menu.
   { department: 'diretoria', label: 'Sala de Comando', to: '/dashboard', icon: Crown, module: 'diretor' },
-  // Diretoria (2026-08-12): organograma executivo, planejamento estratégico,
-  // atas de reunião e riscos corporativos, `/api/directorate/*`. Módulo
-  // `diretoria` — não confundir com `diretor` (alçada de aprovação, acima).
+  // Diretoria: organograma executivo, planejamento estratégico, atas de reunião
+  // e riscos corporativos. Não confundir com `diretor`, que é alçada.
   { department: 'diretoria', label: 'Diretoria', to: '/directorate', icon: Workflow, module: 'diretoria' },
 
   // ── Vendas ───────────────────────────────────────────────────────────
@@ -186,6 +180,7 @@ const NAV_ITEMS: NavItem[] = [
   { department: 'producao', label: 'Chão de Fábrica', to: '/production/shop-floor', icon: ClipboardList, module: 'chao_de_fabrica' },
   { department: 'producao', label: 'Roteiros de Fabricação', to: '/production/routes', icon: ListOrdered, module: 'producao' },
   { department: 'producao', label: 'Centros de Trabalho', to: '/production/work-centers', icon: Factory, module: 'centros_de_trabalho' },
+  { department: 'producao', label: 'Configuração de Custeio', to: '/production/cost-settings', icon: Settings2, module: 'producao', level: 'approve' },
   { department: 'producao', label: 'Requisições de Produção', to: '/production/requisitions', icon: ClipboardList, module: 'producao' },
   { department: 'producao', label: 'Relatórios de Produção', to: '/reports?tab=production', icon: BarChart3, module: 'relatorios.producao' },
 
@@ -255,14 +250,9 @@ interface QuickAction {
 }
 
 /**
- * Atalhos de criação por departamento (pedido do dono do produto,
- * 2026-08-06): mesmo mecanismo de link simples usado no card "Atalhos" do
- * `DashboardPage` — sem estado novo, sem query param de auto-abertura de
- * diálogo. O link leva à página de listagem do módulo e o usuário aciona o
- * botão "novo" já existente lá (ex.: `/purchases/requisitions` abre a fila
- * de requisições, onde `RequisitionsPage` já tem seu próprio botão "Nova
- * requisição" com `Dialog` local). Chave = `DepartmentKey` (2026-08-11:
- * antes era o rótulo textual da seção fixa, que deixou de existir).
+ * Atalhos de criação por departamento. O link leva à página de listagem do
+ * módulo e o usuário aciona o botão "novo" já existente lá. Chave =
+ * `DepartmentKey`.
  * Departamentos sem ação de criação óbvia não têm entrada aqui de
  * propósito — o pedido foi explícito em não forçar atalho onde não existe
  * uma ação de criação clara e a seção já lista suas páginas normalmente.
@@ -284,7 +274,7 @@ const SECTION_SHORTCUTS: Partial<Record<DepartmentKey, QuickAction[]>> = {
 };
 
 /**
- * Trilha de navegação **derivada** de `NAV_ITEMS` (2026-08-11).
+ * Trilha de navegação **derivada** de `NAV_ITEMS`.
  *
  * Derivar do menu impede a trilha de divergir dele (a versão manual
  * anterior envelheceu citando seções que não existiam).
@@ -374,11 +364,9 @@ export default function AppLayout() {
   const isAdmin = hasRole('admin');
   const usingRoleFallback = permissionsFetchFailed || isAdmin;
 
-  // Bloco 3 (UC-40, ponto do dono ainda não respondido — versão mínima e
-  // reversível): badge numérico discreto no menu, só para quem tem acesso
-  // ao módulo `dashboard`. Falha da chamada nunca quebra o menu — `data`
-  // fica `undefined` e nenhum badge é exibido (nenhum `onError`/retry
-  // agressivo necessário, `useQuery` já não lança).
+  // Badge numérico discreto no menu, só para quem tem acesso ao módulo
+  // `dashboard`. Falha da chamada nunca quebra o menu: `data` fica
+  // `undefined` e nenhum badge é exibido.
   const hasDashboardAccess = usingRoleFallback || hasModuleAccess('dashboard');
   const { data: handoffs } = useQuery({
     queryKey: ['dashboard-handoffs'],
@@ -415,6 +403,7 @@ export default function AppLayout() {
     if (item.roles && !hasRole(...item.roles)) return false;
     if (!item.module) return true;
     if (usingRoleFallback) return true;
+    if (item.level === 'approve') return permissions?.[item.module] === 'approve';
     return hasModuleAccess(item.module);
   };
 
@@ -432,10 +421,8 @@ export default function AppLayout() {
   const sectionPendingCount = (section: NavSection): number =>
     section.items.reduce((total, item) => total + (badgeCount(item.badgeKey) ?? 0), 0);
 
-  // Agrupamento por diretoria (`05-ORGANOGRAMA_EXECUTIVO.md`). Dá à barra a
-  // leitura do organograma em vez de 18 abas soltas — e resolve o overflow
-  // horizontal que o dono viu em 2026-08-11, quando a barra passava de
-  // Expedição e sumia na borda.
+  // Agrupamento por diretoria: dá à barra a leitura do organograma e evita
+  // excesso de abas horizontais soltas.
   const visibleGroups = DIRECTORATES.map((directorate) => ({
     directorate,
     sections: visibleSections.filter((section) => section.department.directorate === directorate.key),
@@ -490,8 +477,7 @@ export default function AppLayout() {
   //    áreas apontam para o mesmo /reports com tabs diferentes.
   // 2. **Prefixo mais longo vence.** `/production/bom` pertence à
   //    Engenharia e `/production` à Produção; casar pelo primeiro prefixo
-  //    encontrado acusaria o departamento errado — a mesma classe do
-  //    achado F1 da revisao tecnica de 2026-08-11. Por isso ordena por tamanho
+  //    encontrado acusaria o departamento errado. Por isso ordena por tamanho
   //    de `to` antes de procurar, e exige limite de segmento (`/`) para
   //    não deixar `/products` casar com `/products-antigos`.
   const activeItem = [...NAV_ITEMS]
@@ -506,11 +492,8 @@ export default function AppLayout() {
     (activeItem ? visibleSections.find((section) => section.department.key === activeItem.department) : undefined) ??
     visibleSections[0];
 
-  // Sidebar sempre visível quando há uma seção ativa (2026-08-06: antes era
-  // ocultada para departamentos com 1 item só — Início/Vendas —, mas isso
-  // deixava a coluna lateral "vazia" e quebrava a consistência visual com o
-  // resto do app; agora todo departamento mostra a caixa de navegação e,
-  // quando aplicável, os atalhos de criação de `SECTION_SHORTCUTS`).
+  // Sidebar sempre visível quando há uma seção ativa, mantendo a consistência
+  // visual entre departamentos e exibindo atalhos quando aplicável.
   const showSidebar = Boolean(activeSection);
   const sectionShortcuts = activeSection ? (SECTION_SHORTCUTS[activeSection.department.key] ?? []) : [];
 
@@ -602,11 +585,9 @@ export default function AppLayout() {
         </nav>
       </header>
       <div className="flex flex-1 overflow-hidden">
-        {/* Nível 2 (desktop): sidebar com as páginas do departamento ativo +,
+        {/* Nível 2 (desktop): sidebar com as páginas do departamento ativo e,
             quando existir, um bloco "Atalhos" com ações de criação
-            relevantes daquele departamento (`SECTION_SHORTCUTS`). Sempre
-            visível quando há seção ativa — inclusive Início/Vendas, que têm
-            1 página só (2026-08-06). */}
+            relevantes daquele departamento (`SECTION_SHORTCUTS`). */}
         {showSidebar && activeSection && (
           <aside
             key={activeSection.department.key}

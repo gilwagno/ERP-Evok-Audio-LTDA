@@ -1,35 +1,16 @@
 /**
- * Teste de guarda (anti-regressão) do retrofit `authorizeModule` (Bloco
- * 1.2, `docs/ROADMAP.md`): garante que todo arquivo de rota de
- * módulo de negócio em `src/modules/*​/presentation/routes/*.ts` usa o
- * middleware `authorizeModule` do novo modelo de Perfis de Acesso
- * (`docs/business/BUSINESS_RULES.md` §1/§4/§8 — decisão de SUBSTITUIR o
- * `authorize(role)` legado, não empilhar).
+ * Guarda de RBAC: garante que todo arquivo de rota de módulo de negócio usa
+ * o middleware `authorizeModule` do modelo de Perfis de Acesso.
  *
- * Módulos EXCLUÍDOS deliberadamente desta checagem (continuam apenas com
- * `authenticate`/`authorize(role)` ou nem isso — ver enunciado da tarefa
- * de retrofit):
- * - `users`, `auditLogs`, `accessProfiles`: administração global,
- *   exclusivos do papel `admin` (`usuarios`/`audit_logs` não fazem parte
- *   do catálogo de módulos atribuíveis a perfil de área, ver
- *   `BUSINESS_RULES.md` §1).
- * - `auth`: rotas públicas de autenticação (login, register admin-only,
- *   forgot/reset password) — não pertencem a um módulo de área.
- * - `webhooks`: integrações de sistema externo (n8n, Focus NF-e), sem
- *   `authenticate` por natureza.
- * - `intelligentAuditor`: mantido `authorize('admin')` por decisão
- *   explícita do enunciado da tarefa de retrofit ("admin only, mantenha
- *   como está").
- * - Módulos ainda sem módulo de permissão correspondente na matriz de
- *   `BUSINESS_RULES.md` §1 (`categories`, `departments`, `employees`,
- *   `fiscal`, `maintenance`, `serviceOrders`): fora do escopo desta
- *   tarefa — ver pendência de RH/`rh` anotada em `BUSINESS_RULES.md` §1 e
- *   em `docs/ROADMAP.md`.
- *
- * Este teste é propositalmente simples (leitura de arquivo + regex/grep),
- * sem precisar montar o Express nem mockar controllers — serve apenas
- * como rede de segurança para que um novo endpoint de negócio não seja
- * adicionado (ou um existente não seja revertido) sem `authorizeModule`.
+ * Módulos excluídos desta checagem:
+ * - `users`, `auditLogs`, `accessProfiles`: administração global, exclusiva
+ *   do papel `admin`.
+ * - `auth`: rotas públicas de autenticação.
+ * - `webhooks`: integrações de sistema externo.
+ * - `intelligentAuditor`: funcionalidade administrativa isolada.
+ * - `categories`, `departments`, `employees`, `fiscal`, `maintenance`,
+ *   `serviceOrders`: rotas com regra própria ou ainda sem chave dedicada de
+ *   permissão por área.
  *
  * @module tests/unit/module-authorization-map
  */
@@ -58,18 +39,12 @@ const MODULES_REQUIRING_AUTHORIZE_MODULE = [
   'bom',
   'mrp',
   'workCenters',
-  // G17 (2026-08-10): módulo NOVO `masterProduction` — Plano Mestre de
-  // Produção (`/api/production/master-plans`), a camada de decisão entre a
-  // carteira de pedidos e a OP. Todas as rotas atrás de
-  // `authorizeModule('mrp', ...)`: o caminho é de produção, mas o ator é o
-  // PCP — mesmo módulo de acesso de quem já opera o MRP e converte ordem
-  // planejada em OP (ver cabeçalho de `presentation/routes/masterProductionPlans.ts`).
+  'productionCostSettings',
+  // Plano Mestre de Produção: caminho operacional de produção com acesso
+  // controlado pelo módulo do PCP/MRP.
   'masterProduction',
   'nonConformities',
-  // G7 (2026-08-10): módulo NOVO `quality` — registro de inspeção
-  // (`/api/quality/inspections`) e diagnóstico do gate de liberação de lote.
-  // Todas as rotas atrás de `authorizeModule('qualidade', ...)`, no mesmo
-  // módulo de acesso já usado por `nonConformities`.
+  // Inspeções de qualidade e diagnóstico do gate de liberação de lote.
   'quality',
   'assets',
   'traceability',
@@ -87,35 +62,20 @@ const MODULES_REQUIRING_AUTHORIZE_MODULE = [
   'accounting',
   'treasury',
   'budget',
-  // BLOCO 6 RH (2026-08-09): módulo NOVO `/api/rh` — todas as rotas atrás de
-  // `authorizeModule('rh', ...)`, bloqueando a rota inteira (desenho de
-  // `docs/business/BLOCO_6_RH_API.md` §0). Não confundir com o módulo
-  // `employees` (abaixo, na lista de excluídos), que continua aberto a
-  // qualquer autenticado com segregação POR CAMPO (RF-RH-006) — são dois
-  // desenhos deliberadamente diferentes para o mesmo departamento.
+  // Rotas de RH dedicadas ao módulo de área. Não confundir com `employees`,
+  // que tem regra própria e continua na lista de excluídos.
   'rh',
-  // 2026-08-10: módulo NOVO `spreadsheetImport` — carga de cadastro por
-  // planilha (`/api/catalog-import`). Leitura/modelo atrás de
-  // `authorizeModule('produtos')`; simular e importar exigem `produtos` E
-  // `bom` em nível `operate`, porque a mesma operação escreve o cadastro
-  // (`products`/`items`) e a estrutura (`bill_of_materials`) — exigir só um
-  // abriria um caminho para criar BOM sem passar pelo módulo que a protege
-  // (ver cabeçalho de `presentation/routes/catalogImport.ts`).
+  // Carga de cadastro por planilha. Simular/importar exige autorização nos
+  // módulos que protegem cadastro de itens e estrutura de produto.
   'spreadsheetImport',
-  // Módulo NOVO Diretoria (2026-08-12): Organograma Executivo, Planejamento
-  // Estratégico, Atas de Reunião e Riscos Corporativos
-  // (`/api/directorate/*`), atrás de `authorizeModule('diretoria', ...)`.
-  // Única exceção do módulo é `GET /org-chart`, que usa apenas
-  // `authenticate` — deliberado (organograma não é segredo interno) e
-  // coberto por teste de integração dedicado, não por esta guarda.
+  // Diretoria: organograma executivo, planejamento estratégico, atas de
+  // reunião e riscos corporativos.
   'directorate',
 ];
 
 /**
- * Módulos deliberadamente fora do escopo do retrofit (ver cabeçalho deste
- * arquivo). Listados explicitamente para que a lista acima + esta lista
- * cubram 100% de `src/modules/*`, evitando que um módulo novo passe
- * despercebido (nem testado, nem excluído conscientemente).
+ * Módulos deliberadamente fora desta checagem. Listados explicitamente para
+ * que a lista acima + esta lista cubram 100% de `src/modules/*`.
  */
 const MODULES_EXCLUDED = [
   'accessProfiles',
@@ -178,14 +138,9 @@ describe('module-authorization-map (guarda anti-regressão authorizeModule)', ()
   );
 
   /**
-   * `laboratory` e `engineering` são os PILOTOS originais (anteriores a
-   * esta tarefa de retrofit) e adotaram deliberadamente o modo aditivo
-   * (`authorizeModule(...)` + `authorize(role)` compostos, ver comentário
-   * de cabeçalho de ambos os arquivos) — não fazem parte do escopo desta
-   * tarefa (que só cobre os módulos listados no enunciado) e por isso são
-   * excluídos apenas desta checagem específica de "substituir, não
-   * empilhar". A checagem anterior (uso de `authorizeModule`) continua
-   * valendo para os dois.
+   * `laboratory` e `engineering` mantêm autorização composta
+   * (`authorizeModule(...)` + `authorize(role)`). A checagem anterior, de uso
+   * obrigatório de `authorizeModule`, continua valendo para os dois.
    */
   const MODULES_SUBSTITUTED_NOT_STACKED = MODULES_REQUIRING_AUTHORIZE_MODULE.filter(
     (moduleDir) => moduleDir !== 'laboratory' && moduleDir !== 'engineering',
@@ -199,8 +154,8 @@ describe('module-authorization-map (guarda anti-regressão authorizeModule)', ()
         const content = fs
           .readFileSync(filePath, 'utf-8')
           // Remove comentários de bloco JSDoc (`/** ... */`) antes de
-          // procurar chamadas reais de codigo — os cabecalhos de retrofit
-          // mencionam `authorize(role)` em prosa (dentro de backticks),
+          // procurar chamadas reais de codigo — alguns cabecalhos mencionam
+          // `authorize(role)` em prosa (dentro de backticks),
           // o que nao deve ser confundido com uma chamada de middleware.
           .replace(/\/\*[\s\S]*?\*\//g, '');
 

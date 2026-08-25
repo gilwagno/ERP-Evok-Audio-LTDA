@@ -20,9 +20,8 @@ function createControllerMock() {
 }
 
 /**
- * Mock de `authenticate`/`authorizeModule` para os testes de retrofit
- * (Bloco 1.2, `docs/ROADMAP.md`). Reproduz a formula de
- * `docs/business/BUSINESS_RULES.md` §4 em memoria, sem depender do banco:
+ * Mock de `authenticate`/`authorizeModule` para os testes de RBAC. Reproduz
+ * a regra de permissao por modulo em memoria, sem depender do banco:
  * - `x-test-role: admin` sempre libera (§3), qualquer modulo/nivel.
  * - Demais papeis autenticam com `permissions` vindo do header
  *   `x-test-permissions` (JSON `{ [module]: 'operate' | 'approve' }`).
@@ -234,6 +233,18 @@ describe('RBAC critical write routes (authorizeModule retrofit)', () => {
       method: 'put',
       path: '/api/production-orders/10/status',
       moduleKey: 'producao',
+    });
+  });
+
+  it('protege configuracao de custeio de producao em nivel approve', async () => {
+    await expectRbacFlow({
+      routeModulePath: '../../src/modules/productionCostSettings/presentation/routes/productionCostSettings',
+      controllerModulePath: '../../src/modules/productionCostSettings/presentation/controllers/productionCostSettingsController',
+      mountPath: '/api/production/cost-settings',
+      method: 'put',
+      path: '/api/production/cost-settings/',
+      moduleKey: 'producao',
+      requiredLevel: 'approve',
     });
   });
 

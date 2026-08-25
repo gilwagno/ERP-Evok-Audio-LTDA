@@ -9,16 +9,15 @@
  * uma taxa de mao-de-obra de fallback para etapas de rota sem
  * `work_center_id` estruturado.
  *
- * Decisao de modelagem (roadmap pos-Go-Live, item 7/9 LEVANTAMENTO_ERP): uma
- * taxa global simples e configuravel, sem sistema completo de centros de
- * custo — ver docs/database/DATABASE.md para o racional e o contrato de uso pelo
- * proximo agente (calculo de custeio).
+ * Taxa global simples e configuravel, sem sistema completo de centros de
+ * custo. O racional operacional fica em docs/database/DATABASE.md.
  */
 
 import { DataTypes } from 'sequelize';
 import { sequelize } from '../config/database';
 
 type OverheadCalculationBasis = 'material_labor' | 'labor_only' | 'material_only';
+const MAX_OVERHEAD_RATE_PERCENT = 999.999999;
 
 interface ProductionCostSettingsAttributes {
   id: number;
@@ -41,7 +40,7 @@ const ProductionCostSettings = sequelize.define('ProductionCostSettings', {
     type: DataTypes.DECIMAL(9, 6),
     allowNull: false,
     defaultValue: 0,
-    validate: { min: 0, max: 1000 },
+    validate: { min: 0, max: MAX_OVERHEAD_RATE_PERCENT },
     comment: 'Percentual de rateio de overhead aplicado sobre a base escolhida (ex.: 25.5 = 25,5%)'
   },
   default_labor_rate_per_hour: {
