@@ -322,6 +322,45 @@ describe('Production Order Lifecycle (F.10)', () => {
       }
     });
 
+    // Pesquisa BOM (docs/producao/PESQUISA_BOM_REFERENCIAS.md, backlog "amarrar
+    // OP a revisao de BOM usada"): a liberacao PINA a BOM resolvida na
+    // explosao (`explosion.bom_id`) em `production_orders.bom_id`, para a
+    // conclusao (mais tarde, possivelmente apos uma nova revisao ser ativada)
+    // consumir e custear pela MESMA BOM que foi reservada aqui.
+    it('pina bom_id resolvido na explosao ao liberar (para a conclusao usar a mesma revisao depois)', async () => {
+      const productionOrderRepository = {
+        listTrackingByOrderForUpdate: jest.fn(async () => []),
+        findActiveRouteWithStepsByProduct: jest.fn(async () => null),
+        bulkCreateTracking: jest.fn(async () => []),
+        findByIdForUpdate: jest.fn(async () => ({
+          id: 1,
+          status: 'planned',
+          order_number: 'OP-2026-0001',
+          product_id: 1,
+          quantity: 10,
+          due_date: new Date('2026-08-20'),
+          get: function() { return this; }
+        })),
+        update: jest.fn(),
+        findByIdWithProductSummary: jest.fn(async () => ({ id: 1, status: 'released' })),
+      };
+
+      BomService.checkAvailability.mockResolvedValueOnce({ available: true });
+      BomService.explodeBOM.mockResolvedValueOnce({
+        bom_id: 77,
+        components: [{ component_id: 101, quantity: 5 }],
+      });
+
+      const useCase = new ChangeProductionOrderStatusUseCase(productionOrderRepository);
+      await useCase.execute({ id: 1, status: 'released', user_id: 1 });
+
+      expect(productionOrderRepository.update).toHaveBeenCalledWith(
+        1,
+        expect.objectContaining({ bom_id: 77 }),
+        expect.anything(),
+      );
+    });
+
     it('libera reservas ao cancelar OP em status released/in_progress/paused', async () => {
       const productionOrderRepository = {
         listTrackingByOrderForUpdate: jest.fn(async () => []),
@@ -436,6 +475,107 @@ describe('Production Order Lifecycle (F.10)', () => {
 
       expect(productionOrderRepository.update).toHaveBeenCalled();
       expect(LotControl.create).toHaveBeenCalled();
+    });
+
+    // Pesquisa BOM (docs/producao/PESQUISA_BOM_REFERENCIAS.md): a conclusao
+    // deve explodir a BOM PINADA na liberacao (`order.bom_id`), nao "a ativa
+    // agora" — senao uma revisao aprovada enquanto a OP estava em andamento
+    // faria a conclusao consumir/custear por componentes diferentes dos que
+    // foram reservados.
+    it('conclusao explode a BOM pinada na liberacao (order.bom_id), nao a BOM ativa do momento', async () => {
+      jest.clearAllMocks();
+
+      const productionOrderRepository = {
+        ...trackingRepoStubs(),
+        findByIdForUpdate: jest.fn(async () => ({
+          id: 1,
+          status: 'in_progress',
+          order_number: 'OP-2026-0001',
+          product_id: 1,
+          quantity: 10,
+          bom_id: 77,
+          due_date: new Date('2026-08-20'),
+          get: function() { return this; }
+        })),
+        update: jest.fn(),
+        findByIdWithProductSummary: jest.fn(async () => ({ id: 1, status: 'completed' })),
+        findProductById: jest.fn(async () => ({ id: 101, reserved_quantity: 5 })),
+      };
+
+      BomService.explodeBOM.mockResolvedValue({
+        bom_id: 77,
+        components: [{ component_id: 101, quantity: 5 }],
+        total_cost: 100,
+      });
+
+      LotControl.findOne.mockResolvedValue({
+        id: 1,
+        lot_number: 'LOT-2026-001',
+        status: 'available',
+        expires_at: null,
+        quantity_available: 10,
+        update: jest.fn(async () => ({})),
+      });
+
+      const useCase = new ChangeProductionOrderStatusUseCase(productionOrderRepository);
+      await useCase.execute({
+        id: 1,
+        status: 'completed',
+        quantity_produced: 10,
+        user_id: 1,
+        lot_consumptions: [{ product_id: 101, lot_control_id: 1, quantity: 5 }],
+        finished_lot_number: 'LOT-FINISHED-001',
+      });
+
+      expect(BomService.explodeBOM).toHaveBeenCalledWith(1, 10, expect.objectContaining({ bomId: 77 }));
+    });
+
+    it('conclusao de OP legada (bom_id NULL, liberada antes desta migration) cai no fallback: explode a BOM ativa do produto', async () => {
+      jest.clearAllMocks();
+
+      const productionOrderRepository = {
+        ...trackingRepoStubs(),
+        findByIdForUpdate: jest.fn(async () => ({
+          id: 1,
+          status: 'in_progress',
+          order_number: 'OP-2026-0001',
+          product_id: 1,
+          quantity: 10,
+          bom_id: null,
+          due_date: new Date('2026-08-20'),
+          get: function() { return this; }
+        })),
+        update: jest.fn(),
+        findByIdWithProductSummary: jest.fn(async () => ({ id: 1, status: 'completed' })),
+        findProductById: jest.fn(async () => ({ id: 101, reserved_quantity: 5 })),
+      };
+
+      BomService.explodeBOM.mockResolvedValue({
+        bom_id: 88,
+        components: [{ component_id: 101, quantity: 5 }],
+        total_cost: 100,
+      });
+
+      LotControl.findOne.mockResolvedValue({
+        id: 1,
+        lot_number: 'LOT-2026-001',
+        status: 'available',
+        expires_at: null,
+        quantity_available: 10,
+        update: jest.fn(async () => ({})),
+      });
+
+      const useCase = new ChangeProductionOrderStatusUseCase(productionOrderRepository);
+      await useCase.execute({
+        id: 1,
+        status: 'completed',
+        quantity_produced: 10,
+        user_id: 1,
+        lot_consumptions: [{ product_id: 101, lot_control_id: 1, quantity: 5 }],
+        finished_lot_number: 'LOT-FINISHED-001',
+      });
+
+      expect(BomService.explodeBOM).toHaveBeenCalledWith(1, 10, expect.objectContaining({ bomId: undefined }));
     });
 
     // G3: a conclusao libera a reserva DESTA OP antes de consumir. Antes de

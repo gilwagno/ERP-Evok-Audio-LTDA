@@ -428,19 +428,38 @@ class BomService {
     // reserva, consome e custeia.
     const throughSubassemblies = options.throughSubassemblies === true;
 
-    // Busca a BOM ativa do produto
-    const bom = await BillOfMaterial.findOne({
-      where: { product_id: productId, status: 'active' },
-      include: [{
-        model: BillOfMaterialItem,
-        as: 'items',
-        order: [['bom_level', 'ASC'], ['sequence_order', 'ASC']]
-      }]
-    });
+    // `options.bomId`: explode uma BOM ESPECÍFICA (pinada), não "a ativa do
+    // produto agora" — usado na conclusão de OP para consumir/custear pela
+    // mesma revisão pinada na liberação (`production_orders.bom_id`, ver
+    // migration `20260825-000053`), mesmo que uma revisão mais nova já
+    // tenha sido aprovada e ativada nesse meio-tempo. Por isso a busca por
+    // `bomId` NÃO filtra por `status: 'active'` — uma BOM pinada pode
+    // legitimamente já estar `superseded` quando a OP é concluída.
+    const bom = options.bomId
+      ? await BillOfMaterial.findOne({
+          where: { id: options.bomId, product_id: productId },
+          include: [{
+            model: BillOfMaterialItem,
+            as: 'items',
+            order: [['bom_level', 'ASC'], ['sequence_order', 'ASC']]
+          }]
+        })
+      : await BillOfMaterial.findOne({
+          where: { product_id: productId, status: 'active' },
+          include: [{
+            model: BillOfMaterialItem,
+            as: 'items',
+            order: [['bom_level', 'ASC'], ['sequence_order', 'ASC']]
+          }]
+        });
 
     if (!bom) {
       throw Object.assign(
-        new Error(`Produto ID ${productId} não possui BOM ativa. Crie uma BOM primeiro.`),
+        new Error(
+          options.bomId
+            ? `BOM ID ${options.bomId} (pinada) não encontrada para o produto ID ${productId}.`
+            : `Produto ID ${productId} não possui BOM ativa. Crie uma BOM primeiro.`
+        ),
         { statusCode: 404 }
       );
     }
