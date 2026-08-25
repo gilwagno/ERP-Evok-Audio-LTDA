@@ -257,7 +257,21 @@ function AccountsTab({ canWrite }: { canWrite: boolean }) {
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <Label htmlFor="invoice_type">Tipo de nota</Label>
-                    <SelectNative id="invoice_type" defaultValue="" {...register('invoice_type')}>
+                    {/*
+                      `setValueAs` converte a opção padrão ("") para
+                      `undefined` ANTES da validação zod. Sem isso,
+                      `z.enum(['nfe','nfse']).optional()` recebe a string ""
+                      (não `undefined`) quando o campo é deixado no padrão
+                      "Não informado" e falha a validação silenciosamente —
+                      sem nenhum `errors.invoice_type` renderizado na tela, o
+                      submit simplesmente não acontecia. Achado real
+                      confirmado por teste (FinancialPage.test.tsx).
+                    */}
+                    <SelectNative
+                      id="invoice_type"
+                      defaultValue=""
+                      {...register('invoice_type', { setValueAs: (value) => (value === '' ? undefined : value) })}
+                    >
                       <option value="">Não informado</option>
                       {Object.entries(INVOICE_TYPE_LABEL).map(([value, label]) => (
                         <option key={value} value={value}>
@@ -271,7 +285,12 @@ function AccountsTab({ canWrite }: { canWrite: boolean }) {
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <Label htmlFor="cost_center_id">Centro de custo</Label>
-                    <SelectNative id="cost_center_id" defaultValue="" {...register('cost_center_id')}>
+                    {/* Mesmo achado/correção do `invoice_type` acima, aplicado a `cost_center_id`. */}
+                    <SelectNative
+                      id="cost_center_id"
+                      defaultValue=""
+                      {...register('cost_center_id', { setValueAs: (value) => (value === '' ? undefined : value) })}
+                    >
                       <option value="">Sem centro de custo</option>
                       {activeCostCenters.map((costCenter) => (
                         <option key={costCenter.id} value={costCenter.id}>
