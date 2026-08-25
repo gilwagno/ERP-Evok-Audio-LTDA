@@ -8,6 +8,7 @@ import { Plus, Trash2, GitBranch, Search } from 'lucide-react';
 import * as bomApi from '@/api/bom';
 import * as productsApi from '@/api/products';
 import { extractApiErrorMessage } from '@/api/httpClient';
+import { formatCurrency } from '@/lib/format';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -49,6 +50,7 @@ export default function BomPage() {
   const [debouncedProductSearch, setDebouncedProductSearch] = React.useState('');
   const [explodedBom, setExplodedBom] = React.useState<bomApi.Bom | null>(null);
   const [exploded, setExploded] = React.useState<bomApi.ExplodedComponent[] | null>(null);
+  const [explosionCost, setExplosionCost] = React.useState<number | null>(null);
   const [explosionQuantity, setExplosionQuantity] = React.useState('1');
   const [isExploding, setIsExploding] = React.useState(false);
   const [explosionError, setExplosionError] = React.useState<string | null>(null);
@@ -102,11 +104,13 @@ export default function BomPage() {
 
     setExplodedBom(bom);
     setExploded(null);
+    setExplosionCost(null);
     setExplosionError(null);
     setIsExploding(true);
     try {
       const result = await bomApi.explodeBom(bom.id, quantity);
       setExploded(result.components);
+      setExplosionCost(result.total_cost);
     } catch (error) {
       setExplosionError(extractApiErrorMessage(error, 'Não foi possível explodir a estrutura.'));
     } finally {
@@ -117,6 +121,7 @@ export default function BomPage() {
   function closeExplosion() {
     setExplodedBom(null);
     setExploded(null);
+    setExplosionCost(null);
     setExplosionError(null);
     setIsExploding(false);
   }
@@ -185,26 +190,51 @@ export default function BomPage() {
 
                 <div className="flex flex-col gap-2">
                   <Label>Componentes</Label>
-                  {fields.map((field, index) => (
-                    <div key={field.id} className="flex items-end gap-2">
-                      <div className="flex-1">
-                        <SelectNative {...register(`items.${index}.component_product_id`)} defaultValue="" disabled={isLoadingProducts}>
-                          <option value="" disabled>
-                            {isLoadingProducts ? 'Buscando produtos...' : 'Componente...'}
-                          </option>
-                          {products?.data.map((product) => (
-                            <option key={product.id} value={product.id}>
-                              {product.code} — {product.name}
-                            </option>
-                          ))}
-                        </SelectNative>
+                  {fields.map((field, index) => {
+                    const itemErrors = errors.items?.[index];
+                    return (
+                      <div key={field.id} className="flex flex-col gap-1">
+                        <div className="flex items-end gap-2">
+                          <div className="flex-1">
+                            <Label htmlFor={`items.${index}.component_product_id`} className="sr-only">
+                              Componente
+                            </Label>
+                            <SelectNative
+                              id={`items.${index}.component_product_id`}
+                              aria-label="Componente"
+                              {...register(`items.${index}.component_product_id`)}
+                              defaultValue=""
+                              disabled={isLoadingProducts}
+                            >
+                              <option value="" disabled>
+                                {isLoadingProducts ? 'Buscando produtos...' : 'Componente...'}
+                              </option>
+                              {products?.data.map((product) => (
+                                <option key={product.id} value={product.id}>
+                                  {product.code} — {product.name}
+                                </option>
+                              ))}
+                            </SelectNative>
+                          </div>
+                          <Input
+                            type="number"
+                            step="any"
+                            placeholder="Qtd."
+                            aria-label="Quantidade do componente"
+                            className="w-24"
+                            {...register(`items.${index}.quantity`)}
+                          />
+                          <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} disabled={fields.length === 1} aria-label="Remover componente">
+                            <Trash2 className="size-4" />
+                          </Button>
+                        </div>
+                        {itemErrors?.component_product_id && (
+                          <p className="text-sm text-destructive">{itemErrors.component_product_id.message}</p>
+                        )}
+                        {itemErrors?.quantity && <p className="text-sm text-destructive">{itemErrors.quantity.message}</p>}
                       </div>
-                      <Input type="number" step="any" placeholder="Qtd." className="w-24" {...register(`items.${index}.quantity`)} />
-                      <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} disabled={fields.length === 1} aria-label="Remover componente">
-                        <Trash2 className="size-4" />
-                      </Button>
-                    </div>
-                  ))}
+                    );
+                  })}
                   {errors.items?.message && <p className="text-sm text-destructive">{errors.items.message}</p>}
                   <Button type="button" variant="outline" size="sm" onClick={() => append({ component_product_id: undefined, quantity: 1 } as never)}>
                     <Plus className="size-3" /> Adicionar componente
@@ -287,7 +317,7 @@ export default function BomPage() {
       <Pagination pagination={data?.pagination} onPageChange={setPage} />
 
       <Dialog open={Boolean(explodedBom)} onOpenChange={(nextOpen) => !nextOpen && closeExplosion()}>
-        <DialogContent>
+        <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>Explosão — {explodedBom?.product?.name}</DialogTitle>
           </DialogHeader>
@@ -295,15 +325,46 @@ export default function BomPage() {
           {isExploding && <p className="text-sm text-muted-foreground">Calculando explosão...</p>}
           {explosionError && <p className="text-sm text-destructive">{explosionError}</p>}
           {!isExploding && !explosionError && (
-            <ul className="flex flex-col gap-1 text-sm">
-              {exploded?.map((component) => (
-                <li key={component.component_id} className="flex justify-between border-b py-1">
-                  <span>{component.component_name ?? component.component_id}</span>
-                  <span>{component.quantity}</span>
-                </li>
-              ))}
-              {exploded?.length === 0 && <li className="text-muted-foreground">Sem componentes.</li>}
-            </ul>
+            <>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Componente</TableHead>
+                    <TableHead className="text-right">Qtd. necessária</TableHead>
+                    <TableHead className="text-right">Custo unit.</TableHead>
+                    <TableHead className="text-right">Custo total</TableHead>
+                    <TableHead className="text-right">Em estoque</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {exploded?.map((component) => {
+                    const short = component.stock_available < component.quantity;
+                    return (
+                      <TableRow key={component.component_id}>
+                        <TableCell>{component.component_name ?? component.component_id}</TableCell>
+                        <TableCell className="text-right">{component.quantity}</TableCell>
+                        <TableCell className="text-right">{formatCurrency(component.unit_cost)}</TableCell>
+                        <TableCell className="text-right">{formatCurrency(component.total_cost)}</TableCell>
+                        <TableCell className={`text-right ${short ? 'font-medium text-destructive' : ''}`}>
+                          {component.stock_available}
+                          {short && ' (insuficiente)'}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                  {exploded?.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center text-muted-foreground">
+                        Sem componentes.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+              {explosionCost !== null && (
+                <p className="text-right text-sm font-medium">Custo total da produção: {formatCurrency(explosionCost)}</p>
+              )}
+            </>
           )}
         </DialogContent>
       </Dialog>

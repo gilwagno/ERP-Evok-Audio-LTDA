@@ -79,4 +79,71 @@ test.describe('Estrutura de Produto (BOM)', () => {
     await page.getByLabel('Buscar produto').fill('AF-12');
     await expect.poll(() => productSearch).toBe('AF-12');
   });
+
+  test('cria uma estrutura nova clicando em cada botão do fluxo em browser real', async ({ page }) => {
+    let createRequestBody: unknown = null;
+
+    await page.route(/\/api\/engineering\/bom(?:[/?]|$)/, async (route) => {
+      const request = route.request();
+
+      if (request.method() === 'POST') {
+        createRequestBody = request.postDataJSON();
+        await route.fulfill({
+          json: { success: true, data: { bom: { id: 3, product_id: 10, revision: '01', status: 'active' }, items: [] } },
+        });
+        return;
+      }
+
+      await route.fulfill({
+        json: {
+          success: true,
+          data: [{ id: 1, product_id: 10, product: { id: 10, code: 'AF-12', name: 'Alto-falante 12' }, revision: '02', status: 'active' }],
+          pagination: { total: 1, page: 1, limit: 20, totalPages: 1 },
+        },
+      });
+    });
+
+    await page.route(/\/api\/products(?:\?|$)/, async (route) => {
+      await route.fulfill({
+        json: {
+          success: true,
+          data: [
+            { id: 10, code: 'AF-12', name: 'Alto-falante 12', price: '0', cost_price: '0', quantity: '0', min_quantity: '0', status: 'active', unit: 'UN' },
+            { id: 20, code: 'BOB-01', name: 'Bobina', price: '0', cost_price: '20', quantity: '10', min_quantity: '0', status: 'active', unit: 'UN' },
+          ],
+          pagination: { total: 2, page: 1, limit: 50, totalPages: 1 },
+        },
+      });
+    });
+
+    await page.goto('/production/bom', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('button', { name: /nova estrutura/i }).click();
+
+    // Clica em "Criar estrutura" vazio primeiro — o botão precisa existir e
+    // recusar o submit com erro visível, não falhar silenciosamente.
+    await page.getByRole('button', { name: 'Criar estrutura' }).click();
+    await expect(page.getByText('Selecione o produto acabado.')).toBeVisible();
+    await expect(page.getByText('Selecione um componente.')).toBeVisible();
+
+    await page.getByLabel('Produto acabado').selectOption('10');
+
+    // "Adicionar componente" precisa de fato adicionar uma segunda linha —
+    // e "Remover componente" precisa de fato removê-la, não só existir na tela.
+    await page.getByRole('button', { name: 'Adicionar componente' }).click();
+    await expect(page.getByRole('button', { name: 'Remover componente' })).toHaveCount(2);
+    await page.getByRole('button', { name: 'Remover componente' }).last().click();
+    await expect(page.getByRole('button', { name: 'Remover componente' })).toHaveCount(1);
+
+    await page.getByLabel('Componente', { exact: true }).selectOption('20');
+    await page.getByLabel('Quantidade do componente').fill('6');
+    await page.getByRole('button', { name: 'Criar estrutura' }).click();
+
+    await expect.poll(() => createRequestBody).toEqual({
+      product_id: 10,
+      items: [{ component_product_id: 20, quantity: 6 }],
+    });
+    // Sucesso fecha o diálogo — se o handler de submit não disparasse a
+    // chamada certa, o diálogo ficaria aberto com o erro de negócio da API.
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+  });
 });
