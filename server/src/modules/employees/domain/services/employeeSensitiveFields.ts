@@ -26,8 +26,8 @@ export interface RequestingUserContext {
  * `docs/business/briefs/BRIEF_RH_2026-08-06.md` (BR-RH-020).
  *
  * `pcd` — ADICIONADO no BLOCO 6 RH (RF-RH-067, migration
- * `20260808-000011`). Achado 11 da auditoria cruzada
- * (`docs/business/BLOCO_6_RH_AUDITORIA.md`): sem esta adição, a condição de
+ * `20260808-000011`). Achado 11 da revisao tecnica
+ * (`docs/ROADMAP.md`): sem esta adição, a condição de
  * PCD de qualquer funcionário ficaria visível a todo autenticado via
  * `GET /api/employees` assim que a coluna existisse — dado de saúde
  * (LGPD art. 5º II), mais restrito que a maioria dos campos já protegidos

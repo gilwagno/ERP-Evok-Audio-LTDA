@@ -97,7 +97,7 @@ class CreateNonConformityUseCase extends UseCase<CreateNonConformityInput, any> 
    * produção interna) NÃO alteram nenhum rating — não há como atribuir a
    * responsabilidade a um fornecedor sem essa rastreabilidade.
    *
-   * Devolução ao fornecedor (Bloco B, docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md):
+   * Devolução ao fornecedor (Bloco B, docs/ROADMAP.md):
    * quando `immediate_action = 'return_supplier'`, a MESMA transação
    * também aciona `SupplierReturnHandler.applySupplierReturn` — estorna
    * estoque (item produtivo/uso-consumo, via `purchase_item_id`) ou muda

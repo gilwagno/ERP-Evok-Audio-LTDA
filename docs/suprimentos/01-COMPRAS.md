@@ -47,7 +47,7 @@
 
 ### Segregação de função — quem solicita não aprova (D-K, 2026-08-10)
 
-Decisão do dono do produto em 2026-08-10 (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`
+Decisão do dono do produto em 2026-08-10 (`docs/ROADMAP.md`
 §4, D-K): **o aprovador nunca pode ser o solicitante**. É controle interno
 clássico (nenhuma compra é pedida e aprovada pela mesma pessoa), e agora é
 regra **no código**, não recomendação escrita.
@@ -102,12 +102,12 @@ Três coisas que costumam gerar dúvida:
    o(s) aprovador(es) reais no domínio `@evokaudio.com.br` — quem de fato
    assina alçada e importação na empresa. `IMPLANTACAO@` é conta de
    implantação, não substitui a diretoria no papel de aprovador. Ver
-   `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4, D-K item 2.
+   `docs/ROADMAP.md` §4, D-K item 2.
 
 Não travados por esta regra (avaliados e **não** autorizados nesta rodada):
 adjudicação de cotação (`POST /api/rfqs/:id/award`) e recebimento
 (`POST /api/purchases/:id/receive`) — ver §"Achados" em
-`docs/governance/TODO.md`, entrada 2026-08-10 D-K.
+`docs/ROADMAP.md`, entrada 2026-08-10 D-K.
 
 ### Categorias de Compra
 
@@ -149,7 +149,7 @@ adjudicação de cotação (`POST /api/rfqs/:id/award`) e recebimento
 > não são declaráveis por `PATCH /:id/status`.
 >
 > Achado **P2-10** de
-> `docs/governance/auditorias/AUDITORIA_CONSISTENCIA_CADEIA_PRODUTO_2026-08-10.md`.
+> `docs/ROADMAP.md`.
 
 ```sql
 -- REQUISIÇÃO DE COMPRA (antes do pedido)

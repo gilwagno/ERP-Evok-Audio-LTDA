@@ -22,12 +22,12 @@
  * `employee_id`/`contract_id`/`job_history_id` sao preenchidos na conclusao
  * (RF-RH-009, mesma transacao) — FK RESTRICT, nullable ate a conclusao.
  *
- * CORRIGIDO pelo `AuditorIntegrador` em 2026-08-09: `department_id`,
+ * CORRIGIDO pelo `revisao tecnica` em 2026-08-09: `department_id`,
  * `job_position_id`, `candidate_cpf` e `planned_start_date` faltavam nesta
  * migration apesar de exigidos/aceitos pelo contrato de API
  * (`docs/business/BLOCO_6_RH_API.md` §4.1, `POST /admission-processes`) —
  * a tabela nao sustentava o payload documentado. Ver
- * `docs/business/BLOCO_6_RH_AUDITORIA.md` achado #1.
+ * `docs/ROADMAP.md` ajuste tecnico #1.
  *
  * CORRIGIDO pelo programador (passo 4, 2026-08-09): `aso_requested_at`
  * tambem faltava apesar de exigido pelo contrato de API

@@ -57,7 +57,7 @@ describe('Use cases de ativos (assets)', () => {
       // removido sem atualizar o use case, este teste falha primeiro.
       const validStatusValues = (Asset.rawAttributes.status as any).values;
       expect(validStatusValues).toContain('decommissioned');
-      // Reproduz o bug real corrigido pela auditoria de 2026-08-06: 'inactive'
+      // Reproduz o bug real corrigido por revisao tecnica de 2026-08-06: 'inactive'
       // NUNCA existiu no enum e derrubava DELETE /api/assets/:id com 500.
       expect(validStatusValues).not.toContain('inactive');
 

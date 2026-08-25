@@ -7,7 +7,7 @@ const supplierController = require('../controllers/supplierController');
  * Rotas do módulo `suppliers` (Clean Architecture), montadas sob `/api/suppliers`
  * em `server/index.ts`.
  *
- * RETROFIT `authorizeModule('fornecedores')` (docs/governance/TODO.md,
+ * RETROFIT `authorizeModule('fornecedores')` (docs/ROADMAP.md,
  * Bloco 1.2 retrofit geral — substitui `authorize(role)` legado conforme
  * decisão de `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view`
  * implicito, escritas exigem `operate`. Remoção (delete) é tratada como

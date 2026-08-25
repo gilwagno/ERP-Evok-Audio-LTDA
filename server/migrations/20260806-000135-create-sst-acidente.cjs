@@ -21,8 +21,8 @@
  * atualização controlada de 2 colunas específicas em `sst_acidentes`
  * (consolidado, para leitura rápida) MAIS uma tabela insert-only
  * `sst_acidente_complementos` (quem, quando, valor anterior/novo, motivo)
- * — ver criação da tabela abaixo. Ajuste feito na auditoria cruzada
- * (`AuditorIntegrador`, 2026-08-06): a primeira versão desta migration não
+ * — ver criação da tabela abaixo. Ajuste feito na revisao tecnica
+ * (`revisao tecnica`, 2026-08-06): a primeira versão desta migration não
  * tinha a tabela de trilha, mas o contrato já publicado em
  * `BLOCO_1_SST_API.md` §3 (`POST /:id/complements`) e a base legal de
  * BR-SST-017 (Lei 8.213/91) exigem o registro de quem/quando/motivo por
@@ -127,7 +127,7 @@ module.exports = {
     // Trilha de auditoria de complementos (BR-SST-017: "complementos ...
     // são lançamentos adicionais com trilha de auditoria"; contrato já
     // firmado em BLOCO_1_SST_API.md §3, POST /:id/complements). Adicionado
-    // na auditoria cruzada (AuditorIntegrador, 2026-08-06): a migration
+    // na revisao tecnica (revisao tecnica, 2026-08-06): a migration
     // original só permitia UPDATE direto de dias_perdidos/houve_cat via
     // trigger, sem histórico de quem/quando/motivo alterou — o próprio
     // comentário original já previa promover para tabela insert-only "se

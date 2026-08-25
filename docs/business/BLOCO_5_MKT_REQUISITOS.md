@@ -3,14 +3,14 @@
 **Departamento:** 14 — Marketing, conforme `docs/00-ESTRUTURA_ORGANIZACIONAL.md`.
 **Natureza deste documento:** **correção e complementação**, não greenfield.
 O módulo já existe em produção parcial (commit `2ad27fd`) e foi auditado com
-veredito **GAPS CRÍTICOS** — ver `docs/business/BLOCO_5_MKT_VERIFICACAO.md`
+veredito **GAPS CRÍTICOS** — ver `docs/ROADMAP.md`
 (1 de 14 regras atendida, 4 parciais, 7 não atendidas, 2 divergentes,
 processo de Eventos/Feiras ausente, nenhum dos 8 KPIs implementado). Este
 documento não repete a auditoria; parte dela como fato consumado e formaliza
 o que precisa mudar.
 
 **Insumos:** `docs/business/briefs/BRIEF_MKT_2026-08-06.md` (14 regras
-BR-MKT-001…014, processos P1…P5), `docs/business/BLOCO_5_MKT_VERIFICACAO.md`
+BR-MKT-001…014, processos P1…P5), `docs/ROADMAP.md`
 (auditoria regra a regra), código real em
 `server/src/modules/marketing/`, `server/src/models/Marketing*.ts`
 (inferido pelos repositórios Sequelize), migration
@@ -69,7 +69,7 @@ já tem a chave `marketing`, hoje com **2 níveis** (leitura implícita/
 
 Cada RF referencia o processo do brief (P1…P5), a regra de negócio
 `BR-MKT-NNN` aplicável e, quando pertinente, o achado da verificação
-(`BLOCO_5_MKT_VERIFICACAO.md`) que o motiva.
+(`docs/ROADMAP.md`) que o motiva.
 
 ### 1.1 Conversão Lead → Cliente Atômica (P0)
 

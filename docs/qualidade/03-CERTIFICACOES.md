@@ -63,7 +63,7 @@
 > MySQL, e este ERP roda **exclusivamente em PostgreSQL 16**.
 >
 > Achado **P2-10** de
-> `docs/governance/auditorias/AUDITORIA_CONSISTENCIA_CADEIA_PRODUTO_2026-08-10.md`.
+> `docs/ROADMAP.md`.
 
 ```sql
 -- CERTIFICAÇÕES DE PRODUTOS
@@ -91,7 +91,7 @@ CREATE TABLE quality_audits (
     audit_body VARCHAR(100),
     standard VARCHAR(50),                     -- ISO 9001, INMETRO, etc.
     result ENUM('approved','approved_with_observations','not_approved'),
-    findings TEXT,
+    pendencias TEXT,
     score DECIMAL(5,2),
     next_audit_date DATE,
     created_at DATETIME,

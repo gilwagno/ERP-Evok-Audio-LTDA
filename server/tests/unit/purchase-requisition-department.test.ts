@@ -1,6 +1,6 @@
 /**
  * Test: Requisicao por departamento (Bloco C,
- * docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md).
+ * docs/ROADMAP.md).
  *
  * Cobre:
  * 1. `CreatePurchaseRequisitionUseCase` resolve `department_id` sempre a

@@ -39,7 +39,7 @@ type UsageItemFormData = z.infer<typeof usageItemSchema>;
 
 /**
  * Aba "Uso e consumo / Ativo" da tela de Produtos (Bloco E,
- * `docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md`) — cadastro
+ * `docs/ROADMAP.md`) — cadastro
  * separado para os dois novos valores de `Item.type` (MRO/capital asset),
  * mantendo a listagem principal de `ProductsPage` (matéria-prima/
  * subconjunto/produto acabado) sem poluição. Usa o `Item` mestre

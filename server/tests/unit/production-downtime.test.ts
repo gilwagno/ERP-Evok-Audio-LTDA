@@ -1,6 +1,6 @@
 /**
  * Testes de Paradas de Máquina/Centro de Trabalho (downtime) — pendência
- * "campo de downtime/paradas para OEE preciso" (docs/governance/TODO.md).
+ * "campo de downtime/paradas para OEE preciso" (docs/ROADMAP.md).
  *
  * Cobre `OpenProductionDowntimeUseCase`, `FinishProductionDowntimeUseCase` e
  * `ListProductionDowntimesUseCase`: abertura/encerramento de parada, bloqueio

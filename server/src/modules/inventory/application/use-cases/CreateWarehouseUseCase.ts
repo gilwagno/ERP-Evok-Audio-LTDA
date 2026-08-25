@@ -3,7 +3,7 @@
  *
  * @module modules/inventory/application/use-cases/CreateWarehouseUseCase
  *
- * Cobre `POST /api/inventory/warehouses` (docs/governance/TODO.md, Bloco
+ * Cobre `POST /api/inventory/warehouses` (docs/ROADMAP.md, Bloco
  * 4.2/4.3). `code` é a chave usada pelo dual-write de todo o sistema
  * (`WarehouseStockService.getWarehouseByCode`) — deve ser único e é
  * normalizado para uppercase antes de persistir.

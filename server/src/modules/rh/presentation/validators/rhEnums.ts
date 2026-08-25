@@ -4,7 +4,7 @@
  * migrations que criam cada coluna.
  *
  * Motivo de existir um arquivo só para isto (armadilha real deste projeto,
- * já documentada em `docs/governance/HANDOFF_CODEX.md`, entrada
+ * já documentada em `docs/ROADMAP.md`, entrada
  * "2026-08-09 — Correção de robustez: valida enums do módulo TI"): um
  * literal de enum errado **passa pelo typecheck e por 1200+ testes** (o
  * `where` do Sequelize é `any` e os testes usam repositório mockado) e só

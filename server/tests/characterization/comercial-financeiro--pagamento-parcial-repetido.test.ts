@@ -1,7 +1,5 @@
 /**
- * PASSO 30 — TESTE DE CARACTERIZAÇÃO (ERP-LEGACY-001)
- *
- * Cluster: comercial-financeiro. Alvo A do lote de caracterização.
+ * TESTE DE CARACTERIZAÇÃO
  *
  * Comportamento congelado: `PayPayableUseCase`/`ReceivePaymentUseCase` só
  * rejeitam reexecução de pagamento quando o título já está `'paid'` ou
@@ -14,16 +12,15 @@
  * `ReceivePaymentUseCase.ts:62`), sobrestimando a baixa. Não existe
  * idempotency-key nem hash de operação em nenhum dos dois use cases.
  *
- * Este teste NÃO reabre FIND-ERP-001 — apenas congela, em código executável,
- * o comportamento que o finding já descreveu por leitura estática (GRUPO B,
- * item 1, `ACTUAL_BEHAVIOR`). A suíte existente
+ * Este teste congela, em código executável, o comportamento observado. A
+ * suíte existente
  * (`tests/unit/integrity-transaction-guards.test.ts`) cobre APENAS: (a) uma
  * única chamada parcial (`status` vira `'partial'`) e (b) a rejeição quando
  * o título já está `'paid'`. Nenhum teste hoje encadeia DUAS chamadas sobre
  * o MESMO título `'partial'` — esta é a lacuna que este arquivo fecha.
  *
  * Âncoras:
- *   - FIND-ERP-001 (GRUPO B, item 1) — "Pagamento parcial retry-duplicado"
+ *   - Pagamento parcial retry-duplicado
  *   - BR-FIN-001 (BUSINESS_RULE_CANDIDATES_comercial-financeiro.md) — baixa
  *     de título, sem juros/multa, sem segregação de baixa
  *   - server/src/modules/financial/application/use-cases/PayPayableUseCase.ts:39-74
@@ -57,7 +54,7 @@ import { ValidationError } from '../../src/errors';
  * `findPayableByIdForUpdate`/`findReceivableByIdForUpdate` do repositório
  * fake abaixo — reproduzindo, sem precisar de Postgres, o efeito de duas
  * requisições HTTP consecutivas lendo/escrevendo a mesma linha já commitada
- * pela chamada anterior (o cenário real do FIND-ERP-001: retry pós-commit,
+ * pela chamada anterior (o cenário real de retry pós-commit,
  * não concorrência simultânea).
  */
 function buildAccount(overrides: Partial<Record<string, any>> = {}) {
@@ -73,7 +70,7 @@ function buildAccount(overrides: Partial<Record<string, any>> = {}) {
   };
 }
 
-describe('PASSO 30 — pagamento parcial repetido (FIND-ERP-001 grupo B)', () => {
+describe('pagamento parcial repetido por retry', () => {
   beforeEach(() => jest.clearAllMocks());
 
   it('PayPayableUseCase: reenvio identico sobre titulo `partial` NAO e rejeitado — amount_paid acumula de novo', async () => {
@@ -91,7 +88,7 @@ describe('PASSO 30 — pagamento parcial repetido (FIND-ERP-001 grupo B)', () =>
     // so olha `status === 'paid' | 'canceled'`; `'partial'` passa direto.
     const second = await useCase.execute({ id: 1, amount: 400, payment_method: 'ted' });
 
-    // COMPORTAMENTO CONGELADO (bug confirmado, FIND-ERP-001): a segunda
+    // COMPORTAMENTO CONGELADO: a segunda
     // chamada NAO e rejeitada e o valor pago DOBRA — 800, nao 400 — sem que
     // o titulo (R$ 1.000) tenha sido de fato pago duas vezes na vida real.
     expect(second.account.status).toBe('partial');

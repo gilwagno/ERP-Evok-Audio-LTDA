@@ -21,7 +21,7 @@ function createControllerMock() {
 
 /**
  * Mock de `authenticate`/`authorizeModule` para os testes de retrofit
- * (Bloco 1.2, `docs/governance/TODO.md`). Reproduz a formula de
+ * (Bloco 1.2, `docs/ROADMAP.md`). Reproduz a formula de
  * `docs/business/BUSINESS_RULES.md` §4 em memoria, sem depender do banco:
  * - `x-test-role: admin` sempre libera (§3), qualquer modulo/nivel.
  * - Demais papeis autenticam com `permissions` vindo do header

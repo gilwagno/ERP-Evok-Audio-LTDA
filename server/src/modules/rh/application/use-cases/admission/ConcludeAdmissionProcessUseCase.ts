@@ -20,7 +20,8 @@
  * trabalho. Este use case NUNCA grava `work_regime='experiencia']` (isso
  * quebraria o ENUM do banco); usa o `work_regime` informado (ou `'clt'` por
  * padrão) e delega o controle do prazo de experiência inteiramente a
- * `HrEmployeeContract.type='experiencia'`. Reportado no HANDOFF_CODEX.
+ * `HrEmployeeContract.type='experiencia'`. Mantido como decisão de integração
+ * do módulo RH.
  *
  * @module modules/rh/application/use-cases/admission/ConcludeAdmissionProcessUseCase
  */
@@ -39,7 +40,7 @@ const Validators: any = require('../../../../../utils/validators');
 // transpilador CJS/ESM do runtime (tsx/esbuild) quebra em tempo de EXECUÇÃO
 // se um `export =` convive com qualquer outro `export` — inclusive um
 // `export interface`, que o `tsc --noEmit` e o Jest (ts-jest, CJS) aceitam
-// sem reclamar. Ver `docs/business/BLOCO_6_RH_API.md` §2 e o HANDOFF.
+// sem reclamar. Ver `docs/business/BLOCO_6_RH_API.md` §2.
 interface ConcludeAdmissionProcessInput {
   id: number | string;
   employee: {

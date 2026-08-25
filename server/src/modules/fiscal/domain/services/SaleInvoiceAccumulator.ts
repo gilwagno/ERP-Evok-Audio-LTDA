@@ -10,7 +10,7 @@
  *    webhook).
  *
  * Antes desta extração (2026-08-06, "Reconciliação assíncrona de
- * provedores reais" em `docs/governance/TODO.md`), só o caminho síncrono
+ * provedores reais" em `docs/ROADMAP.md`), só o caminho síncrono
  * aplicava esta regra — o caminho assíncrono apenas finalizava
  * `confirmed -> invoiced`, sem incrementar `invoiced_quantity` nem suportar
  * faturamento parcial. Esta classe não faz I/O (não salva nada) — os use

@@ -1,10 +1,7 @@
 'use strict';
 
 /**
- * FIND-ERP-005 — remediação SanaCore (caso ERP-LEGACY-001-CASE-002),
- * autorizada por `APR-2026-021` Partes B e C.
- *
- * Estruturas de banco das 4 falhas:
+ * Estruturas de banco da política de alçada jurídica.
  *
  * - **Falha 1** — `jur_approval_thresholds` (configuração persistida da
  *   alçada, com faixa, papéis, nível exigido, `contract_type` e vigência) +
@@ -99,7 +96,7 @@ module.exports = {
         active: true,
         valid_from: null,
         valid_to: null,
-        notes: 'Faixa 1 — sem alçada extra. Seed da migração dos literais de constants.ts (FIND-ERP-005). Valores NÃO validados por assessor jurídico (BLOCO_3_JUR_API.md §2.7).',
+        notes: 'Faixa 1 — sem alçada extra. Seed da migração dos literais de constants.ts. Valores NÃO validados por assessor jurídico (BLOCO_3_JUR_API.md §2.7).',
         created_by: null,
         created_at: new Date(),
         updated_at: new Date(),
@@ -113,7 +110,7 @@ module.exports = {
         active: true,
         valid_from: null,
         valid_to: null,
-        notes: 'Faixa 2 — exige diretor. Seed da migração dos literais de constants.ts (FIND-ERP-005).',
+        notes: 'Faixa 2 — exige diretor. Seed da migração dos literais de constants.ts.',
         created_by: null,
         created_at: new Date(),
         updated_at: new Date(),
@@ -127,7 +124,7 @@ module.exports = {
         active: true,
         valid_from: null,
         valid_to: null,
-        notes: 'Faixa 3 — exige diretor E financeiro. Seed da migração dos literais de constants.ts (FIND-ERP-005).',
+        notes: 'Faixa 3 — exige diretor E financeiro. Seed da migração dos literais de constants.ts.',
         created_by: null,
         created_at: new Date(),
         updated_at: new Date(),
@@ -140,11 +137,11 @@ module.exports = {
       previous_values: null,
       new_values: JSON.stringify({
         source: 'server/src/modules/juridico/domain/constants.ts (literais removidos)',
-        finding: 'FIND-ERP-005',
+        pendencia: 'politica-alcada-juridica',
         approval: 'APR-2026-021 Parte B decisao 3',
       }),
       changed_by: null,
-      change_reason: 'Carga inicial da politica de alcada a partir dos literais de codigo — remediacao FIND-ERP-005.',
+      change_reason: 'Carga inicial da politica de alcada a partir dos literais de codigo.',
       changed_at: new Date(),
       created_at: new Date(),
       updated_at: new Date(),

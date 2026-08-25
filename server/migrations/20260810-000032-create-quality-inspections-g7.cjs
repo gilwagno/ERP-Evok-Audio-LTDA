@@ -3,7 +3,7 @@
 /**
  * G7 — a inspeção de qualidade passa a existir como entidade (decisão D-H do
  * dono do produto em 2026-08-10,
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4).
+ * `docs/ROADMAP.md` §4).
  *
  * ## O problema que esta migration resolve
  *

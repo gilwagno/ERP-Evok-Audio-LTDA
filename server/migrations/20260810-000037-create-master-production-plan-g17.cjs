@@ -3,7 +3,7 @@
 /**
  * G17 — o Plano Mestre de Produção (MPS) passa a existir como camada entre a
  * carteira de pedidos e a ordem de produção (decisão D-F do dono do produto,
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4).
+ * `docs/ROADMAP.md` §4).
  *
  * ## O buraco que esta migration fecha
  *

@@ -8,7 +8,7 @@ const inventoryCountController = require('../controllers/inventoryCountControlle
  * montadas sob o prefixo `/api/inventory-counts` em `server/index.ts`.
  * Todas as rotas exigem JWT válido (`authenticate`).
  *
- * RETROFIT `authorizeModule('contagens')` (docs/governance/TODO.md, Bloco
+ * RETROFIT `authorizeModule('contagens')` (docs/ROADMAP.md, Bloco
  * 1.2 retrofit geral — substitui `authorize(role)` legado conforme decisão
  * de `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view`
  * implicito, escritas comuns exigem `operate`. Aprovar/rejeitar contagem

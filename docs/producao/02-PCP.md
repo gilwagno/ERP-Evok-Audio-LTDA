@@ -76,7 +76,7 @@ Previsão de Vendas / Pedidos Firmes
 > **Status:** implementado no backend (`/api/production/master-plans`,
 > `server/src/modules/masterProduction/`). Tela web pendente.
 > **Decisão do dono:** D-F — *existe PCP formal, há quem planeje*
-> (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4).
+> (`docs/ROADMAP.md` §4).
 > **Contrato completo da API:** `docs/arquitetura/API.md` §34.
 
 ### O que existia antes, de verdade
@@ -192,7 +192,7 @@ página ainda não é possível. Um MPS por semana depende dessa coluna existir.
 >
 > Fonte da verdade do schema: `docs/database/04-DICIONARIO_DADOS.md` e
 > `docs/database/02-MODELO_LOGICO.md`. Achado **P2-10** de
-> `docs/governance/auditorias/AUDITORIA_CONSISTENCIA_CADEIA_PRODUTO_2026-08-10.md`.
+> `docs/ROADMAP.md`.
 
 ```sql
 -- PROGRAMA MESTRE DE PRODUÇÃO (MPS)

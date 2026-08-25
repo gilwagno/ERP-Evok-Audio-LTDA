@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Bloco 4/UC-42-E (docs/governance/TODO.md; BUSINESS_RULES.md §12/§13):
+ * Bloco 4/UC-42-E (docs/ROADMAP.md; BUSINESS_RULES.md §12/§13):
  * adiciona `consumed_quantity` a `acoustic_test_results` para vincular o
  * consumo do Depósito de Laboratório em teste destrutivo diretamente ao
  * registro do teste (débito automático, não manual).

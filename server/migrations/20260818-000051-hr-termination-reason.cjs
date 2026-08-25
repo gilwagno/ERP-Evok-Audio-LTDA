@@ -1,8 +1,6 @@
 'use strict';
 
 /**
- * CASE-012 / FIND-ERP-007 / APR-2026-057 P11-P13.
- *
  * O motivo da rescisao passa a integrar o processo de demissao como texto
  * livre obrigatorio, nos dois caminhos que criam `hr_termination_processes`.
  * Migration aditiva: o baseline congelado permanece intocado e bancos novos
@@ -17,7 +15,7 @@
  * 3) so entao promover a coluna para NOT NULL via changeColumn.
  */
 const PLACEHOLDER_REASON =
-  'Motivo nao registrado (pre-existente a correcao CASE-012/FIND-ERP-007)';
+  'Motivo nao registrado (pre-existente a correcao do motivo de rescisao)';
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {

@@ -336,7 +336,7 @@ Item.hasMany(SaleItem, { foreignKey: 'item_id', as: 'sale_items' });
 SaleItem.belongsTo(Item, { foreignKey: 'item_id', as: 'item' });
 
 // Sale ↔ SaleInvoice (histórico multi-NF-e por pedido, 2026-08-06 —
-// `docs/governance/TODO.md`; ver JSDoc de `models/SaleInvoice.ts`)
+// `docs/ROADMAP.md`; ver JSDoc de `models/SaleInvoice.ts`)
 Sale.hasMany(SaleInvoice, { foreignKey: 'sale_id', as: 'invoices' });
 SaleInvoice.belongsTo(Sale, { foreignKey: 'sale_id', as: 'sale' });
 
@@ -1385,7 +1385,7 @@ MarketingLeadSaneamentoLog.belongsTo(MarketingLead, { foreignKey: 'lead_id', as:
 // ============================================
 // Substitui o módulo enxuto (LegalContract*/LegalIntellectualProperty,
 // migration 20260807-000220) — ver plano de substituição em
-// `docs/business/BLOCO_3_JUR_AUDITORIA.md` §6 e a migration de transição
+// `docs/ROADMAP.md` §6 e a migration de transição
 // `20260807-000280-migrate-legal-lean-to-jur.cjs`.
 
 // JurContract ↔ JurContractDocument/JurContractSignatory/JurContractAddendum

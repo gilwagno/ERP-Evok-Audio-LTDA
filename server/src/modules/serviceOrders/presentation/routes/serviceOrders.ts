@@ -7,7 +7,7 @@ const serviceOrderController = require('../controllers/serviceOrderController');
  * Rotas do módulo `serviceOrders` (Clean Architecture), montadas sob
  * `/api/service-orders` em `server/app.ts`.
  *
- * RETROFIT `authorizeModule('garantia')` (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md,
+ * RETROFIT `authorizeModule('garantia')` (docs/ROADMAP.md,
  * Bloco D — substitui `authorize(role)` legado conforme o mesmo padrão já
  * aplicado ao módulo `patrimonio` em
  * `server/src/modules/assets/presentation/routes/assets.ts`): leituras

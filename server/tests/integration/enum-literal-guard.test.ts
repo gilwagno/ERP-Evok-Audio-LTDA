@@ -8,7 +8,7 @@
  * leitura; em `create`/`update` isso derruba a escrita com `500`.
  *
  * A classe já apareceu quatro vezes (ver
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`):
+ * `docs/ROADMAP.md`):
  * - `'escalated'` no widget do Jurídico (`a2947b9`)
  * - `'reservation'` / `'reservation_release'` em reservas (`ed47e10`)
  *

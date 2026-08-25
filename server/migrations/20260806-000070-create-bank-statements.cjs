@@ -2,7 +2,7 @@
 
 /**
  * Conciliação Bancária v1 (importação OFX) — gap "conciliação bancária/CNAB"
- * de `docs/governance/TODO.md` (CNAB fica fora desta v1, ver README do
+ * de `docs/ROADMAP.md` (CNAB fica fora desta v1, ver README do
  * módulo `financial`).
  *
  * Cria `bank_statements` (um registro por arquivo OFX importado) e

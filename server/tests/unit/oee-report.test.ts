@@ -1,7 +1,7 @@
 /**
  * Testes do relatório de OEE (item 7/9 do LEVANTAMENTO_ERP — "OEE completo
  * ainda não implementado") + pendência "campo de downtime/paradas para OEE
- * preciso" (docs/governance/TODO.md): GET /api/reports/oee.
+ * preciso" (docs/ROADMAP.md): GET /api/reports/oee.
  *
  * Mocka `ReportsRepository.findWorkCentersForOee`,
  * `findOeeAggregatesByWorkCenter` e `findDowntimeHoursByWorkCenter`

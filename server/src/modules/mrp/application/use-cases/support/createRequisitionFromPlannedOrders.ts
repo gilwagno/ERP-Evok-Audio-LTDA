@@ -36,7 +36,7 @@ const PENDING_CONVERSION_STATUSES = ['RASCUNHO', 'APROVADA'];
  * por ordem planejada, sugerindo o fornecedor preferencial ativo do item
  * (quando existir) com o preco de referencia do vinculo.
  *
- * ## Idempotencia (defeito CRITICO 2 da auditoria de 2026-08-11)
+ * ## Idempotencia (defeito CRITICO 2 da revisao tecnica de 2026-08-11)
  *
  * Antes, este helper criava cabecalho e itens novos a CADA chamada, sem
  * olhar o estado das ordens. Combinado com o upsert do MRP — que rebaixava

@@ -3,7 +3,7 @@
  *
  * @module modules/inventory/application/use-cases/UpdateWarehouseUseCase
  *
- * Cobre `PUT /api/inventory/warehouses/:id` (docs/governance/TODO.md, Bloco
+ * Cobre `PUT /api/inventory/warehouses/:id` (docs/ROADMAP.md, Bloco
  * 4.2/4.3). Permite alterar apenas `name`, `description` e `active` — o
  * `code` NUNCA é editável por este use case, pois é a chave usada pelo
  * roteamento automático do dual-write (`WarehouseStockService.getWarehouseByCode`)

@@ -200,5 +200,5 @@ câmbio dedicado a este módulo); vínculo automático entre uma Operação
 Financeira liquidada e a baixa de um título em contas a pagar/receber;
 reconciliação automática de `treasury_bank_accounts.current_balance` com
 o extrato OFX importado em `bank_statements`. Ver
-`docs/governance/HANDOFF_CODEX.md`, entrada 2026-08-07 "Módulo Tesouraria",
+`docs/ROADMAP.md`, entrada 2026-08-07 "Módulo Tesouraria",
 para o detalhamento completo.

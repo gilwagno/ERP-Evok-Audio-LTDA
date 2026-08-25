@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Bloco 2 (docs/governance/TODO.md) — Requisicao de Amostra da Engenharia
+ * Bloco 2 (docs/ROADMAP.md) — Requisicao de Amostra da Engenharia
  * (UC-39, BUSINESS_RULES.md §9).
  *
  * `purchase_requisitions.origin` ja e VARCHAR(80) livre (sem ENUM no

@@ -2,11 +2,9 @@ import { api, authToken, hasIntegrationPrerequisites } from '../helpers/testApi'
 import { ensureFixtureCategoryId } from '../integration/helpers/categoryFixtures';
 
 /**
- * PASSO 30 — TESTE DE CARACTERIZAÇÃO (ERP-LEGACY-001)
+ * TESTE DE CARACTERIZAÇÃO
  *
- * Cluster: `qualidade-estoque` · Alvo: **FIND-ERP-001, GRUPO B, item 2**
- * (`docs/coretriad/projects/ERP-LEGACY-001/discovery/FIND-ERP-001.md`) —
- * `POST /api/inventory/movements` sem nenhuma proteção de idempotência.
+ * Cobre `POST /api/inventory/movements` sem proteção de idempotência.
  *
  * ## Comportamento congelado
  * Duas chamadas `POST /api/inventory/movements` **sequenciais** (uma após a
@@ -33,8 +31,8 @@ import { ensureFixtureCategoryId } from '../integration/helpers/categoryFixtures
  *    candidato a dedupe não é `unique: true`).
  *
  * ## Divergência adicional observada nesta sessão (evidência > documento)
- * `FIND-ERP-001` cita `reference_id`/`reference_type` do corpo da requisição
- * como parte do cenário de reprodução (`{ ..., reference_id: 123,
+ * A análise técnica cita `reference_id`/`reference_type` do corpo da
+ * requisição como parte do cenário de reprodução (`{ ..., reference_id: 123,
  * reference_type: 'adjustment' }`), mas a leitura do código mostra que esse
  * caminho de escrita **descarta silenciosamente os dois campos**:
  * `CreateInventoryMovementUseCase.ts:107-116` chama
@@ -50,8 +48,7 @@ import { ensureFixtureCategoryId } from '../integration/helpers/categoryFixtures
  * aceito pelo schema (`inventoryValidators.ts`), validado pela entidade
  * (`InventoryMovementEntity.toServiceInput()`), e depois simplesmente não
  * chega à escrita. Este teste caracteriza esse comportamento junto ao
- * achado principal, sem promover finding novo (Regra 22 — achado
- * candidato, não confirmado por este agente; reportar ao orquestrador).
+ * comportamento principal.
  *
  * ## Por que este teste é distinto de `stock-concurrency.test.ts` /
  * `product-movement-concurrency.test.ts`
@@ -62,7 +59,7 @@ import { ensureFixtureCategoryId } from '../integration/helpers/categoryFixtures
  * nenhuma proteção de idempotência. Este teste usa `type: 'in'` (entrada,
  * nunca rejeitada por saldo) e chamadas **sequenciais** (a segunda só é
  * disparada depois que a primeira já commitou), isolando exatamente o
- * cenário do FIND-ERP-001: retry/duplo-clique de uma operação que JÁ teve
+ * cenário de retry/duplo-clique de uma operação que JÁ teve
  * sucesso.
  *
  * Este teste NÃO valida que o comportamento está correto; ele registra o
@@ -78,7 +75,7 @@ import { ensureFixtureCategoryId } from '../integration/helpers/categoryFixtures
 
 const describeIntegration = hasIntegrationPrerequisites() ? describe : describe.skip;
 
-describeIntegration('Caracterização — POST /api/inventory/movements: duplo lançamento sequencial não é rejeitado (FIND-ERP-001 grupo B)', () => {
+describeIntegration('Caracterização — POST /api/inventory/movements: duplo lançamento sequencial não é rejeitado', () => {
   it('duas chamadas idênticas e sequenciais criam DOIS InventoryMovement distintos e dobram o saldo do produto', async () => {
     const token = authToken();
     const categoryId = await ensureFixtureCategoryId(token);
@@ -100,8 +97,7 @@ describeIntegration('Caracterização — POST /api/inventory/movements: duplo l
     const productId = product.body.data.id;
 
     // Corpo IDÊNTICO nas duas chamadas — inclusive reference_id/reference_type,
-    // reproduzindo literalmente o cenário de "duplo clique"/"retry de rede"
-    // descrito em FIND-ERP-001 (REPRODUCTION, item 1).
+    // reproduzindo literalmente o cenário de "duplo clique"/"retry de rede".
     const payload = {
       product_id: productId,
       type: 'in',

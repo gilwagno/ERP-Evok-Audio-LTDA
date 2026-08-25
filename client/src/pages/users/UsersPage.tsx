@@ -33,7 +33,7 @@ const ROLE_LABEL: Record<string, string> = {
  * resolvido pela matriz módulo × nível do perfil de acesso atribuído (ver
  * `AssignAccessProfileUseCase`, decisão de arquitetura do Bloco 1.2). O
  * seletor de nível "dependendo do modelo de dados" citado em
- * `docs/governance/TODO.md` §1.4 é, portanto, a pré-visualização abaixo, e
+ * `docs/ROADMAP.md` §1.4 é, portanto, a pré-visualização abaixo, e
  * não um campo editável adicional no usuário.
  */
 const LEVEL_LABEL: Record<AccessModuleLevel, string> = {

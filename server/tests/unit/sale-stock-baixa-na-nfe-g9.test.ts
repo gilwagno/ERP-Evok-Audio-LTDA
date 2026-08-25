@@ -2,7 +2,7 @@
  * Gap G9 — a baixa de estoque da venda sai da CONFIRMACAO do pedido e passa
  * para a AUTORIZACAO DA NF-e.
  *
- * Base normativa (decisao D-A do dono, `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4;
+ * Base normativa (decisao D-A do dono, `docs/ROADMAP.md` §4;
  * pesquisa em `docs/business/PESQUISA_NORMATIVA_CADEIA_PRODUTO_2026-08-09.md`):
  * Ajuste SINIEF 07/05, clausula 1a §1o e clausula 9a §1o — a NF-e e
  * autorizada antes do fato gerador e a mercadoria so transita depois da

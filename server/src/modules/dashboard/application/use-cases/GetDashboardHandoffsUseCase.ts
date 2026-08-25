@@ -1,6 +1,6 @@
 /**
  * Use case: obter o resumo de contadores por área do semáforo de handoff
- * (UC-40, BUSINESS_RULES.md §10, docs/governance/TODO.md Bloco 3.3).
+ * (UC-40, BUSINESS_RULES.md §10, docs/ROADMAP.md Bloco 3.3).
  *
  * Cobre o endpoint `GET /api/dashboard/handoffs`, usado pelo futuro
  * badge/contador do menu lateral por módulo (Recebimento, Requisições,
@@ -8,7 +8,7 @@
  * listagens (Bloco 3.2) — é um resumo agregado, separado, para o menu.
  *
  * `compras.pending_returns` (Bloco B,
- * docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md): RNCs com
+ * docs/ROADMAP.md): RNCs com
  * `immediate_action = 'return_supplier'` ainda não encerradas — a
  * tratativa comercial da devolução (crédito/reposição/cancelamento com o
  * fornecedor) vira item de trabalho direto na fila de Compras, não um

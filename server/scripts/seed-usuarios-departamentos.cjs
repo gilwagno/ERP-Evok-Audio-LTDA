@@ -53,7 +53,7 @@
  * rodar este script fora de `NODE_ENV=production` ainda pode escrever
  * usuários de teste no banco real se `DB_NAME` não for trocado
  * explicitamente para `_test`/`_ci`. Residual registrado em
- * `coretriad/governance/RISK_CLASS-RC-PROC-01_CONTENCAO_POR_DISCIPLINA.md`
+ * `docs/ROADMAP.md`
  * (`CE-03`); reforço de guarda por sufixo é decisão de engenharia do dono,
  * não implementada por esta nota.
  *

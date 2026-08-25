@@ -43,7 +43,7 @@
  *
  * Destino de longo prazo (pós-Go-Live): migrar as FKs transacionais para
  * `items` virar mestre único e aposentar o crosswalk — ver
- * `docs/governance/auditorias/DIAGNOSTICO_CATALOGO_DUPLO_2026-08-12.md`.
+ * `docs/ROADMAP.md`.
  */
 
 const { Item, Product } = require('../models/index');

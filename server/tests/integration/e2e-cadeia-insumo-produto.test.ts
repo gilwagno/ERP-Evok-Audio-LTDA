@@ -1,6 +1,6 @@
 /**
  * Teste de integracao ponta a ponta da CADEIA DO PRODUTO (criterio de
- * aceite do dono, `docs/governance/ESTADO_SESSAO_2026-08-09.md` §1):
+ * aceite do dono, `docs/ROADMAP.md` §1):
  *
  * > "Um insumo e cadastrado e segue seu curso ate virar produto finalizado,
  * > passando pelos departamentos, sem gap."
@@ -21,7 +21,7 @@
  *
  * Alem do caminho feliz, exercita os GATES (o que NAO pode acontecer),
  * correspondentes aos gaps corrigidos em 2026-08-09
- * (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`):
+ * (`docs/ROADMAP.md`):
  *
  * - **G2** conclusao de OP sem BOM ativa / com quantidade zero deve falhar
  * - **G3** uma OP nao pode liberar/consumir a reserva de outra
@@ -32,7 +32,7 @@
  * - **G14** recebimento de importacao (COMEX) cria lote em quarentena
  *
  * Todo dado criado usa o prefixo `E2E-` (ver `SUFFIX`), para permitir
- * limpeza posterior — ver `docs/governance/VALIDACAO_CADEIA_PRODUTO_2026-08-10.md`.
+ * limpeza posterior — ver `docs/ROADMAP.md`.
  *
  * ## Revisao de 2026-08-10 (tarde): DOIS usuarios, nao um
  *
@@ -1044,7 +1044,7 @@ describeIntegration('E2E — cadeia completa: insumo cadastrado ate produto acab
     // de BOM ativa. Logo, um subconjunto com estrutura propria so e
     // representavel tipando-o como `finished`. A restricao e anterior aos
     // gaps desta rodada e esta registrada como achado em
-    // `docs/governance/TODO.md` — nao se afrouxa a regra de producao para o
+    // `docs/ROADMAP.md` — nao se afrouxa a regra de producao para o
     // teste passar; o teste registra a limitacao real do sistema.
     const subProduct = await api()
       .post('/api/products')

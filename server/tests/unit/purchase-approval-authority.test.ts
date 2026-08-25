@@ -8,7 +8,7 @@ jest.mock('../../src/services/fixedAssetReceiptService', () => ({
 /**
  * G11 — alcada de aprovacao de pedido de compra por ORIGEM (decisao D-C do
  * dono do produto em 2026-08-10,
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4).
+ * `docs/ROADMAP.md` §4).
  *
  * | Origem     | Regra                                                  |
  * |------------|--------------------------------------------------------|

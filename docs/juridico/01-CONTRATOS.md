@@ -2,7 +2,7 @@
 
 **Status**: ✅ Implementado (2026-08-07) — backend completo em
 `server/src/modules/legal/`, endpoints reais em `/api/legal/*`, tela web
-`/legal` (aba Contratos). Ver `docs/governance/HANDOFF_CODEX.md` seção
+`/legal` (aba Contratos). Ver `docs/ROADMAP.md` seção
 "Módulo Jurídico" para o handoff completo da implementação.
 
 ## Tipos de Contratos na EVOK ÁUDIO

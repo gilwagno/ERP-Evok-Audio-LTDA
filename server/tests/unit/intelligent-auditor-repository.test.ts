@@ -16,7 +16,7 @@ jest.mock('../../src/config/database', () => ({
 const { Product, InventoryMovement } = require('../../src/models/index');
 import SequelizeIntelligentAuditorRepository = require('../../src/modules/intelligentAuditor/infrastructure/sequelize/SequelizeIntelligentAuditorRepository');
 
-describe('SequelizeIntelligentAuditorRepository.auditStock — regressao N+1 (achado de auditoria)', () => {
+describe('SequelizeIntelligentAuditorRepository.auditStock — regressao N+1', () => {
   afterEach(() => {
     jest.clearAllMocks();
   });

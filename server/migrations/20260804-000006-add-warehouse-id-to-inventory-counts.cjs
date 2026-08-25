@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Bloco 4 (docs/governance/TODO.md) — Multiplos Depositos (UC-42), gap de
+ * Bloco 4 (docs/ROADMAP.md) — Multiplos Depositos (UC-42), gap de
  * escopo do inventario ciclico.
  *
  * `inventory_counts` (cabecalho da contagem) nao tinha `warehouse_id`: a

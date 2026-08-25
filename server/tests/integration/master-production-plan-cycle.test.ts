@@ -8,7 +8,7 @@
  * justamente a que escreve: a consolidação da demanda (agregações SQL sobre
  * carteira, estoque, quarentena e OPs abertas) e a **liberação, que cria
  * Ordens de Produção de verdade**. Pelo critério de aceite do projeto
- * (`docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`),
+ * (`docs/ROADMAP.md`),
  * é isso — e não o typecheck — que decide se o módulo funciona.
  *
  * ## O que esta suite prova

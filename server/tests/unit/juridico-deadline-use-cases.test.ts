@@ -2,8 +2,8 @@
  * Testes: `JurLegalCaseDeadline` — fluxo mais crítico do módulo Jurídico
  * (UC-54, `docs/business/BLOCO_3_JUR_API.md` §4, dupla confirmação).
  *
- * Foco obrigatório do bloco (mesmo mandato da auditoria cruzada,
- * `docs/business/BLOCO_3_JUR_AUDITORIA.md` §4): responsible_user_id
+ * Foco obrigatório do bloco (mesmo mandato da revisao tecnica,
+ * `docs/ROADMAP.md` §4): responsible_user_id
  * NOT NULL sem exceção (RF-JUR-021), baixa com evidência obrigatória
  * (RF-JUR-024), justificativa retroativa obrigatória quando `missed`
  * (RF-JUR-025/BR-JUR-014), e a regra central de dupla confirmação —

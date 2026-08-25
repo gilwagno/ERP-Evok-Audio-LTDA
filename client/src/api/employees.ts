@@ -81,7 +81,7 @@ export interface ListEmployeesParams {
   department_id?: number;
   /**
    * Filtro por usuário vinculado (Bloco E,
-   * `docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md`) — usado para
+   * `docs/ROADMAP.md`) — usado para
    * resolver o `department_id` do Employee do usuário logado nas telas de
    * requisição por departamento (`useMyDepartment`).
    */

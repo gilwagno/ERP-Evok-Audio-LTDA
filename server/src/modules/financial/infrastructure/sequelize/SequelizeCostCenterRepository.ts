@@ -59,7 +59,7 @@ class SequelizeCostCenterRepository extends CostCenterRepository {
    * `due_date` via `COALESCE` apenas para registros legados sem
    * `payment_date` preenchido (`amount_paid > 0` gravado antes da coluna
    * existir/ser populada de forma consistente — correção do achado P1-1 da
-   * auditoria `docs/governance/auditorias/AUDITORIA_CONT_TES_CTR_2026-08-07.md`).
+   * auditoria `docs/ROADMAP.md`).
    * O `WHERE` usa `OR` entre as duas datas para não perder linhas cujo
    * vencimento caiu fora do período mas cujo pagamento efetivo caiu dentro
    * dele (e vice-versa).

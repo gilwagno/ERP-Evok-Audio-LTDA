@@ -1,8 +1,8 @@
 /**
  * Teste: RBAC de emissao/cancelamento de NF-e pelo modulo Vendas (UC-41,
- * Bloco 5 de `docs/governance/TODO.md`).
+ * Bloco 5 de `docs/ROADMAP.md`).
  *
- * `docs/governance/TODO.md` §5.1 ja confirma que
+ * `docs/ROADMAP.md` §5.1 ja confirma que
  * `authorizeModule('vendas', 'approve')` esta aplicado em
  * `POST /api/sales/:id/nfe` e `POST /api/sales/:id/nfe/cancel`
  * (`server/src/modules/sales/presentation/routes/sales.ts`) — este arquivo

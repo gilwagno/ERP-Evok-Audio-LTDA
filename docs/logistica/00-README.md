@@ -58,7 +58,7 @@ docs/logistica/
 > PostgreSQL 16**.
 >
 > Achado **P2-10** de
-> `docs/governance/auditorias/AUDITORIA_CONSISTENCIA_CADEIA_PRODUTO_2026-08-10.md`.
+> `docs/ROADMAP.md`.
 
 ```sql
 -- NOTA FISCAL DE REMESSA / FATURAMENTO

@@ -181,7 +181,7 @@ Ver detalhamento completo em `docs/arquitetura/DOCUMENTO_DE_REQUISITOS.md`
 
 O projeto evoluiu de 18 modelos (versão inicial) para bem mais de 30 hoje,
 incluindo `Item`/extensões (substituindo o antigo `Product` monolítico em
-migração faseada — ver `docs/governance/HANDOFF_CODEX.md`), `NonConformity`,
+migração faseada — ver `docs/ROADMAP.md`), `NonConformity`,
 `MaintenanceOrder`, `LotControl`, RFQ (`Rfq`, `RfqSupplier`, `RfqQuote`),
 `CostCenter`, `ProductionCostSettings`, `ProductCostLedger`,
 `AccessProfile`, `AuditLog`, e mais. **A lista completa e o schema real
@@ -267,7 +267,7 @@ detalhamento completo (desempenho e escalabilidade).
 - **[`docs/database/DATABASE.md`](../database/DATABASE.md)** — modelo de dados real.
 - **[`docs/arquitetura/API.md`](../arquitetura/API.md)** — contrato de endpoints.
 - **[`docs/projeto/04-USE_CASES.md`](04-USE_CASES.md)**, **[`docs/business/01-USE_CASES.md`](../business/01-USE_CASES.md)** — casos de uso formais.
-- **[`docs/governance/TODO.md`](../governance/TODO.md)** — pendências dia a dia.
+- **[`docs/ROADMAP.md`](../governance/TODO.md)** — pendências dia a dia.
 
 ---
 

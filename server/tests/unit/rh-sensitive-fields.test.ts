@@ -1,7 +1,7 @@
 /**
  * Testes da segregação por **interseção de módulos** (RNF-RH-01,
  * RF-RH-072) — decisão normativa do dono do produto que fecha o achado 10
- * da auditoria cruzada (`rh:approve` não é reaproveitado como nível de
+ * da revisao tecnica (`rh:approve` não é reaproveitado como nível de
  * leitura de dado sensível).
  *
  * @module tests/unit/rh-sensitive-fields

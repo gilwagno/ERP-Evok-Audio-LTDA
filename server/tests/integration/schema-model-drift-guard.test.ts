@@ -50,7 +50,7 @@ const describeIntegration = integrationEnabled() ? describe : describe.skip;
  */
 const KNOWN_EXCEPTIONS: Array<{ table: string; column: string; reason: string }> = [
   // Vazio de propósito. Ao adicionar, registre também em
-  // docs/governance/TODO.md com prazo de resolução.
+  // docs/ROADMAP.md com prazo de resolução.
 ];
 
 function isException(table: string, column: string): boolean {

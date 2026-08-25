@@ -1,7 +1,7 @@
 /**
  * Constantes e regras puras do **Plano Mestre de Produção (MPS) — G17**.
  *
- * Decisão D-F do dono do produto (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`
+ * Decisão D-F do dono do produto (`docs/ROADMAP.md`
  * §4): *existe PCP formal — há quem planeje*. Isso confirma a recomendação
  * registrada na linha do G17 do mesmo plano: a ponte entre a carteira de
  * pedidos e a fábrica **não** é "gerar OP automática no pedido", é uma camada
@@ -22,7 +22,7 @@
  * ## O que NÃO está aqui, e por quê
  *
  * Três políticas de PCP que o dono **não** decidiu e que este módulo se recusa
- * a inventar (ver `docs/governance/TODO.md`, entrada 2026-08-10 G17):
+ * a inventar (ver `docs/ROADMAP.md`, entrada 2026-08-10 G17):
  *
  * 1. **Horizonte de planejamento** — não há default; o planejador declara
  *    `horizon_start`/`horizon_end` a cada plano.
@@ -64,7 +64,7 @@ export type MasterPlanLineStatus = (typeof PLAN_LINE_STATUSES)[number];
  * Literal inexistente aqui passaria por typecheck E pela suíte inteira (o
  * `where` do Sequelize é `any` e os testes usam repositório dublê) e só
  * explodiria como 500 do Postgres — a classe de defeito catalogada em
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`.
+ * `docs/ROADMAP.md`.
  *
  * - `quote` **fora**: orçamento não é pedido; produzir contra orçamento é
  *   produzir contra intenção.

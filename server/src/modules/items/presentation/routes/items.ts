@@ -6,7 +6,7 @@ const itemController = require('../controllers/itemController');
 /**
  * Rotas do modulo canonico de itens industriais.
  *
- * RETROFIT `authorizeModule('produtos')` (docs/governance/TODO.md, Bloco
+ * RETROFIT `authorizeModule('produtos')` (docs/ROADMAP.md, Bloco
  * 1.2 retrofit geral — item mestre mapeado ao mesmo modulo de permissao de
  * `products`, substitui `authorize(role)` legado conforme decisao de
  * `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view` implicito

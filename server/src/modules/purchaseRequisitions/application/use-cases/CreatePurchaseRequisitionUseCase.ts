@@ -35,7 +35,7 @@ class CreatePurchaseRequisitionUseCase extends UseCase<Record<string, any>, any>
    * campo `notes`, ja livre, em vez de nova migration) — o texto informado
    * em `notes` e a propria justificativa nesse caso.
    *
-   * Bloco C (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md): `department_id`
+   * Bloco C (docs/ROADMAP.md): `department_id`
    * nunca e aceito do cliente (nao existe mais no schema Zod de entrada
    * relevante para este calculo) — e sempre resolvido a partir do
    * `Employee` vinculado ao usuario autenticado (`requester_id` ->
@@ -73,7 +73,7 @@ class CreatePurchaseRequisitionUseCase extends UseCase<Record<string, any>, any>
 
     // Numeracao no padrao do ERP (`RQ-YYYY-NNNN`, serializada por advisory
     // lock no repositorio), no lugar do antigo `RQ-${Date.now()}` — achado
-    // BAIXO 15 da auditoria de 2026-08-11. O carimbo de tempo nao ordenava,
+    // BAIXO 15 da revisao tecnica de 2026-08-11. O carimbo de tempo nao ordenava,
     // nao dizia nada ao usuario e colidia entre duas requisicoes criadas no
     // mesmo milissegundo, numa coluna `UNIQUE`.
     const requisitionNumber = await this.requisitionRepository.nextRequisitionNumberForYear(

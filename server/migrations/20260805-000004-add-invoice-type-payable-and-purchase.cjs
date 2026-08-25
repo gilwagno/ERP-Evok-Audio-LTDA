@@ -2,7 +2,7 @@
 
 /**
  * Bloco A do TODO de reorganizacao de departamentos
- * (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md, secao 4):
+ * (docs/ROADMAP.md, secao 4):
  * decisao do dono corrigindo a proposta original — "produto digital" nao
  * e "sem nota fiscal", e NFS-e (nota de servico municipal) em vez de
  * NF-e (mercadoria, layout estadual/SINIEF). Como a EVOK so RECEBE (nao

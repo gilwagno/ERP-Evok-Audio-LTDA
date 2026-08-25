@@ -4,7 +4,7 @@
 >
 > `erp_evok_audio` é o único banco do projeto — não existe banco de produção
 > separado. Por decisão humana explícita (`APR-2026-016`, em
-> `coretriad/governance/APPROVALS.md`, posterior a este documento), ele é
+> `docs/ROADMAP.md`, posterior a este documento), ele é
 > classificado **PRODUÇÃO REAL**, mesmo descrito abaixo como "ambiente de
 > desenvolvimento local". Isso vale sobretudo para a seção "Processo de
 > Restore" (`pg_restore -d erp_evok_audio --clean --if-exists`), que
@@ -14,7 +14,7 @@
 >   recuperação de desastre ou teste de restore autorizado.
 > - **Quem NÃO PODE, sem exceção:** nenhum agente automatizado (IA) — a
 >   **regra permanente de segurança de dado real**
->   (`coretriad/states/ERP-LEGACY-001/PROJECT_STATE.md`) veda a qualquer
+>   (`docs/ROADMAP.md`) veda a qualquer
 >   agente, em qualquer passo do programa `ERP-LEGACY-001` (21-40), comando
 >   que conecte a este banco. Testes de restore por agente devem sempre usar
 >   um banco descartável (como já faz §2.1 abaixo, em
@@ -22,7 +22,7 @@
 >   si.
 > - **Referência normativa:** `APR-2026-016` + `PROJECT_STATE.md` (seção
 >   "Regra permanente de segurança de dado real"). Aviso adicionado após o
->   finding `AUD-PROC-CUSTODIA-01`.
+>   pendencia `controle de execucao segura`.
 
 Auditoria real do ambiente em 2026-08-06 — o que está **implementado**
 vs. o que é **aspiracional** (mencionado no CLAUDE.md/checklists, mas
@@ -63,7 +63,7 @@ restore ponta a ponta contra o banco local — ver §1.1 e §2.1.
   recebido dezenas de migrations e mudanças de schema nesse intervalo.
   Isso é **consistente com o fato de este ser um ambiente de
   desenvolvimento local, não o servidor de produção** (que ainda não foi
-  adquirido — ver `docs/governance/TODO.md`), mas significa que **a
+  adquirido — ver `docs/ROADMAP.md`), mas significa que **a
   frase "Backup: PostgreSQL dump diário via cron" do CLAUDE.md descreve o
   plano, não um fato verificado em produção** — não existe ainda um
   servidor de produção onde essa rotina esteja rodando.

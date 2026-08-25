@@ -10,7 +10,7 @@ documento especifica **breaking changes explícitas** nos endpoints de
 Uso, Multa, Documento de Veículo, Chamado Predial, Visitante/Visita,
 Correspondência, Limpeza-execução, Reserva de Recursos).
 **Insumos:** `docs/business/BLOCO_4_FAC_REQUISITOS.md` (60 RF-FAC, UC-58 a
-UC-62, §6 decisões/pendências), `docs/business/BLOCO_4_FAC_VERIFICACAO.md`
+UC-62, §6 decisões/pendências), `docs/ROADMAP.md`
 (gaps críticos), `server/src/modules/facilities/` (código atual),
 `server/src/models/Asset.ts`, `ItSoftwareLicenseDetail.ts`,
 `MaintenanceOrder.ts` (precedentes de integração).
@@ -36,7 +36,7 @@ contra as migrations reais** de `server/migrations/20260807-000290` a
 `facility_resource_reservations`). Nomes definitivos são decisão do
 `AdmDBA`; este contrato assume esses nomes como base para os payloads.
 
-**Nota de reconciliação (`AuditorIntegrador`, 2026-08-07):** a migration
+**Nota de reconciliação (`revisao tecnica`, 2026-08-07):** a migration
 `20260807-000299-create-facility-correspondence.cjs` cria a tabela no
 singular (`facility_correspondence`), divergindo do plural
 (`facility_correspondences`) originalmente assumido neste contrato — mesmo
@@ -108,7 +108,7 @@ mesmo shape só duplicaria mapper/DTO sem ganho de segurança. Implementação:
   (namespace do módulo Facilities, para não misturar o RBAC de FAC dentro
   do router de MANUT), mas o **controller reaproveita o mesmo `MaintenanceOrder`
   model/use-cases já existentes em `server/src/modules/maintenance/`**
-  (confirmado nesta reconciliação, `AuditorIntegrador`, 2026-08-07 — a
+  (confirmado nesta reconciliação, `revisao tecnica`, 2026-08-07 — a
   versão anterior deste documento apontava `server/src/modules/manufacturing/`
   como local provável e pedia confirmação; o caminho real é
   `server/src/modules/maintenance/`, com `CreateMaintenanceOrderUseCase.ts`,
@@ -132,7 +132,7 @@ mesmo shape só duplicaria mapper/DTO sem ganho de segurança. Implementação:
   prediais, ou o Supervisor FAC vendo chamados de máquina) usa, na leitura
   (`GET /api/facilities/maintenance-tickets`), a **composição lógica**
   "`facilities` OU `manutencao`", nunca na escrita. **Nota de reconciliação
-  (`AuditorIntegrador`, 2026-08-07):** `authorizeModule()`
+  (`revisao tecnica`, 2026-08-07):** `authorizeModule()`
   (`server/src/middlewares/auth.ts`) hoje só aceita **um** `moduleKey` por
   chamada — não existe primitivo `authorizeAnyModule([...])`/OR de módulos
   no projeto (`grep` confirma nenhum precedente). Esta rota exige que o
@@ -292,7 +292,7 @@ documentos).
 vira `Asset.tag`/plaqueta se não houver uma anterior, RF-FAC-001) — nomes
 de campo **idênticos** aos já usados por `CreateAssetUseCase`
 (`server/src/modules/assets/application/use-cases/CreateAssetUseCase.ts`),
-corrigido nesta reconciliação (`AuditorIntegrador`, 2026-08-07): a versão
+corrigido nesta reconciliação (`revisao tecnica`, 2026-08-07): a versão
 anterior deste documento usava `responsible_employee_id` (inexistente no
 serviço real) e campos `manufacture_year`/`model_year` duplicados quando
 `facility_vehicle_details` tem uma única coluna `year` ("ano de fabricação/
@@ -490,7 +490,7 @@ RNF-FAC-01).
 ```
 `total_cost` calculado no backend (`liters × unit_price`) se ausente,
 mantendo o comportamento já correto da implementação atual. `trip_id`
-(opcional) — **nota de reconciliação (`AuditorIntegrador`, 2026-08-07):**
+(opcional) — **nota de reconciliação (`revisao tecnica`, 2026-08-07):**
 a migration `000294` originalmente não criava essa coluna em
 `facility_fuel_records` (API prometia campo sem sustentação no banco);
 corrigido — `trip_id` agora existe como FK nullable para
@@ -865,7 +865,7 @@ mantidos sem mudança de contrato — `GET /fuel-records`, `GET
 ## 13. Pendências para o `AdmDBA` / próxima passada
 
 1. ~~Nome definitivo das 10 tabelas novas~~ — **CONFIRMADO** contra as
-   migrations reais (`AuditorIntegrador`, 2026-08-07): `facility_vehicle_details`,
+   migrations reais (`revisao tecnica`, 2026-08-07): `facility_vehicle_details`,
    `facility_vehicle_documents`, `facility_drivers`,
    `facility_vehicle_trips`, `facility_fines`,
    `facility_cleaning_executions`, `facility_visitors`, `facility_visits`,
@@ -877,7 +877,7 @@ mantidos sem mudança de contrato — `GET /fuel-records`, `GET
    (`facility_specialty`/`facility_area_id`/`next_maintenance_km`) —
    nullable, não quebram uso atual de MANUT.
 4. ~~Confirmar caminho real de `maintenance_orders` no código~~ —
-   **CONFIRMADO** (`AuditorIntegrador`, 2026-08-07): `server/src/modules/maintenance/`,
+   **CONFIRMADO** (`revisao tecnica`, 2026-08-07): `server/src/modules/maintenance/`,
    ver §0.3 acima.
 5. Categoria "Consumo Interno/Facilities" a criar no seed de categorias de
    item (não é migration de schema, é dado de seed).
@@ -892,7 +892,7 @@ mantidos sem mudança de contrato — `GET /fuel-records`, `GET
 ## Referências
 
 - `docs/business/BLOCO_4_FAC_REQUISITOS.md` — 60 RF-FAC, UC-58 a UC-62.
-- `docs/business/BLOCO_4_FAC_VERIFICACAO.md` — auditoria que motivou a
+- `docs/ROADMAP.md` — revisao tecnica que motivou a
   correção (GAPS CRÍTICOS).
 - `docs/business/BLOCO_3_JUR_API.md` — mesmo padrão estrutural de contrato.
 - `server/src/modules/facilities/` — código atual a corrigir.

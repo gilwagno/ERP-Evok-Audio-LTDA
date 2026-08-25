@@ -150,7 +150,7 @@ async function seedDatabase(): Promise<void> {
     // Criar diretorias ANTES dos departamentos — `departments.directorate_id`
     // referencia esta tabela. Um banco novo precisa nascer já com a
     // hierarquia do organograma, não só com a lista plana de departamentos
-    // (F-6 da auditoria de 2026-08-11).
+    // (F-6 da revisao tecnica de 2026-08-11).
     //
     // `ignoreDuplicates` é obrigatório nos três bulkCreate: as migrations
     // 20260811-000043 (directorates) e 20260806-000120 (departments) já

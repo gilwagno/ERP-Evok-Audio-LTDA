@@ -11,7 +11,7 @@
  * havia como responder "para qual cliente foi o lote X".
  *
  * O criterio de pronto do dono
- * (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §5) marca esse
+ * (`docs/ROADMAP.md` §5) marca esse
  * item como o unico que estava aberto **pela metade da saida**. As decisoes
  * D-L (gate) e D-M (devolucao ao MESMO lote) implementaram a regra em
  * `services/saleLotService.ts` + `sale_lot_shipments` (migration

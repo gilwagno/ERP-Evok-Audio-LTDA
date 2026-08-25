@@ -1,7 +1,7 @@
 /**
  * G1 — a BOM deixa de aceitar ciclo multinível.
  *
- * ## A brecha (auditoria de 2026-08-11)
+ * ## A brecha (revisao tecnica de 2026-08-11)
  *
  * `BomService.createBOM` só barrava **auto-referência direta** (o produto
  * como componente de si mesmo, `G1-BOM-AUTO-REF`). Um ciclo de dois níveis

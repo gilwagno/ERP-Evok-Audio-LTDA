@@ -10,7 +10,7 @@ const bomController = require('../controllers/bomController');
  * prefixo `/api/engineering/bom` em `server/index.ts`, e acrescenta o novo
  * endpoint aditivo `GET /product/:productId/versions`.
  *
- * RETROFIT `authorizeModule('bom')` (docs/governance/TODO.md, Bloco 1.2
+ * RETROFIT `authorizeModule('bom')` (docs/ROADMAP.md, Bloco 1.2
  * retrofit geral — substitui `authorize(role)` legado conforme decisão de
  * `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view` implicito,
  * escritas exigem `operate`.

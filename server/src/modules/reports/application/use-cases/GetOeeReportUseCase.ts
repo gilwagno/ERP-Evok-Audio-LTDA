@@ -62,7 +62,7 @@ interface GetOeeReportOutput {
 
 /**
  * Relatório de OEE — Overall Equipment Effectiveness (`GET /api/reports/oee`),
- * item 7/9 do `docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md` ("OEE completo ainda não
+ * item 7/9 do `docs/ROADMAP.md` ("OEE completo ainda não
  * implementado"). Calcula os 3 eixos clássicos por centro de trabalho
  * (`work_centers`) e um agregado geral, no período informado:
  *
@@ -77,7 +77,7 @@ interface GetOeeReportOutput {
  *   documentado em `GetWorkCenterLoadUseCase`).
  *
  *   DESCONTO DE PARADAS (`production_downtimes`, ver
- *   `docs/governance/TODO.md` — "campo de downtime/paradas para OEE
+ *   `docs/ROADMAP.md` — "campo de downtime/paradas para OEE
  *   preciso"): as horas disponíveis LÍQUIDAS (`available_hours` no payload)
  *   descontam as horas de parada registradas do centro no período —
  *   `available_hours = max(horas_brutas_calendario - downtime_hours, 0)`,

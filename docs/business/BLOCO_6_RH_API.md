@@ -123,7 +123,7 @@ decisão explícita deste contrato, delegada pelo requisito ao arquiteto):**
    dado individual de proventos) permanecem visíveis a qualquer `rh:operate`
    (RF-RH-073 — agregação por centro de custo é segura).
 
-**⚠️ [ADICIONADO pelo `AuditorIntegrador`, 2026-08-09] Conflito de
+**⚠️ [ADICIONADO pelo `revisao tecnica`, 2026-08-09] Conflito de
 semântica em `rh:approve` — pendência de decisão do dono do produto, NÃO
 resolvida nesta auditoria:** este contrato usa o nível `approve` do módulo
 `rh` para **dois significados diferentes e não relacionados**:
@@ -139,7 +139,7 @@ correlação que nenhum dos dois RFs de origem (RF-RH-022 vs.
 RNF-RH-01/RF-RH-072) pediu. O documento de requisitos (§6.3/6.4) já
 delegava essa decisão ao `ArquitetoSoftwareAPI` sem fechá-la; o
 `ArquitetoSoftwareAPI`, por sua vez, tomou a decisão de reaproveitar
-`approve` mas marcou em §21 item 4 que é reversível. O `AuditorIntegrador`
+`approve` mas marcou em §21 item 4 que é reversível. O `revisao tecnica`
 **não decide isso** — apenas formaliza as opções concretas para o dono do
 produto escolher antes do passo 4 (`programador`):
 - **Opção A** — criar um nível novo no catálogo (`AccessModuleLevel` hoje é
@@ -154,7 +154,7 @@ produto escolher antes do passo 4 (`programador`):
 - **Opção C** — manter `rh:approve` para as 2 ações de alto impacto (demissão/
   rescisão) e usar a Opção B (interseção de módulo) só para os 2 campos
   sensíveis, evitando qualquer reuso ambíguo de `approve`.
-Recomendação do `AuditorIntegrador`: **Opção C** — menor mudança
+Recomendação do `revisao tecnica`: **Opção C** — menor mudança
 estrutural (não altera `AccessModuleLevel`), resolve a colisão sem exigir
 retrofit de perfis de acesso já configurados para `rh:approve` como "pode
 concluir demissão", e segue o precedente já existente de interseção
@@ -252,7 +252,7 @@ módulo (mesmo padrão de `ClientService`/`SalesRevenueService` em
 `modules/marketing/`, que por sua vez replicou `MaintenanceOrderService` de
 `modules/ti/`):**
 
-1. **`SstAsoService`** — **CORRIGIDO pelo `AuditorIntegrador` em 2026-08-09**:
+1. **`SstAsoService`** — **CORRIGIDO pelo `revisao tecnica` em 2026-08-09**:
    a versão original deste parágrafo listava `ConcludeAdmissionUseCase`
    (RF-RH-008), `ConcludeTerminationUseCase` (RF-RH-020) e
    `ConfirmReturnFromAbsenceUseCase` (RF-RH-048) como consumidores deste
@@ -959,7 +959,7 @@ nada no provedor (RNF-RH-03).
 Base: `/api/rh/training-courses`, `/api/rh/employee-trainings`.
 
 **Premissa de fronteira com SST (declarada explicitamente para o
-`AuditorIntegrador` cruzar):** `server/src/modules/sst/` já implementa
+`revisao tecnica` cruzar):** `server/src/modules/sst/` já implementa
 `training-matrix`/`trainings` (`GET/POST /api/sst/training-matrix`,
 `GET/POST /api/sst/trainings`, `GET /api/sst/trainings/blocklist`) — um
 cluster de treinamentos **normativos de NR** com matriz função×norma e
@@ -1359,7 +1359,7 @@ BUSINESS_RULE_VIOLATION`).
 | `POST`/`PUT /api/employees` | Aceita `pcd` (bool, opcional) | Não — campo novo opcional | RF-RH-067 |
 | `POST`/`PUT /api/employees` | Aceita `job_position_id` (opcional, FK `job_positions.id`) | Não — campo novo opcional | RF-RH-025 |
 | `PUT /api/employees/:id` | Rejeita alteração de `hire_date` com `422 BUSINESS_RULE_VIOLATION` quando existe `AdmissionProcess` vinculado sem `esocial_s2200_confirmed_at` | **Sim, potencialmente breaking** — qualquer fluxo que hoje edite `hire_date` livremente passa a ser bloqueado nesse cenário específico | RF-RH-010 |
-| `PUT /api/employees/:id` | `salary`/`position`/`department_id` passam a, **além de** gravar em `employees` (comportamento atual mantido), também gerar um novo `EmployeeJobHistory` (side effect, RF-RH-065) — decisão deste contrato: `PUT /api/employees/:id` continua aceitando esses campos diretamente (não força o cliente a usar `POST /api/rh/employee-job-history`), mas o backend passa a criar o registro histórico automaticamente quando detecta mudança de valor | **Sim, comportamento novo em endpoint existente** — nenhuma mudança de payload aceito, mas efeito colateral novo (grava em tabela nova). Sinalizado explicitamente para o `AuditorIntegrador`, não é substituição silenciosa | RF-RH-065 |
+| `PUT /api/employees/:id` | `salary`/`position`/`department_id` passam a, **além de** gravar em `employees` (comportamento atual mantido), também gerar um novo `EmployeeJobHistory` (side effect, RF-RH-065) — decisão deste contrato: `PUT /api/employees/:id` continua aceitando esses campos diretamente (não força o cliente a usar `POST /api/rh/employee-job-history`), mas o backend passa a criar o registro histórico automaticamente quando detecta mudança de valor | **Sim, comportamento novo em endpoint existente** — nenhuma mudança de payload aceito, mas efeito colateral novo (grava em tabela nova). Sinalizado explicitamente para o `revisao tecnica`, não é substituição silenciosa | RF-RH-065 |
 
 `GET /api/employees`/`GET /api/employees/:id` **permanecem inalterados**
 (mesma sanitização já existente, `hasFullEmployeeAccess`/
@@ -1394,7 +1394,7 @@ RF-RH-006).
 
 ## 20. Premissas de schema (para cruzamento com `AdmDBA`)
 
-Declaradas explicitamente para o `AuditorIntegrador` cruzar contra a
+Declaradas explicitamente para o `revisao tecnica` cruzar contra a
 modelagem real de banco (que corre em paralelo, a partir do mesmo
 documento de requisitos):
 
@@ -1463,7 +1463,7 @@ documento de requisitos):
    **checkboxes de confirmação manual**, nunca transmissão real (RNF-RH-03,
    herdado dos Blocos SST/consistente com a decisão de não construir
    motor de eSocial).
-7. **[ADICIONADO pelo `AuditorIntegrador`, 2026-08-09] `employees.pcd`
+7. **[ADICIONADO pelo `revisao tecnica`, 2026-08-09] `employees.pcd`
    precisa ser incluído em `SENSITIVE_EMPLOYEE_FIELDS`** —
    confirmado por leitura de
    `server/src/modules/employees/domain/services/employeeSensitiveFields.ts`:
@@ -1478,7 +1478,7 @@ documento de requisitos):
    PR que adiciona a coluna, e não apenas confiar em `authorizeModule('rh')`
    das rotas novas (que não protege `GET /api/employees`, rota que
    permanece aberta a qualquer autenticado).
-8. **[ADICIONADO pelo `AuditorIntegrador`, 2026-08-09] Conflito entre
+8. **[ADICIONADO pelo `revisao tecnica`, 2026-08-09] Conflito entre
    `DELETE /api/employees/:id` (já em produção) e o novo
    `TerminationProcess`** — `DeactivateEmployeeUseCase`
    (`server/src/modules/employees/application/use-cases/
@@ -1498,7 +1498,7 @@ documento de requisitos):
    correção de cadastro indevido, `TerminationProcess` para desligamento
    real) — mas documentando a distinção explicitamente, o que nenhum dos
    três artefatos faz hoje.
-9. **[ADICIONADO pelo `AuditorIntegrador`, 2026-08-09] Fronteira
+9. **[ADICIONADO pelo `revisao tecnica`, 2026-08-09] Fronteira
    RH×SST em treinamento normativo (`is_normative=true`) ainda permite
    drift de dado** — confirmado por leitura de
    `server/src/modules/sst/domain/repositories/TrainingRepository.ts`
@@ -1514,7 +1514,7 @@ documento de requisitos):
    para a mesma pergunta ("fulano está apto a operar a máquina X conforme
    NR-12?") é risco real de divergência silenciosa, o mesmo padrão de
    problema já visto em duplicação de módulo no Bloco 3 (Jurídico).
-   Recomendação do `AuditorIntegrador`: para `TrainingCourse.is_normative
+   Recomendação do `revisao tecnica`: para `TrainingCourse.is_normative
    =true`, `RF-RH-058` (relatório "quem não pode operar" do RH) deveria
    **delegar** a checagem de normativos para `GET
    /api/sst/trainings/blocklist` (via o mesmo adapter `SstAsoService` já
@@ -1531,7 +1531,7 @@ documento de requisitos):
 toda decisão de nomenclatura/RBAC/formato cita o RF que a motiva; nenhuma
 tabela de banco foi desenhada aqui (escopo de `AdmDBA`, rodando em
 paralelo a partir do mesmo documento de requisitos — divergências pontuais
-de nome são esperadas e cabem ao `AuditorIntegrador`); pendências de
+de nome são esperadas e cabem ao `revisao tecnica`); pendências de
 negócio marcadas explicitamente em vez de assumidas; endpoints de
 folha/ponto deliberadamente NÃO especificados (RNF-RH-03), apenas a
 fronteira de importação/exportação de dados já calculados por terceiros.*

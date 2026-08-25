@@ -66,7 +66,7 @@ implementado ainda.
 > no enunciado desta tarefa. **Pendência a validar com o dono/DBA**: RH
 > precisa de um módulo próprio (`rh`) na matriz, hoje ausente da lista de
 > módulos do menu informada — sugerido como item de TODO técnico (ver
-> `docs/governance/TODO.md`) antes da implementação.
+> `docs/ROADMAP.md`) antes da implementação.
 >
 > Esta matriz é um **ponto de partida editável pelo administrador** via
 > UC-30/UC-31 — nada aqui é hard-coded no sistema; é a configuração
@@ -153,7 +153,7 @@ implementado ainda.
 > §4 permanece válida como regra de negócio (dois níveis, segunda trava
 > para ações de aprovação), mas a "segunda trava" e o "nível do módulo"
 > colapsam na mesma linha de permissão nesta implementação, por decisão
-> arquitetural do orquestrador registrada em `docs/governance/TODO.md`
+> arquitetural do orquestrador registrada em `docs/ROADMAP.md`
 > (Bloco 1.2). Caso o negócio precise, no futuro, de um usuário
 > "operador" mesmo em um perfil com `approve` no módulo (hoje impossível
 > nesta implementação), será necessária uma coluna dedicada — ver

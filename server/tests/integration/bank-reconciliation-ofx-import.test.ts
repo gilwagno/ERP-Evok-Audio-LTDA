@@ -4,7 +4,7 @@ const describeIntegration = hasIntegrationPrerequisites() ? describe : describe.
 
 /**
  * Teste de integracao contra PostgreSQL real da Conciliacao Bancaria v1
- * (`docs/governance/TODO.md`, "Teste de integracao real das 3 features de
+ * (`docs/ROADMAP.md`, "Teste de integracao real das 3 features de
  * maior risco da terceira rodada de 2026-08-06"). Ate esta suite, o modulo
  * so tinha cobertura unitaria com repositorio mockado
  * (`server/tests/unit/reconciliation*.test.ts`).

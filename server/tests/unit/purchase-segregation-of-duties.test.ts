@@ -1,7 +1,7 @@
 /**
  * D-K — segregacao de funcao na compra: **quem solicita nao aprova**
  * (decisao do dono do produto em 2026-08-10,
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4 D-K; fecha o
+ * `docs/ROADMAP.md` §4 D-K; fecha o
  * criterio de pronto da §5 "quem aprova uma compra nao e quem a solicitou").
  *
  * Cobre os 4 pontos de aprovacao da cadeia de suprimentos, cada um com seu

@@ -12,7 +12,7 @@ congelado** (`server/database/postgresql/00_baseline_frozen.sql`). Medido em
 
 > **Status original deste documento (2026-08-08), mantido como histórico:**
 > "🟡 Migrations criadas, **não aplicadas** (aguardando aprovação do dono do
-> produto após revisão do `AuditorIntegrador`, mesma convenção dos Blocos
+> produto após revisão do `revisao tecnica`, mesma convenção dos Blocos
 > 1/2/3/4/5)". Nota obsoleta, corrigida pela auditoria documental de
 > 2026-08-11/12. O restante do documento continua válido.
 
@@ -40,7 +40,7 @@ regulamentadora amarrando nome de coluna a termo legal específico — CLT
 não cita nomes de campo de sistema). `hr_` (não `rh_`) foi escolhido para
 ficar no mesmo idioma das colunas.
 
-**20 tabelas novas** (corrigido pelo `AuditorIntegrador` em 2026-08-09 —
+**20 tabelas novas** (corrigido pelo `revisao tecnica` em 2026-08-09 —
 o texto original dizia "18 tabelas novas", mas a enumeração de §2 a §9
 lista 20 nomes distintos: `hr_job_positions`, `hr_job_vacancies`,
 `hr_candidates`, `hr_employee_job_history`, `hr_employee_contracts`,
@@ -273,7 +273,7 @@ evitando referência para frente sem FK fechada).
 | salary | DECIMAL(12,2) | NOT NULL 🔒 | Dado sensível — segregação `rh` |
 | effective_from/effective_to | DATEONLY | `effective_from` NOT NULL, `effective_to` NULL | |
 | reason | ENUM(`admissao`,`promocao`,`transferencia`,`reajuste`) | NOT NULL | |
-| pending_aso_risk_change | BOOLEAN | NOT NULL, default `false` — corrigido pelo `AuditorIntegrador`, faltava (ver API §13.1, RF-RH-066) | |
+| pending_aso_risk_change | BOOLEAN | NOT NULL, default `false` — corrigido pelo `revisao tecnica`, faltava (ver API §13.1, RF-RH-066) | |
 | esocial_event_confirmed_at/by | TIMESTAMPTZ/INTEGER | NULL | |
 
 **Trigger `hr_lock_job_history` (RNF-RH-04, CLT art. 468):** ver §10. A
@@ -318,11 +318,11 @@ NULL`) nem para `sst_asos` (cross-módulo, RH consome apenas status via
 endpoint de leitura — mesmo padrão já usado pelo próprio SST em relação ao
 RH, `docs/business/BLOCO_1_SST_MODELO_DADOS.md` §3.2).
 
-**Corrigido pelo `AuditorIntegrador` em 2026-08-09:** `department_id`,
+**Corrigido pelo `revisao tecnica` em 2026-08-09:** `department_id`,
 `job_position_id`, `candidate_cpf` e `planned_start_date` faltavam nesta
 tabela apesar de exigidos/aceitos pelo `POST /admission-processes` do
 contrato de API (`BLOCO_6_RH_API.md` §4.1) — colunas adicionadas
-diretamente na migration `000015` (achado #1 da auditoria).
+diretamente na migration `000015` (ajuste tecnico #1 da auditoria).
 
 | Coluna | Tipo | Constraints |
 |---|---|---|
@@ -357,7 +357,7 @@ gerada nativamente; adicionada via SQL bruto após o `createTable`).
 | termination_date | DATEONLY | NULL |
 | **payment_deadline** | DATE **GERADA** | `termination_date + 10` |
 | trct_file_path | VARCHAR(255) | NULL |
-| trct_paid_at | TIMESTAMPTZ | NULL — marcador informativo (corrigido pelo `AuditorIntegrador`, faltava, ver API §6.2) |
+| trct_paid_at | TIMESTAMPTZ | NULL — marcador informativo (corrigido pelo `revisao tecnica`, faltava, ver API §6.2) |
 | s2299_confirmed_at/by | TIMESTAMPTZ/INTEGER | NULL |
 | aso_confirmed_at/aso_result | TIMESTAMPTZ/ENUM | NULL — mesmo padrão de snapshot de §4.1 |
 | checklist_assets_returned | BOOLEAN | NOT NULL, default `false` |
@@ -462,7 +462,7 @@ Todas ficam para `CreateVacationScheduleUseCase`/`UpdateVacationScheduleUseCase`
 | employee_id | INTEGER | NOT NULL, FK RESTRICT |
 | type | ENUM(6 valores) | NOT NULL |
 | start_date/expected_end_date/actual_end_date | DATEONLY | `start_date` NOT NULL |
-| extended_program | BOOLEAN | NOT NULL, default `false` — adesão Empresa Cidadã (RF-RH-046, corrigido pelo `AuditorIntegrador`, faltava na versão original) |
+| extended_program | BOOLEAN | NOT NULL, default `false` — adesão Empresa Cidadã (RF-RH-046, corrigido pelo `revisao tecnica`, faltava na versão original) |
 | **cid** | VARCHAR(10) | NULL 🔒🔒 **reforçado** (RNF-RH-01) |
 | document_id | INTEGER | NULL, FK → `hr_employee_documents.id` SET NULL |
 | s2230_confirmed_at/by | TIMESTAMPTZ/INTEGER | NULL |
@@ -492,7 +492,7 @@ diferente); fica como validação de aplicação, mesmo critério já usado
 para regras cross-table em outros blocos (ex.: percentual de equipe em
 férias, §6.2). `discount_value` 🔒 dado sensível — segregação `rh`.
 `hr_employee_benefits.suspended_days` (INTEGER, default 0) — corrigido
-pelo `AuditorIntegrador`, faltava na versão original apesar de referenciado
+pelo `revisao tecnica`, faltava na versão original apesar de referenciado
 pelo contrato de API para a suspensão de VT/VR durante afastamento
 (RF-RH-047).
 
@@ -579,7 +579,7 @@ indefinidamente.
 
 ---
 
-## 11. Contratos que a API deve respeitar (para o `ArquitetoSoftwareAPI`/`AuditorIntegrador`)
+## 11. Contratos que a API deve respeitar (para o `ArquitetoSoftwareAPI`/`revisao tecnica`)
 
 1. **Nível de acesso reforçado ainda não implementado em `accessModules.ts`:**
    este bloco **não altera** `server/src/shared/domain/accessModules.ts`

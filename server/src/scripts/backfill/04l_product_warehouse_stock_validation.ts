@@ -1,5 +1,5 @@
 /**
- * Bloco 4 (Depósitos, docs/governance/TODO.md) — Validação pós-backfill de
+ * Bloco 4 (Depósitos, docs/ROADMAP.md) — Validação pós-backfill de
  * `product_warehouse_stock`.
  *
  * Script READ-ONLY e idempotente (não altera nenhum dado — pode ser

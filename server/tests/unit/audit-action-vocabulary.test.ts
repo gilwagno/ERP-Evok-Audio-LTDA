@@ -22,7 +22,7 @@
  *
  * ## Contexto do defeito
  *
- * `docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md` §2.
+ * `docs/ROADMAP.md` §2.
  *
  * @module tests/unit/audit-action-vocabulary
  */

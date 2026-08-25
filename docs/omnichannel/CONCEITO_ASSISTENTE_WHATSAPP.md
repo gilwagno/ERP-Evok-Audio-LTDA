@@ -12,7 +12,7 @@
 | [`BLOCO_7_WPP_MODELO_DADOS.md`](../business/BLOCO_7_WPP_MODELO_DADOS.md) | DER, 8 decisões de modelagem, dicionário de dados, plano de migration |
 | [`BLOCO_7_WPP_API.md`](../business/BLOCO_7_WPP_API.md) | Diagrama de sequência, contrato dos endpoints, segurança, impacto no n8n |
 
-**Outros relacionados:** `docs/governance/RESIDUAIS_ABERTOS_2026-08-10.md` §4 (inventário da frente n8n), `server/ACESSOS_N8N.local.txt` (acessos, fora do Git)
+**Outros relacionados:** `docs/ROADMAP.md` §4 (inventário da frente n8n), `server/ACESSOS_N8N.local.txt` (acessos, fora do Git)
 
 **Diagnóstico da Fase 0 (bot fora do ar):** a causa foi identificada em
 2026-08-10 — o nó `Confirma Visualização Wts` chama

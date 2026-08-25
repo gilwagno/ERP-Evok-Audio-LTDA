@@ -1,7 +1,7 @@
 /**
  * MRP — reexecucao do plano NAO pode ressuscitar ordem ja convertida.
  *
- * ## O defeito que esta suite tranca (auditoria de 2026-08-11, CRITICO 2)
+ * ## O defeito que esta suite tranca (revisao tecnica de 2026-08-11, CRITICO 2)
  *
  * Rodar o MRP e uma acao rotineira: o planejador roda de novo a cada pedido
  * novo, a cada ajuste de estoque, varias vezes por dia. Duas falhas somadas

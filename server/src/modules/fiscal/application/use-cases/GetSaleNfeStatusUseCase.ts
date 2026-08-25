@@ -7,7 +7,7 @@
  * dispara esta reconsulta, nunca aplica o payload recebido diretamente).
  *
  * RECONCILIAÇÃO ASSÍNCRONA DE PROVEDORES REAIS (2026-08-06 —
- * `docs/governance/TODO.md`): antes desta rodada, quando o provedor real
+ * `docs/ROADMAP.md`): antes desta rodada, quando o provedor real
  * (`focus_nfe`/`enotas`) confirmava a autorização de forma assíncrona (via
  * este caminho, e não o síncrono de `IssueSaleNfeUseCase`), este use case
  * só finalizava `confirmed -> invoiced` — não incrementava

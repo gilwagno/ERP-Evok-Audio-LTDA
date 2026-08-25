@@ -32,7 +32,7 @@ import {
  * Qualidade & Engenharia, Gestão, Administração — que não correspondiam a
  * nenhum departamento real. Fundiam SST dentro de Qualidade, Marketing
  * dentro de Vendas, e deixavam PCP sem lugar
- * (`docs/governance/auditorias/AUDITORIA_AMPLA_2026-08-11.md`, F1–F3).
+ * (`docs/ROADMAP.md`, F1–F3).
  *
  * A causa não foi desatenção: **não havia vínculo mecânico** entre a
  * estrutura documentada e a tela. Os docs eram lidos por gente, o menu era

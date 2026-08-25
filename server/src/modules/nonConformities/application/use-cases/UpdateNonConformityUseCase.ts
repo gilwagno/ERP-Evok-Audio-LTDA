@@ -64,7 +64,7 @@ class UpdateNonConformityUseCase extends UseCase<UpdateNonConformityInput, any> 
    * `POST /api/inventory/lots/:id/release` (que aceita `blocked -> available`
    * além de `quarantine -> available`).
    *
-   * Devolução ao fornecedor (Bloco B, docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md):
+   * Devolução ao fornecedor (Bloco B, docs/ROADMAP.md):
    * quando o PATCH/PUT MUDA `immediate_action` para `'return_supplier'`
    * (transição, não valor já vigente — evita reestornar estoque/reabrir
    * status do ativo a cada PUT subsequente na mesma RNC), a atualização e
@@ -82,7 +82,7 @@ class UpdateNonConformityUseCase extends UseCase<UpdateNonConformityInput, any> 
       // a API respondia 200 e toda RNC fechada ficava sem data de fechamento
       // (ISO 9001 §8.7/§10.2 exigem a data de encerramento; sem ela nao ha como
       // medir tempo de tratativa nem provar tempestividade em auditoria).
-      // Ver `docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md` §3.
+      // Ver `docs/ROADMAP.md` §3.
       Object.assign(updateData, buildClosureFields(closedBy));
     }
 

@@ -2,7 +2,7 @@
 
 /**
  * Registro de paradas de máquina/centro de trabalho (downtime), pendência
- * "campo de downtime/paradas para OEE preciso" de `docs/governance/TODO.md`.
+ * "campo de downtime/paradas para OEE preciso" de `docs/ROADMAP.md`.
  *
  * Cria a tabela `production_downtimes`:
  * - `work_center_id` (FK obrigatória `work_centers.id`, `ON DELETE RESTRICT`

@@ -1,7 +1,7 @@
 /**
  * Rateio, por origem de demanda, de um plano MRP **ja netado em conjunto**.
  *
- * ## Por que este modulo existe (auditoria de 2026-08-11, CRITICO 1)
+ * ## Por que este modulo existe (revisao tecnica de 2026-08-11, decisao tecnica 1)
  *
  * `GenerateMrpPlanUseCase` precisa de duas coisas ao mesmo tempo:
  *

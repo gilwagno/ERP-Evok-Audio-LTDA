@@ -1,7 +1,7 @@
 /**
  * G11 — a origem do pedido de compra para de depender de um default permissivo.
  *
- * ## A brecha (auditoria de 2026-08-11)
+ * ## A brecha (revisao tecnica de 2026-08-11)
  *
  * A alçada de compra é por ORIGEM: importação exige a diretoria em **qualquer
  * valor**, nacional só acima de R$ 500 mil. Quem decide a origem é

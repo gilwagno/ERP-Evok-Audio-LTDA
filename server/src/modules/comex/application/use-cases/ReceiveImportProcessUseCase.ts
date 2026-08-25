@@ -56,7 +56,7 @@
  *
  * NAO gera Conta a Pagar dos tributos de importacao. Isso nao e esquecimento:
  * o momento de reconhecimento do passivo e a decisao em aberto do **G13**
- * (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`, Onda 3), que
+ * (`docs/ROADMAP.md`, Onda 3), que
  * vale para compra nacional e importacao ao mesmo tempo — implementar aqui
  * uma regra propria criaria um segundo padrao contabil dentro do mesmo ERP,
  * que teria de ser desfeito depois. Some-se a isso que `AccountPayable` nao

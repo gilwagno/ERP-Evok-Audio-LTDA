@@ -5,7 +5,7 @@ import type { ItemResponse, ListResponse } from './types';
  * API de Múltiplos Depósitos (Bloco 4, UC-42). Todos os endpoints estão
  * hospedados sob `/api/inventory/*` (não em um prefixo `/api/warehouses`
  * próprio — ver `server/src/modules/inventory/presentation/routes/inventory.ts`
- * e `docs/governance/TODO.md` Bloco 4.2, "Desvios de contrato").
+ * e `docs/ROADMAP.md` Bloco 4.2, "Desvios de contrato").
  */
 
 export interface Warehouse {
@@ -24,7 +24,7 @@ export interface Warehouse {
  * força `where: { active: true }` sem parâmetro de override). Um depósito
  * desativado pela tela de gestão (`WarehousesPage`) some desta lista e não
  * há, no contrato atual, forma de reativá-lo pela API — limitação
- * conhecida, ver `docs/governance/TODO.md` Bloco 4.3.
+ * conhecida, ver `docs/ROADMAP.md` Bloco 4.3.
  */
 export async function listWarehouses() {
   const { data } = await httpClient.get<ItemResponse<Warehouse[]>>('/api/inventory/warehouses');

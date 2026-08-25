@@ -30,7 +30,7 @@ function mintToken(user: { id: number; passwordVersion?: number | null }): strin
 }
 
 /**
- * Fecha o item pendente do Bloco 1 (`docs/governance/TODO.md`, Bloco 1.5):
+ * Fecha o item pendente do Bloco 1 (`docs/ROADMAP.md`, Bloco 1.5):
  * "Teste de integracao (HTTP, com Supertest): usuario com perfil sem modulo
  * X -> GET/POST/PUT/DELETE no modulo X retornam 403, corpo sem vazamento de
  * dados". A cobertura anterior (`access-profiles.test.ts`) exercitava o

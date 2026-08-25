@@ -48,7 +48,7 @@ const InventoryMovement = sequelize.define('InventoryMovement', {
   reference_type: {
     type: DataTypes.ENUM('sale', 'purchase', 'production', 'adjustment', 'transfer', 'sst_epi_delivery', 'import'),
     allowNull: false,
-    comment: "Categoria de origem do movimento. NOT NULL no banco e MANTIDO assim na migration 20260810-000028: todo movimento tem categoria (ajuste manual grava 'adjustment') e todos os chamadores vivos passam o valor; era o model que declarava nullable indevidamente. 'sst_epi_delivery' adicionado em 20260806-000131-create-sst-entrega-epi.cjs (BLOCO 1 SST, confirmação de EntregaEPI) — sincronizado aqui na auditoria cruzada, pois o valor já existia no ENUM do Postgres mas faltava neste model TS. 'import' adicionado em 20260809-000027 (gap G14): antes a entrada de material importado gravava 'purchase' com reference_id de import_processes, e a consulta reversa por (reference_type, reference_id) devolvia um pedido de compra alheio.",
+    comment: "Categoria de origem do movimento. NOT NULL no banco e MANTIDO assim na migration 20260810-000028: todo movimento tem categoria (ajuste manual grava 'adjustment') e todos os chamadores vivos passam o valor; era o model que declarava nullable indevidamente. 'sst_epi_delivery' adicionado em 20260806-000131-create-sst-entrega-epi.cjs (BLOCO 1 SST, confirmação de EntregaEPI) — sincronizado aqui na revisao tecnica, pois o valor já existia no ENUM do Postgres mas faltava neste model TS. 'import' adicionado em 20260809-000027 (gap G14): antes a entrada de material importado gravava 'purchase' com reference_id de import_processes, e a consulta reversa por (reference_type, reference_id) devolvia um pedido de compra alheio.",
   }
 }, {
   tableName: 'inventory_movements',

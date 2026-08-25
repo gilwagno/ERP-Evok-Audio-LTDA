@@ -6,7 +6,7 @@ const reconciliationController = require('../controllers/reconciliationControlle
 
 /**
  * Rotas da Conciliação Bancária v1 (importação OFX, gap "conciliação
- * bancária/CNAB" de `docs/governance/TODO.md` — CNAB fica fora desta v1).
+ * bancária/CNAB" de `docs/ROADMAP.md` — CNAB fica fora desta v1).
  *
  * Montado como sub-router em `server/src/modules/financial/presentation/routes/finance.ts`
  * sob `/reconciliation`, dentro do mesmo prefixo `/api/finance` já

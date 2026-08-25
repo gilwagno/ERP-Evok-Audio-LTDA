@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 
 /**
  * Resolve o departamento do usuário logado (Bloco C/E,
- * `docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md`) — usado pelas
+ * `docs/ROADMAP.md`) — usado pelas
  * telas de requisição por departamento (Logística, Produção, Manutenção,
  * Qualidade) para filtrar automaticamente a listagem por `department_id`.
  *

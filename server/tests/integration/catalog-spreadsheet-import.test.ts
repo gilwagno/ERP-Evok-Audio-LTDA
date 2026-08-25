@@ -9,7 +9,7 @@
  * `items` e `bill_of_materials` **na mesma transacao**. Ate esta suite ele
  * nao tinha nenhum teste — nem unitario, nem de integracao. Pelo criterio de
  * aceite do proprio projeto
- * (`docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`),
+ * (`docs/ROADMAP.md`),
  * modulo sem uma escrita real bem-sucedida nao esta pronto: typecheck e
  * teste com dublê ja deixaram passar quatro rodadas de defeito silencioso
  * (coluna `NOT NULL` nunca preenchida, literal de ENUM inexistente, nome de

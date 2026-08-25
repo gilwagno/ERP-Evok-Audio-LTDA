@@ -44,7 +44,7 @@ export const rejectWarehouseTransferSchema = z.object({
   reason: z.string().trim().min(1, 'Motivo da rejeição é obrigatório.').max(1000),
 }).strict();
 
-// CRUD de Depositos (docs/governance/TODO.md, Bloco 4.2/4.3).
+// CRUD de Depositos (docs/ROADMAP.md, Bloco 4.2/4.3).
 export const createWarehouseSchema = z.object({
   code: z.string().trim().min(1, 'code é obrigatório.').max(30),
   name: z.string().trim().min(1, 'name é obrigatório.').max(100),

@@ -2,7 +2,7 @@
 
 **Departamento:** 14 — Marketing.
 **Insumos:** `docs/business/BLOCO_5_MKT_REQUISITOS.md` (40 RF-MKT, UC-63 a
-UC-66) e `docs/business/BLOCO_5_MKT_VERIFICACAO.md` (auditoria que motivou
+UC-66) e `docs/ROADMAP.md` (revisao tecnica que motivou
 a correção — veredito GAPS CRÍTICOS).
 **Autor:** `AdmDBA`.
 **Data:** 2026-08-07.
@@ -13,7 +13,7 @@ em `erp_evok_audio_test`.
 
 > **Status original deste documento (2026-08-07), mantido como histórico:**
 > "🟡 Migrations criadas, **não aplicadas** (aguardando aprovação do dono do
-> produto após revisão do `AuditorIntegrador`, mesma convenção dos Blocos
+> produto após revisão do `revisao tecnica`, mesma convenção dos Blocos
 > 1/2/3/4)". Nota obsoleta, corrigida pela auditoria documental de
 > 2026-08-11/12. O restante do documento continua válido.
 
@@ -109,7 +109,7 @@ erDiagram
         datetime handoff_at
         datetime first_response_at
         int converted_to_customer_id FK "obrigatorio quando status=converted"
-        datetime converted_at "AuditorIntegrador: coluna faltante, adicionada em 000312"
+        datetime converted_at "revisao tecnica: coluna faltante, adicionada em 000312"
         bool consent_given
         datetime consent_date
         string consent_channel
@@ -188,7 +188,7 @@ obrigatoriedade fica com Compliance). Rotina de expurgo de leads `lost`
 
 ### 3.1 O problema fechado
 
-`BLOCO_5_MKT_VERIFICACAO.md` (achado BR-MKT-008) documentou que
+`docs/ROADMAP.md` (achado BR-MKT-008) documentou que
 `status='converted'` sem `converted_to_customer_id` é um estado
 alcançável hoje — a aplicação só grava o vínculo condicionalmente, nunca
 exige. Esta migration fecha essa porta **no banco**, não só na aplicação
@@ -238,10 +238,10 @@ indexado): sinaliza os leads afetados para a equipe MKT/Vendas triar
 deliberadamente (filtro de tela dedicado — fora do escopo desta
 migration) em vez de tratá-los como leads novos comuns.
 
-### 3.2b Correções da auditoria cruzada (`AuditorIntegrador`, 2026-08-07)
+### 3.2b Correções da revisao tecnica (`revisao tecnica`, 2026-08-07)
 
 Duas correções aplicadas diretamente na migration `20260807-000312` após
-a auditoria cruzada Requisito↔Banco↔API, sem alterar a decisão de
+a revisao tecnica Requisito↔Banco↔API, sem alterar a decisão de
 saneamento em si (§3.2 permanece a mesma):
 
 1. **`converted_at` (coluna nova, TIMESTAMPTZ, nullable):**
@@ -471,7 +471,7 @@ de schema necessária além das duas colunas de auditoria acima.
 
 | RF-MKT | Tabela(s)/coluna(s) | Migration |
 |---|---|---|
-| 001 a 004 | `marketing_leads.converted_to_customer_id`, `converted_at` (AuditorIntegrador) + CHECK `ck_marketing_leads_converted_requires_client` | `000312` |
+| 001 a 004 | `marketing_leads.converted_to_customer_id`, `converted_at` (revisao tecnica) + CHECK `ck_marketing_leads_converted_requires_client` | `000312` |
 | 005 | `enum_marketing_leads_status` (+`in_sales_attendance`) | `000310` |
 | 006 | Fora de escopo de schema — validação Zod (`ArquitetoSoftwareAPI`) | — |
 | 007, 009 | `marketing_campaigns.metrics_recalculated_at` (cache mantido, decisão §5.3) | `000314` |
@@ -536,7 +536,7 @@ de schema necessária além das duas colunas de auditoria acima.
 ## Referências
 
 - `docs/business/BLOCO_5_MKT_REQUISITOS.md`
-- `docs/business/BLOCO_5_MKT_VERIFICACAO.md`
+- `docs/ROADMAP.md`
 - `docs/business/BLOCO_1_SST_MODELO_DADOS.md`, `BLOCO_2_TI_MODELO_DADOS.md`,
   `BLOCO_3_JUR_MODELO_DADOS.md`, `BLOCO_4_FAC_MODELO_DADOS.md` — mesmo
   padrão de entregável

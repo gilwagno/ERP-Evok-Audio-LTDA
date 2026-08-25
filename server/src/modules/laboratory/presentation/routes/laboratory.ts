@@ -11,7 +11,7 @@
  * substitui `authorize(role)` legado, compoe em camada conforme
  * `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view` implicito
  * (qualquer nivel presente), escritas exigem `operate`. O retrofit dos
- * demais modulos e tarefa propria do `docs/governance/TODO.md`.
+ * demais modulos e tarefa propria do `docs/ROADMAP.md`.
  *
  * @module modules/laboratory/presentation/routes/laboratory
  */

@@ -19,7 +19,7 @@
  *
  * O Modelo de Dados sugeria `Department.vacation_team_limit_percent`, coluna
  * que **não existe** em nenhuma migration commitada deste bloco (divergência
- * registrada no HANDOFF_CODEX). Constante de código é a alternativa já
+ * registrada na documentação operacional). Constante de código é a alternativa já
  * prevista em `docs/business/BLOCO_6_RH_API.md` §21 item 3.
  */
 export const DEFAULT_VACATION_TEAM_LIMIT_PERCENT = 0.3; // [VERIFICAR COM RH]

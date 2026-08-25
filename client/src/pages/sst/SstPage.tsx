@@ -18,7 +18,7 @@ type SstTab = 'epi' | 'aso' | 'accidents' | 'esocial' | 'cipa' | 'trainings';
  * Cobre os 5 UCs P0 (EPI/UC-44, ASO/UC-45, Acidente+CAT/UC-46, fila
  * eSocial/UC-47, CIPA/UC-48) + Treinamentos (RF-SST-044 a 047). PGR/GES e
  * Rotina Preventiva (Inspeções, PT, Brigada, DDS) ficaram fora desta
- * passada — ver `docs/governance/HANDOFF_CODEX.md`.
+ * passada — ver `docs/ROADMAP.md`.
  */
 export default function SstPage() {
   const [tab, setTab] = React.useState<SstTab>('epi');

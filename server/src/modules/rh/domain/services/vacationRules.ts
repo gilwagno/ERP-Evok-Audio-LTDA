@@ -129,7 +129,7 @@ export function validateFractionSizes(fractions: VacationFractionInput[]): void 
  * `planalto.gov.br`: o **§2º foi REVOGADO** pela Lei 13.467/2017 (era a
  * vedação de fracionamento para menores de 18/maiores de 50 anos); a
  * vedação de início antes de feriado/DSR é o **§3º**, incluído pela mesma
- * lei. Divergência registrada no HANDOFF_CODEX.
+ * lei. Divergência registrada no documentacao operacional.
  *
  * ⚠️ GAP LEGAL DECLARADO: esta função valida apenas a vedação relativa ao
  * dia de repouso semanal remunerado (DSR), assumindo domingo como o DSR
@@ -141,7 +141,7 @@ export function validateFractionSizes(fractions: VacationFractionInput[]): void 
  * `docs/business/BLOCO_6_RH_REQUISITOS.md`/`BLOCO_6_RH_API.md` (nenhum RF
  * cobre feriados) — divergência entre a lei e os artefatos do bloco,
  * registrada explicitamente no relatório desta implementação e no
- * HANDOFF_CODEX para a próxima passada (recomendação: tabela de calendário
+ * documentacao operacional para a próxima passada (recomendação: tabela de calendário
  * de feriados, fora do escopo de dado já modelado neste bloco).
  *
  * @param startDate - Data de início da fração de férias (`YYYY-MM-DD`).
@@ -175,7 +175,7 @@ export function validateNoStartBeforeWeeklyRest(startDate: string): void {
  * dado — ele não emite o aviso —, e bloquear impediria o RH de registrar
  * um fato já ocorrido. O texto do warning, porém, foi ajustado para deixar
  * claro que se trata de descumprimento de mínimo legal, não de mera
- * recomendação interna. Ver HANDOFF_CODEX.
+ * recomendação interna. Ver documentacao operacional.
  */
 export const VACATION_NOTICE_MIN_DAYS = 30;
 

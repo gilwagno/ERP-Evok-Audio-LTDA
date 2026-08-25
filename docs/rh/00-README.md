@@ -14,7 +14,7 @@
 > externa — `hr_payroll_import_batches`) e envio real ao eSocial (hoje o
 > sistema registra confirmacoes manuais dos eventos). Detalhes de contrato de
 > API em `docs/business/BLOCO_6_RH_API.md`; execucao registrada em
-> `docs/governance/HANDOFF_CODEX.md` (entradas 2026-08-12).
+> `docs/ROADMAP.md` (entradas 2026-08-12).
 
 ## Estrutura dos Documentos
 
@@ -27,7 +27,7 @@ docs/rh/
 └── 04-FREQUENCIA.md       <- Ponto eletronico: especificacao do importador (decisao INTEGRAR, 2026-08-12)
 ```
 
-**Documentos previstos que ainda NAO existem** (a auditoria de 2026-08-11
+**Documentos previstos que ainda NAO existem** (a revisao tecnica de 2026-08-11
 encontrou 4 listados no indice como se existissem; `04-FREQUENCIA.md` foi
 criado em 2026-08-12 como especificacao aprovada):
 

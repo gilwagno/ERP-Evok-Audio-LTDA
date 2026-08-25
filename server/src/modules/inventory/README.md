@@ -236,7 +236,7 @@ message } }` (erros `AppError`/`ValidationError`/`NotFoundError`/
 
 ### Dual-read `item_id` em `POST/GET /api/inventory/movements`
 
-Corrigido (ver `docs/governance/HANDOFF_CODEX.md`): `createInventoryMovementSchema`
+Corrigido (ver `docs/ROADMAP.md`): `createInventoryMovementSchema`
 (Zod) aceita `product_id` (legado, INTEGER) OU `item_id` (novo, UUID,
 PREFERIDO) — exatamente um dos dois (`.refine()` XOR), nunca os dois, nunca
 nenhum. Mesma regra vale para o filtro `item_id` em `GET .../movements`

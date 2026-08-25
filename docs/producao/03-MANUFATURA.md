@@ -133,7 +133,7 @@ Regras, códigos de erro e a janela de transição
 >
 > Fonte da verdade do schema: `docs/database/04-DICIONARIO_DADOS.md`. Achado
 > **P2-10** de
-> `docs/governance/auditorias/AUDITORIA_CONSISTENCIA_CADEIA_PRODUTO_2026-08-10.md`.
+> `docs/ROADMAP.md`.
 
 ```sql
 -- APONTAMENTO DIÁRIO DE PRODUÇÃO

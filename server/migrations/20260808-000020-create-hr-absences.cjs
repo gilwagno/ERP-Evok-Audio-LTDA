@@ -18,11 +18,11 @@
  * efetivamente impactado (SET NULL se o periodo for removido, cenario
  * teorico ja que `hr_vacation_accrual_periods` bloqueia DELETE).
  *
- * CORRIGIDO pelo `AuditorIntegrador` em 2026-08-09: `extended_program`
+ * CORRIGIDO pelo `revisao tecnica` em 2026-08-09: `extended_program`
  * faltava nesta migration apesar de aceito pelo contrato de API
  * (`docs/business/BLOCO_6_RH_API.md` §9.1, RF-RH-046 — adesao ao programa
  * Empresa Cidadã, licenca-maternidade estendida para 180 dias). Ver
- * `docs/business/BLOCO_6_RH_AUDITORIA.md` achado #2.
+ * `docs/ROADMAP.md` ajuste tecnico #2.
  */
 module.exports = {
   async up(queryInterface, Sequelize) {

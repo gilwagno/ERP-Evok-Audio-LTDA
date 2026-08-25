@@ -9,7 +9,7 @@
  * `'medium'`, valor que nem existe no enum (`low/normal/high/emergency`).
  * Typecheck e o teste unitário de dublê passavam — o dublê aceitava qualquer
  * chave — que é exatamente a classe de defeito de
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`.
+ * `docs/ROADMAP.md`.
  * A prova real agora está em
  * `server/tests/integration/maintenance-order-lifecycle.test.ts`.
  *

@@ -8,7 +8,7 @@ const assetController = require('../controllers/assetController');
  * Rotas do módulo `assets` (Clean Architecture), montadas sob `/api/assets`
  * em `server/app.ts`.
  *
- * RETROFIT `authorizeModule('patrimonio')` (docs/governance/TODO.md, Bloco
+ * RETROFIT `authorizeModule('patrimonio')` (docs/ROADMAP.md, Bloco
  * 1.2 retrofit geral — substitui `authorize(role)` legado conforme decisão
  * de `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view`
  * implicito, escritas exigem `operate`. Remoção (delete) é tratada como

@@ -106,7 +106,7 @@ module.exports = {
     // com ausencia_risco_identificado = true e SEM agente/categoria_agente
     // (não faz sentido exigir um agente para "nenhum risco encontrado");
     // qualquer risco real exige os dois campos preenchidos. Adicionado na
-    // auditoria cruzada (AuditorIntegrador, 2026-08-06) — o desenho original
+    // revisao tecnica (revisao tecnica, 2026-08-06) — o desenho original
     // teria NOT NULL em agente/categoria_agente, impossibilitando o cenário
     // de "ausência de risco" exigido pelo requisito.
     await queryInterface.sequelize.query(`

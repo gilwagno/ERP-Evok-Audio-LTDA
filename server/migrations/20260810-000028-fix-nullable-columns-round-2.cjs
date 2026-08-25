@@ -38,9 +38,9 @@
  * fechada em circuito.
  *
  * Referencias:
- *  - docs/governance/auditorias/AUDITORIA_CONSISTENCIA_CADEIA_PRODUTO_2026-08-10.md
- *    (achados P0-01, P0-02, P0-05, P1-06 e recomendacao S-1)
- *  - docs/governance/VALIDACAO_CADEIA_PRODUTO_2026-08-10.md (BUG-01 a BUG-04)
+ *  - docs/ROADMAP.md
+ *    (pendencias de schema e fluxo produtivo)
+ *  - `docs/ROADMAP.md` (BUG-01 a BUG-04)
  *
  * Criterio usado coluna a coluna
  * ------------------------------

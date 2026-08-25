@@ -1,6 +1,6 @@
 /**
  * Test: Semáforo de Handoff Entre Departamentos (UC-40, BUSINESS_RULES.md
- * §10, docs/governance/TODO.md Bloco 3).
+ * §10, docs/ROADMAP.md Bloco 3).
  *
  * Cobre a tabela normativa completa de `calculateHandoffSignal` — uma
  * cadeia (`kind`) por bloco `describe`, cruzando os critérios de cor da

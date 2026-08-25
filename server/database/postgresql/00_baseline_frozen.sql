@@ -3729,7 +3729,7 @@ CREATE TABLE public.auditoria_eventos (
 -- Name: TABLE auditoria_eventos; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.auditoria_eventos IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.auditoria_eventos IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -5029,7 +5029,7 @@ CREATE TABLE public.entradas_nf (
 -- Name: TABLE entradas_nf; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.entradas_nf IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.entradas_nf IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -5058,7 +5058,7 @@ CREATE TABLE public.entradas_nf_items (
 -- Name: TABLE entradas_nf_items; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.entradas_nf_items IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.entradas_nf_items IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -5628,7 +5628,7 @@ CREATE TABLE public.fornecedores (
 -- Name: TABLE fornecedores; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.fornecedores IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.fornecedores IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -9325,7 +9325,7 @@ CREATE TABLE public.lotes (
 -- Name: TABLE lotes; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.lotes IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.lotes IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -9749,7 +9749,7 @@ COMMENT ON COLUMN public.marketing_leads.consent_channel IS 'RF-MKT-035 — cana
 -- Name: COLUMN marketing_leads.converted_at; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON COLUMN public.marketing_leads.converted_at IS 'RF-MKT-002/026 (via auditoria cruzada AuditorIntegrador) — momento em que o lead foi convertido (status=converted gravado), usado por median_lead_cycle_days; nulo para leads convertidos antes desta migration';
+COMMENT ON COLUMN public.marketing_leads.converted_at IS 'RF-MKT-002/026 (via revisao tecnica revisao tecnica) — momento em que o lead foi convertido (status=converted gravado), usado por median_lead_cycle_days; nulo para leads convertidos antes desta migration';
 
 
 --
@@ -10128,7 +10128,7 @@ CREATE TABLE public.movimentos_estoque (
 -- Name: TABLE movimentos_estoque; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.movimentos_estoque IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.movimentos_estoque IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -10311,7 +10311,7 @@ CREATE TABLE public.numeros_serie (
 -- Name: TABLE numeros_serie; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.numeros_serie IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.numeros_serie IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -10338,7 +10338,7 @@ CREATE TABLE public.ordens_producao (
 -- Name: TABLE ordens_producao; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.ordens_producao IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.ordens_producao IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -11914,7 +11914,7 @@ CREATE TABLE public.requisicao_compra_items (
 -- Name: TABLE requisicao_compra_items; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.requisicao_compra_items IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.requisicao_compra_items IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -11939,7 +11939,7 @@ CREATE TABLE public.requisicoes_compra (
 -- Name: TABLE requisicoes_compra; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.requisicoes_compra IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.requisicoes_compra IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -14896,7 +14896,7 @@ CREATE TABLE public.usuarios (
 -- Name: TABLE usuarios; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.usuarios IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.usuarios IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --
@@ -15087,7 +15087,7 @@ CREATE TABLE public.webhooks_eventos (
 -- Name: TABLE webhooks_eventos; Type: COMMENT; Schema: public; Owner: -
 --
 
-COMMENT ON TABLE public.webhooks_eventos IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por auditoria). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
+COMMENT ON TABLE public.webhooks_eventos IS 'DEPRECATED (2026-08-06): tabela orfa do schema-fantasma em portugues criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso em codigo vivo (confirmado por revisao tecnica). NAO usar em codigo novo. Equivalente ativo em ingles com PKs INTEGER. Ver docs/ROADMAP.md e server/tests/unit/no-orphan-pt-schema-tables.test.ts.';
 
 
 --

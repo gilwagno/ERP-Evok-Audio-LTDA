@@ -1191,7 +1191,7 @@ Cenário: Teste destrutivo debita automaticamente o Depósito de Laboratório
 `POST/GET /api/inventory/transfers` e
 `PUT /api/inventory/transfers/:id/approve|reject`. Fluxo D (expedição
 exclusiva de `ACABADOS`) e Fluxo E (débito automático de teste destrutivo,
-UC-42-E) **ainda não implementados** — ver `docs/governance/TODO.md`
+UC-42-E) **ainda não implementados** — ver `docs/ROADMAP.md`
 Bloco 4.2/4.4 para o detalhamento completo de escopo entregue vs.
 pendente.
 

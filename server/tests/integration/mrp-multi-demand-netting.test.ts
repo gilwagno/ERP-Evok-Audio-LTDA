@@ -1,7 +1,7 @@
 /**
  * MRP — netagem de MULTIPLAS demandas contra UM saldo de estoque.
  *
- * ## O defeito que esta suite tranca (auditoria de 2026-08-11, CRITICO 1)
+ * ## O defeito que esta suite tranca (revisao tecnica de 2026-08-11, decisao tecnica 1)
  *
  * `GenerateMrpPlanUseCase` rodava o motor uma vez **por demanda**, sempre com
  * a mesma posicao de estoque integra. Cada demanda abatia o estoque inteiro,

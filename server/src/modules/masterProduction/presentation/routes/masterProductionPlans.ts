@@ -25,7 +25,7 @@ const masterProductionPlanController = require('../controllers/masterProductionP
  * PCP formal, não como ele se aprova), e a rota equivalente do MRP que gera OP
  * usa `operate`. Inventar a alçada aqui criaria um segundo padrão e poderia
  * travar a operação com um nível que nenhum perfil tem. Registrado como
- * pendência de decisão em `docs/governance/TODO.md`.
+ * pendência de decisão em `docs/ROADMAP.md`.
  *
  * @module modules/masterProduction/presentation/routes/masterProductionPlans
  */

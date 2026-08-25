@@ -2,7 +2,7 @@
  * `POST /api/jur/legal-case-deadlines/:id/confirm` — 2ª confirmação
  * obrigatória (RF-JUR-024). Regra central (BR-JUR-013): o usuário que
  * confirma NUNCA pode ser o mesmo que registrou o cumprimento
- * (`fulfilled_by`) — verificável isoladamente pelo `AuditorIntegrador`.
+ * (`fulfilled_by`) — verificável isoladamente pelo `revisao tecnica`.
  *
  * @module modules/juridico/application/use-cases/deadline/ConfirmDeadlineUseCase
  */

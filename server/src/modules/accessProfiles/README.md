@@ -17,7 +17,7 @@ Este módulo **não cria nenhum model/migration novos** — usa exclusivamente
 
 ## Decisão de arquitetura: onde mora o nível gestor/operador
 
-O desenho original (`docs/governance/TODO.md` Bloco 1.1) previa uma coluna
+O desenho original (`docs/ROADMAP.md` Bloco 1.1) previa uma coluna
 `users.access_level` (`operador`/`gestor`) como "segunda trava" para ações
 de aprovação (`BUSINESS_RULES.md` §4). Essa coluna **não existe** no
 schema atual e **não foi criada** por esta entrega (fora do escopo deste
@@ -143,7 +143,7 @@ remoção com `null`).
   (`laboratory`, `engineering`) nesta entrega. O retrofit dos demais
   módulos (vendas, compras, estoque, produção, qualidade, financeiro,
   patrimônio, rastreabilidade, relatórios) é tarefa própria do
-  `docs/governance/TODO.md` (Bloco 1.2, item pendente).
+  `docs/ROADMAP.md` (Bloco 1.2, item pendente).
 - Seed dos 11 perfis operacionais de departamento da matriz de
   `BUSINESS_RULES.md` §1 continua pendente (Bloco 1.1, decisão do dono de
   adiar até validação de nomenclatura/UX, incluindo a pendência do módulo

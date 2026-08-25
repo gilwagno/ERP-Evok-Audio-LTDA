@@ -2,7 +2,7 @@
 
 /**
  * Atribuição de contagem de inventário cíclico a funcionário específico
- * e/ou "pool" (docs/governance/TODO.md — evolução do submódulo
+ * e/ou "pool" (docs/ROADMAP.md — evolução do submódulo
  * `InventoryCount`/`InventoryCountItem`, 2026-08-06).
  *
  * `inventory_counts.assigned_to` (nullable, FK -> users.id, ON DELETE SET

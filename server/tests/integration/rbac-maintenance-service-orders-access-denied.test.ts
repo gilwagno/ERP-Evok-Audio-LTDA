@@ -24,7 +24,7 @@ function mintToken(user: { id: number; passwordVersion?: number | null }): strin
 }
 
 /**
- * Fecha o item de teste do Bloco D (`docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md`):
+ * Fecha o item de teste do Bloco D (`docs/ROADMAP.md`):
  * retrofit de `authorizeModule('manutencao', ...)` e `authorizeModule('garantia', ...)`
  * nas rotas de `maintenance` e `serviceOrders`, que antes usavam RBAC legado
  * por papel global (`authorize('admin', 'operator')`). Este arquivo exercita

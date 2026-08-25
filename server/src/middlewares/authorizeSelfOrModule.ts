@@ -20,7 +20,7 @@ import { AccessModuleKey, AccessModuleLevel } from '../shared/domain/accessModul
  * 403 automático — cai para a checagem de posse (c) antes de negar. A
  * checagem de posse SEMPRE roda no `ownershipCheck` fornecido pelo
  * chamador (nunca inferida de parâmetro de rota/query aqui), conforme
- * exigido pela auditoria cruzada (`docs/business/BLOCO_2_TI_AUDITORIA.md`,
+ * exigido pela revisao tecnica (`docs/ROADMAP.md`,
  * "Riscos de segurança/isolamento observados").
  *
  * Uso único no projeto até hoje: rotas de auto-serviço do módulo `ti`

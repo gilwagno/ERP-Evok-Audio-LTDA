@@ -7,7 +7,7 @@ const maintenanceController = require('../controllers/maintenanceController');
  * Rotas do módulo `maintenance` (Clean Architecture), montadas sob
  * `/api/maintenance` em `server/app.ts`.
  *
- * RETROFIT `authorizeModule('manutencao')` (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md,
+ * RETROFIT `authorizeModule('manutencao')` (docs/ROADMAP.md,
  * Bloco D — substitui `authorize(role)` legado conforme o mesmo padrão já
  * aplicado ao módulo `patrimonio` em
  * `server/src/modules/assets/presentation/routes/assets.ts`): leituras

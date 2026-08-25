@@ -13,7 +13,7 @@ congelado** (`server/database/postgresql/00_baseline_frozen.sql`). Medido em
 
 > **Status original deste documento (2026-08-07), mantido como histórico:**
 > "🟡 Migrations criadas, **não aplicadas** (aguardando aprovação do dono do
-> produto após revisão do `AuditorIntegrador`, mesma convenção dos Blocos
+> produto após revisão do `revisao tecnica`, mesma convenção dos Blocos
 > 1/2)". Nota obsoleta, corrigida pela auditoria documental de 2026-08-11/12.
 > O restante do documento continua válido.
 
@@ -21,12 +21,12 @@ congelado** (`server/database/postgresql/00_baseline_frozen.sql`). Medido em
 
 ## 0. Nota de nomenclatura
 
-**Correção de auditoria (`AuditorIntegrador`, `docs/business/BLOCO_3_JUR_AUDITORIA.md`):**
+**Correcao tecnica (`revisao tecnica`, `docs/ROADMAP.md`):**
 a primeira versão desta seção defendia tabelas **sem** prefixo (`contracts`,
 `legal_cases`, `proxies`, `intellectual_property`...), alegando não-colisão
 com o schema existente. Essa decisão divergia do contrato de API
 (`BLOCO_3_JUR_API.md`), que desde a primeira versão já assumia o prefixo
-`jur_`. A auditoria cruzada resolveu a divergência a favor do prefixo,
+`jur_`. A revisao tecnica resolveu a divergência a favor do prefixo,
 porque o precedente real e forte do projeto é **prefixar toda tabela nova
 de módulo** (`sst_*` no Bloco 1, `it_*` no Bloco 2) — e nomes como
 `contracts`/`legal_cases` são genéricos o bastante para colidir com um
@@ -34,7 +34,7 @@ futuro módulo de Vendas ("contrato" de venda) ou Cobrança ("caso" de
 cobrança). Todas as 16 tabelas novas deste bloco (12 migrations,
 `20260807-000260` a `20260807-000271`, renumeradas para rodar depois da
 migration `20260807-000220` que já criava um módulo Jurídico enxuto —
-ver `docs/business/BLOCO_3_JUR_AUDITORIA.md` §"Plano de Substituição")
+ver `docs/ROADMAP.md` §"Plano de Substituição")
 usam o prefixo `jur_`: `jur_contracts`, `jur_contract_documents`,
 `jur_contract_signatories`, `jur_contract_addendums`, `jur_external_lawyers`,
 `jur_legal_cases`, `jur_legal_case_events`, `jur_legal_case_deadlines`,

@@ -141,7 +141,7 @@ class GenerateMrpPlanUseCase extends UseCase<Record<string, any>, any[]> {
       qualityWithheldStock: Number(item.estoque_retido_qualidade ?? 0),
     }));
 
-    // ATENCAO — netagem CONJUNTA (correcao do defeito CRITICO 1 da auditoria
+    // ATENCAO — netagem CONJUNTA (correcao do defeito decisao tecnica 1 da auditoria
     // de 2026-08-11). Ate aqui este trecho chamava `calculateMrpPlan` uma vez
     // POR demanda, sempre com a posicao de estoque integra: cada demanda
     // abatia o estoque inteiro, como se fosse a unica da fabrica. Duas

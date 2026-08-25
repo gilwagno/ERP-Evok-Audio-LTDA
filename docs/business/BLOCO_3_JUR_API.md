@@ -21,12 +21,12 @@ onde indicado (reaproveitamento de `/api/suppliers`, `/api/clients`,
 `/api/employees`, `/api/accounts-payable`).
 
 **Convenção de nomes de tabela (decisão deste bloco, RECONCILIADA pela
-auditoria cruzada):** o documento de requisitos original
+revisao tecnica):** o documento de requisitos original
 (`BLOCO_3_JUR_REQUISITOS.md` §2) sugeria nomes sem prefixo (`contracts`,
 `legal_cases`, `proxies`...), herdados literalmente do brief, e a primeira
 versão do modelo de dados do `AdmDBA` seguiu essa sugestão — divergindo
 deste contrato, que desde a primeira versão já assumia o prefixo `jur_`.
-O `AuditorIntegrador` (`docs/business/BLOCO_3_JUR_AUDITORIA.md`) resolveu a
+O `revisao tecnica` (`docs/ROADMAP.md`) resolveu a
 divergência a favor do prefixo `jur_` + snake_case (`jur_contracts`,
 `jur_legal_cases`, `jur_proxies`...), para ficar consistente com a
 convenção real já em produção para os dois módulos mais recentes (`sst_*`
@@ -380,7 +380,7 @@ da contagem de endpoints deste bloco por serem CRUD de configuração
 genérico, mas **precisam existir** antes de `POST .../activate` poder checar
 a regra — pendência explícita para a próxima passada de contrato, mesmo
 padrão de `ti_settings` do Bloco 2 (§2 de `BLOCO_2_TI_API.md`, nota da
-auditoria cruzada).
+revisao tecnica).
 
 ---
 
@@ -491,7 +491,7 @@ category: "Jurídico", legal_case_id: id, legal_expense_type: entry_type })` —
 colunas já criadas em `accounts_payable` pela migration
 `20260807-000268` do `AdmDBA` (`legal_case_id` integer nullable,
 `legal_expense_type` enum nullable) — nomenclatura confirmada pela
-auditoria cruzada (`docs/business/BLOCO_3_JUR_AUDITORIA.md`), este
+revisao tecnica (`docs/ROADMAP.md`), este
 contrato usava `legal_entry_type` na primeira versão, corrigido para
 `legal_expense_type` para bater com a coluna real.
 
@@ -613,7 +613,7 @@ Resposta (`200`): `{ deadline: { id, status: "pending_confirmation", fulfilled_b
 Sem body — `confirmed_by = req.user.id`, sempre do JWT. 2ª confirmação
 obrigatória (RF-JUR-024).
 
-**Regra central (verificável isoladamente pelo `AuditorIntegrador`):**
+**Regra central (verificável isoladamente pelo `revisao tecnica`):**
 ```
 SE deadline.status != "pending_confirmation" → 400 VALIDATION_ERROR
 SE req.user.id === deadline.fulfilled_by → 422 BUSINESS_RULE_VIOLATION "SAME_USER_DOUBLE_CONFIRMATION" (BR-JUR-013)
@@ -628,7 +628,7 @@ SENÃO → status="confirmed", confirmed_by=req.user.id, confirmed_at=now()
 | 404 | `NOT_FOUND` | Prazo não encontrado |
 
 **Response de erro E2 (exemplo, contrato exato para teste do
-`AuditorIntegrador`):**
+`revisao tecnica`):**
 ```json
 {
   "success": false,
@@ -649,7 +649,7 @@ tentativa — inclusive por `role='admin'` — retorna:
 ```json
 { "success": false, "error": { "code": "FORBIDDEN", "message": "Alertas de prazo fatal não podem ser desativados por nenhum usuário ou papel.", "details": { "rule": "RNF-JUR-04" } } }
 ```
-Esta é uma regra **de contrato**, não apenas de UI — o `AuditorIntegrador`
+Esta é uma regra **de contrato**, não apenas de UI — o `revisao tecnica`
 deve verificar que o `AlertConfigController` não expõe nenhum caminho de
 escrita (nem via `PUT` genérico de `AlertaJuridico`) capaz de setar
 `active=false`/`snoozed_until` quando `origin_type='legal_case_deadline'`
@@ -783,7 +783,7 @@ Diferente de todas as outras regras deste contrato (que usam
 `authorizeModule('juridico', nível)`), aqui a checagem é por **papel global**
 (`role==='admin'`), não por módulo/nível — nenhum usuário `juridico:approve`
 não-admin consegue ver sequer a existência do ativo na listagem. Isso é
-verificável isoladamente pelo `AuditorIntegrador` sem depender do
+verificável isoladamente pelo `revisao tecnica` sem depender do
 `AccessProfile` atribuído.
 
 ---
@@ -1155,7 +1155,7 @@ requisitos).
    confirmação, com evidência) e `POST .../confirm` (2ª confirmação) são
    rotas **separadas**, nunca um único `PUT` de status — a separação é o
    que torna a regra "usuário distinto" verificável de forma determinística
-   pelo `AuditorIntegrador` (comparação direta `fulfilled_by` vs.
+   pelo `revisao tecnica` (comparação direta `fulfilled_by` vs.
    `req.user.id` em `confirm`, sem depender de payload). Alertas de prazo
    fatal (`is_fatal=true`) não têm **nenhum** caminho de escrita capaz de
    desativá-los em todo o contrato (§4.5) — verificado por ausência
@@ -1181,7 +1181,7 @@ requisitos).
    refletir literalmente RF-JUR-033 ("role='admin' + módulo juridico"),
    mais restritivo que qualquer outro dado sensível do módulo (inclusive
    contencioso trabalhista, que exige só módulo `juridico`, não `role`
-   específico). Recomenda-se ao `AuditorIntegrador` tratar este ponto como
+   específico). Recomenda-se ao `revisao tecnica` tratar este ponto como
    caso de teste isolado, pois é o único desvio do padrão RBAC do restante
    do contrato.
 5. **`AccountPayable` nunca é criado por Sequelize direto do módulo

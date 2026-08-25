@@ -102,7 +102,7 @@ exports.cancelSaleNfe = async (req: Request, res: Response, next: NextFunction) 
 /**
  * `GET /api/sales/:id/invoices` — lista o histórico de emissões de NF-e da
  * venda (`sale_invoices`, mais recente primeiro), gap "Histórico multi-NF-e
- * por pedido" de `docs/governance/TODO.md`.
+ * por pedido" de `docs/ROADMAP.md`.
  */
 exports.listSaleInvoices = async (req: Request, res: Response, next: NextFunction) => {
   try {

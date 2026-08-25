@@ -16,7 +16,7 @@
 
 Esta é a regra contábil que governa as duas seções abaixo. Decisão **D-A**
 do dono do produto
-(`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4); pesquisa
+(`docs/ROADMAP.md` §4); pesquisa
 normativa completa em
 `docs/business/PESQUISA_NORMATIVA_CADEIA_PRODUTO_2026-08-09.md`, Decisão 6.
 

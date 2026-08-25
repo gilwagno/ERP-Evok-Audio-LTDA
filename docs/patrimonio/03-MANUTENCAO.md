@@ -113,7 +113,7 @@ tomada: sincronização **automática** (não manual).
   múltiplas OMs abertas simultâneas).
 - **Risco residual:** sem teste de integração real contra Postgres para os
   `UPDATE` condicionais e o lock da OM (só unitário com mocks) — ver
-  `docs/governance/TODO.md`.
+  `docs/ROADMAP.md`.
 
 ## 7. Referências
 

@@ -102,7 +102,7 @@ async function persistFailureAndAlert(params: LogActionParams, error: Error): Pr
  * Fire-and-forget é ótimo para não derrubar a resposta HTTP e péssimo para
  * descobrir que o log não está sendo gravado: era assim que 46 call sites
  * escreviam `action` fora do `ENUM` e a trilha simplesmente não existia
- * (`docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md` §2).
+ * (`docs/ROADMAP.md` §2).
  *
  * Agora, quando o Postgres rejeita o valor por não conhecê-lo ainda
  * (migration `20260810-000036` pendente), o evento **não é descartado**: é

@@ -6,7 +6,7 @@
  * Tabela `jur_proxies` (migration `20260807-000269`, UC-55, RF-JUR-026 a
  * 029). Model criado nesta passada (P0) para completar o mapeamento
  * Sequelize das 16 tabelas do bloco; endpoints do Grupo 4 (Procurações)
- * ficam para a passada 2 — ver `docs/governance/HANDOFF_CODEX.md`.
+ * ficam para a passada 2 — ver `docs/ROADMAP.md`.
  */
 
 import { DataTypes } from 'sequelize';

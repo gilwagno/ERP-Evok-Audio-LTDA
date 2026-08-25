@@ -10,7 +10,7 @@ const inventoryController = require('../controllers/inventoryController');
  * prefixo `/api/inventory` em `server/index.ts`, e acrescenta o novo
  * endpoint aditivo `GET /low-stock`.
  *
- * RETROFIT `authorizeModule('estoque')` (docs/governance/TODO.md, Bloco
+ * RETROFIT `authorizeModule('estoque')` (docs/ROADMAP.md, Bloco
  * 1.2 retrofit geral — substitui `authorize(role)` legado conforme decisão
  * de `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view`
  * implicito, escritas comuns exigem `operate`. Liberar (`release`) e
@@ -27,7 +27,7 @@ router.get('/stock-report', authenticate, authorizeModule('estoque'), inventoryC
 router.get('/low-stock', authenticate, authorizeModule('estoque'), inventoryController.listLowStock);
 router.get('/lots', authenticate, authorizeModule('estoque'), inventoryController.listLots);
 // Rastreabilidade por lote/QR no chão de fábrica (item 6 do roadmap,
-// docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md): lookup por código legível e geração
+// docs/ROADMAP.md): lookup por código legível e geração
 // de QR para etiqueta física. Declaradas antes de `/lots/:id/*` para não
 // colidir com o parâmetro posicional `:id`.
 router.get('/lots/by-code/:lot_number', authenticate, authorizeModule('estoque'), inventoryController.getLotByCode);
@@ -37,7 +37,7 @@ router.post('/lots/:id/block', authenticate, authorizeModule('qualidade', 'appro
 
 // Multiplos Depositos (Bloco 4, UC-42, BUSINESS_RULES.md §12).
 router.get('/warehouses', authenticate, authorizeModule('estoque'), inventoryController.listWarehouses);
-// CRUD de Depositos (docs/governance/TODO.md, Bloco 4.2/4.3) — criar/editar
+// CRUD de Depositos (docs/ROADMAP.md, Bloco 4.2/4.3) — criar/editar
 // depósito é operação de gestão de estoque, mesmo nível de
 // aprovar/rejeitar transferência.
 router.post('/warehouses', authenticate, authorizeModule('estoque', 'approve'), inventoryController.createWarehouse);

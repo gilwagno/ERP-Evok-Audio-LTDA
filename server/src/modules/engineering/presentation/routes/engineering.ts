@@ -20,7 +20,7 @@
  * continua liberado pelo curto-circuito de `authorizeModule` (§3),
  * preservando o comportamento anterior de `authorize('admin')` para quem
  * nao tem perfil de area configurado. O retrofit dos demais modulos e
- * tarefa propria do `docs/governance/TODO.md`.
+ * tarefa propria do `docs/ROADMAP.md`.
  *
  * @module modules/engineering/presentation/routes/engineering
  */

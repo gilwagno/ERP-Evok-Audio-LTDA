@@ -10,10 +10,9 @@
  * `POST .../request-aso` (muda o status para `aso_pendente`) e
  * `POST .../checklist` (documentos gerais, não ASO). Sem este endpoint, o
  * gate de `ConcludeAdmissionProcessUseCase` nunca poderia ser satisfeito.
- * Reportado no HANDOFF_CODEX como gap real do contrato de API (não
- * detectado pela auditoria cruzada, que verificou rastreabilidade
- * RF→tabela→endpoint, mas não o ciclo de vida completo de gravação de cada
- * campo).
+ * Mantido como complemento real do contrato de API: a rastreabilidade
+ * RF→tabela→endpoint existe, mas o ciclo de vida completo desses campos
+ * precisava de uma rota própria.
  *
  * @module modules/rh/application/use-cases/admission/ConfirmAdmissionAsoResultUseCase
  */
@@ -27,7 +26,7 @@ const VALID_RESULTS = ['apto', 'inapto', 'apto_com_restricao'];
 // transpilador CJS/ESM do runtime (tsx/esbuild) quebra em tempo de EXECUÇÃO
 // se um `export =` convive com qualquer outro `export` — inclusive um
 // `export interface`, que o `tsc --noEmit` e o Jest (ts-jest, CJS) aceitam
-// sem reclamar. Ver `docs/business/BLOCO_6_RH_API.md` §2 e o HANDOFF.
+// sem reclamar. Ver `docs/business/BLOCO_6_RH_API.md` §2.
 interface ConfirmAdmissionAsoResultInput {
   id: number | string;
   aso_result: 'apto' | 'inapto' | 'apto_com_restricao';

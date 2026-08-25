@@ -33,7 +33,7 @@ describe('Use cases de não conformidades', () => {
    * anunciava a garantia; a asserção não a cobria.
    *
    * A coluna real é `closed_date` (`DATE`). Ver
-   * `docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md` §3.
+   * `docs/ROADMAP.md` §3.
    */
   it('define closed_by e closed_date (a coluna REAL) ao atualizar status para closed', async () => {
     const nonConformitiesRepository = {

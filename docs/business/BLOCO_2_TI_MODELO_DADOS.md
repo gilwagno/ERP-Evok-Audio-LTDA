@@ -16,7 +16,7 @@ idênticas em `erp_evok_audio_test`.
 
 > **Status original deste documento (2026-08-07), mantido como histórico:**
 > "🟡 Migrations criadas, **não aplicadas** (aguardando aprovação do dono do
-> produto após revisão do `AuditorIntegrador`, mesma convenção do Bloco 1
+> produto após revisão do `revisao tecnica`, mesma convenção do Bloco 1
 > SST)". Nota obsoleta, corrigida pela auditoria documental de 2026-08-11/12.
 > O restante do documento continua válido.
 
@@ -282,8 +282,8 @@ aplicação (contagem de linhas ativas no momento da alocação).
 | department_id | INTEGER | NOT NULL, FK → `departments.id` RESTRICT | |
 | requested_profile_id | INTEGER | NULL, FK → `access_profiles.id` RESTRICT | |
 | justification | TEXT | NULL | |
-| corporate_email | VARCHAR(150) | NULL | Corrigido por auditoria (achado #7) — a API já previa este campo no payload de `grant` (RF-TI-031) e a migration original não o persistia |
-| equipment_needed | JSONB | NULL | Corrigido por auditoria (achado #7) — lista livre de equipamentos necessários informada na abertura; a entrega real vira `ItResponsibilityTerm` (UC-50) |
+| corporate_email | VARCHAR(150) | NULL | Corrigido por auditoria (ajuste tecnico #7) — a API já previa este campo no payload de `grant` (RF-TI-031) e a migration original não o persistia |
+| equipment_needed | JSONB | NULL | Corrigido por auditoria (ajuste tecnico #7) — lista livre de equipamentos necessários informada na abertura; a entrega real vira `ItResponsibilityTerm` (UC-50) |
 | approved_by | INTEGER | NULL, FK → `users.id` RESTRICT | Genérica — ver §4 abaixo |
 | approved_at | TIMESTAMP | NULL | |
 | executed_by | INTEGER | NULL, FK → `users.id` RESTRICT | |
@@ -335,8 +335,8 @@ reaberto/duplicado por engano em uma passada futura.
 
 ## 5. Parametrização (RF-TI-046/RNF-TI-05) — `ti_settings` (DECISÃO REVISADA por auditoria)
 
-**Esta seção foi corrigida pela auditoria cruzada
-(`docs/business/BLOCO_2_TI_AUDITORIA.md`, achado #1).** A versão original
+**Esta seção foi corrigida pela revisao tecnica
+(`docs/ROADMAP.md`, ajuste tecnico #1).** A versão original
 decidia "sem tabela dedicada, mesma decisão de RF-SST-019 no Bloco 1". Essa
 citação de precedente não se sustenta: verificado em
 `server/src/modules/sst/` que RF-SST-019 (parametrização do prazo do ASO
@@ -403,32 +403,32 @@ auditoria — ver §5).
 
 ---
 
-## 7-A. Correções aplicadas pela auditoria cruzada (`AuditorIntegrador`, 2026-08-07)
+## 7-A. Correções aplicadas pela revisao tecnica (`revisao tecnica`, 2026-08-07)
 
-Ver `docs/business/BLOCO_2_TI_AUDITORIA.md` para o relatório completo. Resumo
+Ver `docs/ROADMAP.md` para o relatório completo. Resumo
 das correções feitas diretamente nesta passada:
 
-1. **Parametrização (achado #1):** criada `ti_settings` (migration
+1. **Parametrização (ajuste tecnico #1):** criada `ti_settings` (migration
    `20260807-000156`) — ver §5 revisado.
-2. **Aprovador de `grant`/`change` (achado #2):** confirmado
+2. **Aprovador de `grant`/`change` (ajuste tecnico #2):** confirmado
    `departments.manager_id → employees.id` e `employees.user_id → users.id`
    (ambos já existentes e verificados em código); nenhuma migração de schema
    necessária — apenas a documentação de contrato de API precisava parar de
    tratar isso como incerto (corrigido em `BLOCO_2_TI_API.md`).
-3. **`it_tickets.requester_id` nullable (achado #3):** migration
+3. **`it_tickets.requester_id` nullable (ajuste tecnico #3):** migration
    `20260807-000150` corrigida — coluna agora `NULL`, nova coluna
    `system_generated` e `CHECK` cobrindo o par.
-4. **Histórico de prioridade (achado #4):** `it_ticket_priority_history`
+4. **Histórico de prioridade (ajuste tecnico #4):** `it_ticket_priority_history`
    (migration `20260807-000151`) já existia; a inconsistência estava no
    contrato de API, que tratava o nome/existência da tabela como pendência
    — corrigido lá.
-5. **Índice único parcial de seats (achado #5):** já existia
+5. **Índice único parcial de seats (ajuste tecnico #5):** já existia
    (`uq_it_license_seats_active_per_employee`, migration `20260807-000153`)
    — confirmado, sem alteração necessária.
-6. **`it_access_requests.corporate_email`/`equipment_needed` (achado #7):**
+6. **`it_access_requests.corporate_email`/`equipment_needed` (ajuste tecnico #7):**
    colunas ausentes na migration original apesar de já contratadas pela API
    — adicionadas à migration `20260807-000154`.
-7. **FK adiada `it_tickets.access_request_id` (achado #8):** ordem de
+7. **FK adiada `it_tickets.access_request_id` (ajuste tecnico #8):** ordem de
    aplicação e `down()` de ambas as migrations (`000150`/`000154`)
    verificados e corretos — sem alteração necessária.
 

@@ -1,7 +1,7 @@
 /**
  * Test: idempotencia e numeracao do helper
  * `createRequisitionFromPlannedOrders` (defeito CRITICO 2 e achado BAIXO 15
- * da auditoria de 2026-08-11).
+ * da revisao tecnica de 2026-08-11).
  *
  * O helper e o unico ponto por onde ordem planejada vira Requisicao de
  * Compra — pelos dois caminhos (conversao manual do planejador e conversao

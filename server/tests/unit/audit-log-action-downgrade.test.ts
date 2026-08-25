@@ -8,7 +8,7 @@
  * pior resultado possível: **API respondendo `200` e trilha de auditoria
  * inexistente**, em 46 call sites. Entre eles `access_denied` — tentativa de
  * acesso indevido sem rastro nenhum.
- * (`docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md` §2.)
+ * (`docs/ROADMAP.md` §2.)
  *
  * A migration `20260810-000036` acrescenta os 9 valores novos, mas **não pode
  * ser aplicada agora** (fila pendente aguardando o dono). Estes testes

@@ -23,7 +23,7 @@ class SequelizeEmployeesRepository extends EmployeesRepository {
     }
     if (status) where.status = status;
     if (department_id) where.department_id = department_id;
-    // Bloco E (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md): filtro
+    // Bloco E (docs/ROADMAP.md): filtro
     // de leitura por `user_id`, usado pelo frontend para resolver o
     // `department_id` do Employee vinculado ao usuário logado (telas de
     // requisição por departamento). Sem risco de spoofing — apenas restringe

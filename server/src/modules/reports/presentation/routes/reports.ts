@@ -9,7 +9,7 @@ const reportController = require('../controllers/reportController');
  * paths, métodos e formato de resposta padrão `json`), e adiciona o
  * parâmetro aditivo `?format=csv|pdf` em cada um.
  *
- * RETROFIT `authorizeModule` (docs/governance/TODO.md, Bloco 1.2 retrofit
+ * RETROFIT `authorizeModule` (docs/ROADMAP.md, Bloco 1.2 retrofit
  * geral — substitui a ausência de checagem por área conforme decisão de
  * `docs/business/BUSINESS_RULES.md` §8/§6.2): cada relatório mapeia para a
  * sub-permissão correspondente na matriz — `sales`/`inventory`/

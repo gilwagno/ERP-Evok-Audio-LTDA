@@ -55,7 +55,7 @@ class SequelizeDashboardRepository extends DashboardRepository {
   }
 
   /**
-   * Bloco 3.3 (UC-40, docs/governance/TODO.md) — resumo por área do
+   * Bloco 3.3 (UC-40, docs/ROADMAP.md) — resumo por área do
    * semáforo de handoff. SQL parametrizado leve (sem interpolação de
    * strings de usuário — os únicos parâmetros dinâmicos são listas fixas
    * de status), mesmo padrão de `getCockpitMetrics`
@@ -99,7 +99,7 @@ class SequelizeDashboardRepository extends DashboardRepository {
       { replacements: { openStatuses: ['open', 'analysis'] }, type: QueryTypes.SELECT }
     );
 
-    // Bloco B (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md): RNCs
+    // Bloco B (docs/ROADMAP.md): RNCs
     // com `immediate_action = 'return_supplier'` ainda nao encerradas
     // (status fora de closed/canceled) sao item de trabalho pendente na
     // fila de Compras — Qualidade ja decidiu QUE devolver, falta Compras

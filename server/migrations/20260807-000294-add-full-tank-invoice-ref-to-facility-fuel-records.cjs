@@ -20,7 +20,7 @@
  * migration `20260807-000290` (D-2) — esta migration só adiciona colunas.
  *
  * `trip_id` (nullable, FK → `facility_vehicle_trips.id`) foi adicionado
- * nesta reconciliação (`AuditorIntegrador`, 2026-08-07): o contrato de API
+ * nesta reconciliação (`revisao tecnica`, 2026-08-07): o contrato de API
  * (`BLOCO_4_FAC_API.md` §4.4, `POST /api/facilities/fuel-records`) já
  * previa o campo `trip_id` no payload para vincular opcionalmente um
  * abastecimento ao uso/diário de viagem em andamento, mas nenhuma migration

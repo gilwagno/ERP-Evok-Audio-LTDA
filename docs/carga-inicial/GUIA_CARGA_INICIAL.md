@@ -103,11 +103,11 @@ formato e permissão do usuário.
 > `logAction` — enquanto o `products` legado chama 6 vezes e o de BOM, 4.
 > Na prática: hoje ninguém consegue saber quem alterou o custo padrão de um
 > insumo, ou quem inativou um item, nem quando. Está registrado como pendência
-> em `docs/governance/RESIDUAIS_ABERTOS_2026-08-10.md` §3.2.
+> em `docs/ROADMAP.md` §3.2.
 
 Isso é proposital. O projeto já foi mordido quatro vezes por dado que entrou
 por baixo da aplicação, passou nos testes e quebrou no primeiro uso real (ver
-`docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`).
+`docs/ROADMAP.md`).
 Carregando pela API, **a própria carga vira a prova de que o cadastro funciona**.
 
 ```bash

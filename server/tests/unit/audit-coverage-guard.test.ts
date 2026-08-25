@@ -32,7 +32,7 @@
  * `src/modules/products/presentation/controllers/productController.ts`.
  *
  * O débito em si está registrado em
- * `docs/governance/RESIDUAIS_ABERTOS_2026-08-10.md` §3.2.
+ * `docs/ROADMAP.md` §3.2.
  *
  * @module tests/unit/audit-coverage-guard
  */

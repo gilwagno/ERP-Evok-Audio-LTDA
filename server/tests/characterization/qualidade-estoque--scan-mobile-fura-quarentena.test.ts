@@ -3,8 +3,8 @@
  *
  * Cluster: `qualidade-estoque` · Alvo: **BR-QE-011** — "Movimentação mobile
  * fora dos controles de lote e depósito"
- * (`docs/coretriad/projects/ERP-LEGACY-001/discovery/BUSINESS_RULE_CANDIDATES_qualidade-estoque.md`),
- * candidato **CRITICAL/CONFIRMED** a finding formal (= L-1/F-5, ainda NÃO
+ * (`docs/ROADMAP.md`),
+ * candidato **CRITICAL/CONFIRMED** a pendencia formal (= L-1/F-5, ainda NÃO
  * promovido; ver
  * `LEGACY_TRACEABILITY_MATRIX_qualidade-estoque.md` §5, linha BR-QE-011: "TC
  * cego" — o único teste existente, `mobileInventory-use-cases.test.ts`,

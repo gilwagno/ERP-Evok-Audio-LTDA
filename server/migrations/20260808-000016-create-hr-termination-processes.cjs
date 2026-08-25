@@ -20,18 +20,18 @@
  * existe, mas manter o mesmo desenho evita duas formas distintas de
  * registrar a mesma integracao SST->RH no mesmo bloco.
  *
- * CORRIGIDO pelo `AuditorIntegrador` em 2026-08-09: `trct_paid_at` faltava
+ * CORRIGIDO pelo `revisao tecnica` em 2026-08-09: `trct_paid_at` faltava
  * apesar de referenciado pelo contrato de API (`docs/business/
  * BLOCO_6_RH_API.md` §6.2, RF-RH-018/021 — marcador informativo de
  * pagamento das verbas rescisorias, preenchido via `POST
  * /termination-processes/:id/trct` com `{ paid: true }`). Ver
- * `docs/business/BLOCO_6_RH_AUDITORIA.md` achado #5.
+ * `docs/ROADMAP.md` ajuste tecnico #5.
  *
  * CORRIGIDO pelo programador (passo 4, 2026-08-09): `concluded_by`/
  * `concluded_at` tambem faltavam apesar de exigidos pelo contrato de API
  * (`docs/business/BLOCO_6_RH_API.md` §6.2, "Grava TerminationProcess.
  * status='concluido', concluded_by=req.user.id, concluded_at=now()") —
- * mesmo padrao de lacuna ja encontrado 5 vezes pelo `AuditorIntegrador`
+ * mesmo padrao de lacuna ja encontrado 5 vezes pelo `revisao tecnica`
  * nesta migration (achados 1-5), nao pego porque a tabela nao havia sido
  * lida coluna-a-coluna contra a secao 6.2 especificamente.
  */

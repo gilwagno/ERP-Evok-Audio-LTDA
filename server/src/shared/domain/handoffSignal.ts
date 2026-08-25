@@ -44,7 +44,7 @@ export interface PurchaseHandoffEntity {
  * Cadeia aditiva, não tabulada explicitamente em `BUSINESS_RULES.md` §10
  * (que cobre Compras→Recebimento a partir do PEDIDO já enviado, não da
  * requisição em si) — solicitada nominalmente no enunciado desta tarefa
- * (`docs/governance/TODO.md` Bloco 3.2 "`GET /api/purchase-requisitions`"),
+ * (`docs/ROADMAP.md` Bloco 3.2 "`GET /api/purchase-requisitions`"),
  * usando a mesma semântica de semáforo: `pending` é o único estado que
  * representa handoff aberto aguardando ação de terceiro (o gestor).
  */

@@ -58,7 +58,7 @@ const Asset = sequelize.define('Asset', {
   status: {
     type: DataTypes.ENUM('active', 'in_maintenance', 'decommissioned', 'lost', 'returned_to_supplier'),
     defaultValue: 'active',
-    comment: "'returned_to_supplier': ativo com defeito de fabrica devolvido ao fornecedor de origem via NonConformity.immediate_action='return_supplier' (Bloco B, docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md) — distinto de 'lost' (extravio sem fornecedor responsavel)."
+    comment: "'returned_to_supplier': ativo com defeito de fabrica devolvido ao fornecedor de origem via NonConformity.immediate_action='return_supplier' (Bloco B, docs/ROADMAP.md) — distinto de 'lost' (extravio sem fornecedor responsavel)."
   },
   qr_code: { type: DataTypes.STRING(255), allowNull: true },
   notes: { type: DataTypes.TEXT, allowNull: true },

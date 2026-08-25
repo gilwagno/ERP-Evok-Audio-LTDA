@@ -1,7 +1,7 @@
 /**
  * Test: `SequelizeDashboardRepository.getHandoffsSummary` — contador de
  * handoff de Compras para devoluções pendentes (Bloco B,
- * docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md).
+ * docs/ROADMAP.md).
  *
  * @group unit
  * @ticket bloco-b-devolucao-fornecedor

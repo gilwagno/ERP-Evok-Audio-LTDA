@@ -2,7 +2,7 @@
 
 /**
  * Bloco B do TODO de reorganizacao de departamentos
- * (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md, secao "Ponto em
+ * (docs/ROADMAP.md, secao "Ponto em
  * aberto"): consequencia real de `NonConformity.immediate_action =
  * 'return_supplier'` sobre um ativo imobilizado (`asset_id`).
  *

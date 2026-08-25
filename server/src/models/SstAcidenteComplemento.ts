@@ -4,7 +4,7 @@
  * @module models/SstAcidenteComplemento
  *
  * Tabela `sst_acidente_complementos` (migration `20260806-000135`,
- * adicionada na auditoria cruzada). Insert-only — registra
+ * adicionada na revisao tecnica). Insert-only — registra
  * quem/quando/motivo de cada alteração das 2 únicas colunas que o trigger
  * `sst_lock_acidente` permite atualizar em `sst_acidentes` após
  * confirmado.

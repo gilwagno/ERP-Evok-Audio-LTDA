@@ -78,7 +78,7 @@ mesmo que opera o MRP e converte ordem planejada em OP
 (`POST /api/mrp/planned-orders/convert-to-production`, também `mrp:operate`).
 
 Nenhuma rota exige `approve`: nível de alçada do PCP é política de governança
-que o dono não definiu. Registrado em `docs/governance/TODO.md`.
+que o dono não definiu. Registrado em `docs/ROADMAP.md`.
 
 ## 7. Políticas de PCP deliberadamente **não** inventadas
 

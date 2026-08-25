@@ -1,7 +1,7 @@
 /**
  * G7 — re-liberar um lote BLOQUEADO exige inspeção posterior ao bloqueio.
  *
- * ## A brecha (auditoria de 2026-08-11)
+ * ## A brecha (revisao tecnica de 2026-08-11)
  *
  * `decideLotRelease` olhava apenas a inspeção **mais recente** do lote. A
  * regra foi escrita para o caminho "reprovou depois → não libera mais", e

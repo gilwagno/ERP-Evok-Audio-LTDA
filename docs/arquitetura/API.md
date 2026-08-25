@@ -68,7 +68,7 @@ Nunca expõem stack trace nem a mensagem crua da exceção ao cliente, em nenhum
 
 ### Convenção de caixa (casing) dos campos JSON
 
-**(Nota adicionada em 2026-08-06, achado da auditoria cruzada `AuditorIntegrador`.)**
+**(Nota adicionada em 2026-08-06, achado da revisao tecnica `revisao tecnica`.)**
 Este projeto **não tem uma convenção única** de `snake_case` vs `camelCase`
 para os campos das respostas/requests — o comportamento real depende de
 como cada model Sequelize e cada handler foi escrito, não de uma
@@ -195,7 +195,7 @@ recomendado: mobile (`mobile/src/context/AuthContext.tsx`, renova ao abrir
 o app com sessão persistida) e TV (`tv/src/context/AuthContext.tsx`,
 renovação proativa a cada 12h — bem abaixo do TTL de 7 dias, fecha a
 pendência "Decisão de produto — JWT de 7 dias × painel de TV sempre
-ligado" de `docs/governance/TODO.md`).
+ligado" de `docs/ROADMAP.md`).
 
 ### POST /api/auth/register
 Registra um novo usuário (apenas admin).
@@ -879,7 +879,7 @@ Lista todas as categorias.
 > da autorizacao de uso. Ate 2026-08-10 a baixa ocorria na confirmacao do
 > pedido, registrando saida de mercadoria que ainda estava fisicamente na
 > empresa. Decisao D-A do dono
-> (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4).
+> (`docs/ROADMAP.md` §4).
 
 > ### ⚠️ Quando nasce a conta a receber (gap **G13**, 2026-08-10)
 >
@@ -1070,7 +1070,7 @@ cancelada."
 
 ### PUT /api/sales/:id/items
 **(Novo, 2026-08-06)** Gap 2/3 do módulo `sales` ("Alteração de pedido",
-`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md`). Substitui **todo** o conjunto de
+`docs/ROADMAP.md`). Substitui **todo** o conjunto de
 itens de uma venda (não é um PATCH incremental) — `authorizeModule('vendas',
 'operate')`. Implementado em `EditSaleItemsUseCase.ts`.
 
@@ -1177,7 +1177,7 @@ emissão** — comportamento pré-existente ao G9, mantido de propósito para as
 três coisas permanecerem coerentes entre si (baixado == faturado ==
 cobrado). A reversão, hoje, é manual (ajuste de estoque + baixa/cancelamento
 da parcela) ou pelo cancelamento da venda, que já derruba os recebíveis
-pendentes. Ver `docs/governance/TODO.md`.
+pendentes. Ver `docs/ROADMAP.md`.
 
 ### Tabela de preços por cliente (`/api/sales/customers/:id/prices`)
 **(Novo, 2026-08-06)** Gap 1/3 do módulo `sales`. Preço unitário negociado
@@ -1402,7 +1402,7 @@ Regras:
 
 ### Centros de Custo (`/api/finance/cost-centers`)
 **(Novo, 2026-08-06)** Gap "centros de custo" de
-`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md`. `cost_center_id` (nullable, `ON
+`docs/ROADMAP.md`. `cost_center_id` (nullable, `ON
 DELETE SET NULL`) foi adicionado em `accounts_payable`/`accounts_receivable`
 — ver `docs/database/DATABASE.md`.
 
@@ -1453,11 +1453,11 @@ não há mapeamento automático seguro de lançamentos antigos para um centro
 de custo específico). **Fora de escopo, registrado como próxima etapa do
 módulo:** mapeamento automático departamento→centro de custo na criação
 automática de `AccountPayable` (ex.: ao aprovar um pedido de compra),
-conciliação bancária/CNAB — ver `docs/governance/TODO.md`.
+conciliação bancária/CNAB — ver `docs/ROADMAP.md`.
 
 ### Conciliação Bancária (`/api/finance/reconciliation`)
 **(Novo, 2026-08-06)** Fecha parte do gap "conciliação bancária/CNAB" de
-`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md` (só a parte OFX — **CNAB fica fora
+`docs/ROADMAP.md` (só a parte OFX — **CNAB fica fora
 desta v1**). Sub-router de `/api/finance`, resultando em
 `/api/finance/reconciliation/...`. `authorizeModule('financeiro', ...)`
 — leitura para todos, escrita (upload/match/ignore/unmatch) exige
@@ -1506,7 +1506,7 @@ valor.
 
 **Riscos residuais documentados:** sem teste de integração end-to-end
 contra Postgres real (só unitários com mocks); CNAB (boleto/remessa/
-retorno) fora de escopo desta v1 — ver `docs/governance/TODO.md`.
+retorno) fora de escopo desta v1 — ver `docs/ROADMAP.md`.
 
 ---
 
@@ -1550,7 +1550,7 @@ Relatório de fluxo de caixa.
 ### GET /api/reports/oee
 **(Novo, 2026-08-06)** OEE (Overall Equipment Effectiveness) por centro de
 trabalho e agregado geral — fecha o item 7/9 do
-`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md` ("OEE completo"). `authorizeModule
+`docs/ROADMAP.md` ("OEE completo"). `authorizeModule
 ('relatorios.producao')` (mesma sub-permissão de `GET /api/reports/production`).
 
 **Query Params:**
@@ -1693,7 +1693,7 @@ a checagem em aplicação sozinha não pega.
 
 **Riscos residuais documentados:** sem teste de integração real contra
 Postgres para o índice único parcial (só unitário com mock) — ver
-`docs/governance/TODO.md`.
+`docs/ROADMAP.md`.
 
 ---
 
@@ -2037,7 +2037,7 @@ Gera o QR Code de um lote para impressão em etiqueta física, reaproveitando
 o `GenerateEntityQrCodeUseCase` genérico (o mesmo usado por
 `GET /api/assets/:id/qrcode`).
 
-**IMPORTANTE (achado nº 5 da auditoria cruzada):** o QR é gerado
+**IMPORTANTE (achado nº 5 da revisao tecnica):** o QR é gerado
 **on-the-fly, a cada chamada** — não existe nenhuma coluna no banco (nem em
 `lot_controls`, nem em `assets`/`products`) que armazene a imagem ou o
 payload do QR. `GenerateEntityQrCodeUseCase` busca a entidade
@@ -2210,7 +2210,7 @@ Cria uma nova BOM para um produto acabado (`product_type = 'finished'`). Marca a
 | `G1-BOM-CICLO` | **(2026-08-11)** o componente já contém o produto na estrutura dele, direta ou indiretamente — ex.: `A → B` gravado e agora `B → A`. `details: { rule, product_id, component_product_id }` |
 | `G1-BOM-TIPO-NAO-PRODUTIVO` | **(2026-08-12)** o pai ou um componente tem item mestre (crosswalk `products.code = items.codigo`) do tipo `USO_E_CONSUMO` ou `ATIVO_IMOBILIZADO` — suprimento/patrimônio não entra em estrutura de produto. `details: { rule, papel_na_estrutura, product_id, item_tipo }` |
 
-> A detecção multinível nasceu da auditoria de 2026-08-11: só a
+> A detecção multinível nasceu da revisao tecnica de 2026-08-11: só a
 > auto-referência era barrada, então um ciclo de dois níveis entrava no banco
 > e só estourava depois, na explosão (`GET /:id/explode` → 422) — o que,
 > depois do G2 (BOM ativa obrigatória), significa **produto que não conclui
@@ -2307,7 +2307,7 @@ as reprovações são **HTTP 422** com o código em `error.details.rule`:
 | `G6-START-NO-ROUTE-STEP` | **(2026-08-11)** existem linhas, mas nenhuma aponta para uma etapa de roteiro (`production_route_step_id = null`), e o produto **não** tem roteiro ativo |
 | `G6-START-WC-INACTIVE` | alguma etapa aponta para centro de trabalho **inativo** (a hora trabalhada sairia sem taxa) |
 
-> ⚠️ **`G6-START-NO-ROUTE-STEP` nasceu da auditoria de 2026-08-11.** O gate
+> ⚠️ **`G6-START-NO-ROUTE-STEP` nasceu da revisao tecnica de 2026-08-11.** O gate
 > contava linhas, e `POST /api/production-orders/:id/tracking` aceita
 > `production_route_step_id: null` (apontamento manual, fluxo legítimo). Uma
 > **linha manual vazia destravava a partida** de uma OP sem roteiro nenhum.
@@ -2446,7 +2446,7 @@ Aceita também `origin` (`"national"` — padrão — ou `"import"`, G11). Decla
 `"national"` não escapa da alçada quando o fornecedor é estrangeiro
 (`suppliers.is_foreign`), ver seção **Alçada de aprovação (G11)** abaixo.
 
-> ⚠️ **Coerência origem × cadastro do fornecedor (auditoria de 2026-08-11).**
+> ⚠️ **Coerência origem × cadastro do fornecedor (revisao tecnica de 2026-08-11).**
 > A origem passou a ser conferida contra `suppliers.is_foreign` **na
 > criação**, e o pedido é gravado já com a origem efetiva:
 >
@@ -2491,7 +2491,7 @@ conta a pagar).
 ### Segregação de função na compra (D-K) — quem solicita não aprova
 
 **(NOVO 2026-08-10 — decisão D-K do dono do produto,
-`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4.)** Fecha o
+`docs/ROADMAP.md` §4.)** Fecha o
 critério de pronto da §5 do mesmo plano, que até esta data estava
 explicitamente **não atendido**: o G11 entregou *alçada* (quem tem poder de
 aprovar), não *segregação* (se essa pessoa é a mesma que pediu).
@@ -2701,7 +2701,7 @@ Regra completa na seção 15.
 ## 11.1 Cotação / RFQ (Multi-fornecedor)
 
 **(Novo, 2026-08-06)** Módulo `server/src/modules/rfq/` — fecha o gap
-"Cotação/RFQ multi-fornecedor" do item 1 (`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md`
+"Cotação/RFQ multi-fornecedor" do item 1 (`docs/ROADMAP.md`
 seção 2). Tabelas `rfqs`/`rfq_items`/`rfq_suppliers`/`rfq_quotes` (migration
 `20260806-000010-create-rfq-tables.cjs`, ver `docs/database/DATABASE.md`). Todas as
 rotas exigem `authenticate` + `authorizeModule('compras', ...)` — leitura
@@ -3172,7 +3172,7 @@ escritas comuns `operate`; `PATCH /:id/status` exige nível `approve` **na
 rota** para qualquer transição, mas o controller ainda tem uma checagem
 adicional hard-coded (`role !== 'admin'`) especificamente para a transição
 `→ approved` — risco de convivência documentado no cabeçalho do arquivo de
-rotas e em `docs/governance/TODO.md` (um usuário com perfil "Gestor de
+rotas e em `docs/ROADMAP.md` (um usuário com perfil "Gestor de
 Requisições", `level='approve'`, passa pela rota mas ainda pode ser barrado
 pelo controller legado).
 
@@ -3391,7 +3391,7 @@ Quando o payload traz `status: 'closed'`, o backend grava **`closed_date`**
 (`DATE`, `YYYY-MM-DD`) e **`closed_by`** (sempre de `req.user.id`).
 
 > ⚠️ **Corrigido em 2026-08-10** (achado §3 de
-> `docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md`): até
+> `docs/ROADMAP.md`): até
 > essa data o use case gravava `closed_at`, chave que **não é atributo do
 > model** — o Sequelize a descartava em silêncio, o `UPDATE` saía sem ela e a
 > API respondia `200`. **Toda RNC fechada ficava sem data de fechamento**
@@ -3432,7 +3432,7 @@ distintos.
 inspeção no ERP: liberar um lote da quarentena era um POST com um campo
 `notes` livre — sem inspetor identificado, sem critério de aceitação, sem
 resultado. Decisão **D-H** do dono (a empresa pretende se certificar
-ISO 9001) em `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4.
+ISO 9001) em `docs/ROADMAP.md` §4.
 
 ⚠️ O texto integral da ISO 9001 é paywalled (iso.org devolve 403); as
 cláusulas são citadas por número e assunto, conforme
@@ -4207,7 +4207,7 @@ decisão da regra de negócio na conclusão da OP, não da validação de payloa
 > **Pendência conhecida:** o fallback global
 > `production_cost_settings.default_labor_rate_per_hour` — usado por etapas de
 > apontamento **sem** centro de trabalho — continua **sem nenhuma API**. Ver
-> `docs/governance/TODO.md`.
+> `docs/ROADMAP.md`.
 
 ### PUT /api/work-centers/:id
 Atualiza campos (todos opcionais, incluindo `cost_per_hour` e `active`).
@@ -4236,7 +4236,7 @@ Módulo `server/src/modules/items/`, base URL `/api/items`. É o cadastro
 mestre canônico usado por BOM/MRP/rastreabilidade (`CLAUDE.md` §4, "Item
 Core Intocado + Extensões"), **distinto** de `/api/products` (schema
 legado, seção 3) — os dois convivem durante a migração Product→Item (ver
-`docs/governance/HANDOFF_CODEX.md`). `authorizeModule('produtos', ...)`: leituras
+`docs/ROADMAP.md`). `authorizeModule('produtos', ...)`: leituras
 `view` implícito, escritas `operate`. Todos os campos numéricos de
 estoque/custo são `DECIMAL(18,6)`, expostos como **string** no JSON (não
 `number` — evita perda de precisão de ponto flutuante em quantidades
@@ -4555,7 +4555,7 @@ número do processo está na `description` do movimento).
 
 **Ainda não gera Conta a Pagar dos tributos** — pendência ligada ao **G13**
 (momento de reconhecimento do passivo, Onda 3 de
-`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`), decisão do dono
+`docs/ROADMAP.md`), decisão do dono
 que vale para compra nacional e importação ao mesmo tempo.
 
 ### POST /api/comex/import-processes/:id/cancel
@@ -4565,7 +4565,7 @@ Cancela o processo.
 
 **Erro (422)** — processo já `received` (bloqueado).
 
-> Ver `docs/governance/HANDOFF_CODEX.md`, seção "UC-19 — Importação/COMEX", para o
+> Ver `docs/ROADMAP.md`, seção "UC-19 — Importação/COMEX", para o
 > detalhamento completo das decisões de escopo (fórmula fiscal
 > simplificada, sem AP automática de tributos, sem integração Siscomex).
 
@@ -4623,7 +4623,7 @@ que amarre uma OP a uma revisão específica de roteiro (`production_orders` nã
 tem `production_route_id`), então relatórios derivados (carga-máquina) sempre
 usam a revisão **ativa no momento da consulta**. Vincular OP → revisão na
 liberação é decisão de negócio em aberto, registrada em
-`docs/governance/TODO.md`.
+`docs/ROADMAP.md`.
 
 ### Códigos de regra (`error.details.rule`)
 
@@ -4793,7 +4793,7 @@ ninguém tratava o estoque mínimo como demanda.
 O caminho é de produção, mas o **ator é o PCP** — o mesmo que opera o MRP e
 converte ordem planejada em OP (`POST /api/mrp/planned-orders/convert-to-production`,
 também `mrp:operate`). Nenhuma rota exige `approve`: alçada do PCP é política
-de governança que o dono não definiu (pendência em `docs/governance/TODO.md`).
+de governança que o dono não definiu (pendência em `docs/ROADMAP.md`).
 
 `planner_id`, `firmed_by`, `released_by`, `canceled_by` e `decided_by` vêm
 **sempre** de `req.user.id` (JWT), nunca do body — regra anti-spoofing P0.

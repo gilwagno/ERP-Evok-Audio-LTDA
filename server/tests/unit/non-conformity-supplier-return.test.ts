@@ -1,6 +1,6 @@
 /**
  * Test: Devolução ao fornecedor (Bloco B,
- * docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md, seção "Bloco B —
+ * docs/ROADMAP.md, seção "Bloco B —
  * Backend: consequência real da devolução ao fornecedor").
  *
  * Cobre `SupplierReturnHandler.applySupplierReturn`, acionado por

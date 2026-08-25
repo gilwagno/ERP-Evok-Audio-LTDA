@@ -86,7 +86,7 @@ interface NavItem {
   /**
    * Chave do contador de handoffs (UC-40, Bloco 3, ponto do dono ainda não
    * respondido — versão mínima e reversível implementada nesta entrega, ver
-   * `docs/governance/TODO.md` rodapé). Mapeia para um valor numérico
+   * `docs/ROADMAP.md` rodapé). Mapeia para um valor numérico
    * derivado de `GET /api/dashboard/handoffs`. Itens sem `badgeKey` nunca
    * mostram badge.
    */
@@ -491,7 +491,7 @@ export default function AppLayout() {
   // 2. **Prefixo mais longo vence.** `/production/bom` pertence à
   //    Engenharia e `/production` à Produção; casar pelo primeiro prefixo
   //    encontrado acusaria o departamento errado — a mesma classe do
-  //    achado F1 da auditoria de 2026-08-11. Por isso ordena por tamanho
+  //    achado F1 da revisao tecnica de 2026-08-11. Por isso ordena por tamanho
   //    de `to` antes de procurar, e exige limite de segmento (`/`) para
   //    não deixar `/products` casar com `/products-antigos`.
   const activeItem = [...NAV_ITEMS]

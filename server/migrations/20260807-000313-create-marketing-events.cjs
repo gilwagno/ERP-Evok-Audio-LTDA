@@ -3,7 +3,7 @@
 /**
  * BLOCO 5 MKT (correção) — RF-MKT-020 a 025 (BR-MKT-009), Processo P3 do
  * brief, ausente por completo na primeira entrega
- * (`BLOCO_5_MKT_VERIFICACAO.md` §2.2).
+ * (`docs/ROADMAP.md` §2.2).
  *
  * `marketing_events`: entidade própria de evento/feira, criável
  * independentemente de campanha (`campaign_id` FK opcional — RF-MKT-020,

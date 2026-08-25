@@ -6,7 +6,7 @@
  * eSocial (passada 1, commit `8482e79`) + CIPA, PGR/GES, Treinamentos,
  * Rotina Preventiva e Ações Corretivas — CRUD dedicado (passada 2, 37
  * endpoints restantes, 75/75 endpoints do contrato completos) — ver
- * `docs/governance/HANDOFF_CODEX.md`.
+ * `docs/ROADMAP.md`.
  *
  * RBAC: `authorizeModule('sst', ...)` em todas as rotas, exceto
  * `GET /aso/status/:employeeId`, `GET /cipa/stability/:employeeId` e (desde

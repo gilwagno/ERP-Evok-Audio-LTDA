@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Bloco 1.1 (docs/governance/TODO.md) — Perfis de Acesso Configuráveis.
+ * Bloco 1.1 (docs/ROADMAP.md) — Perfis de Acesso Configuráveis.
  *
  * Cria `access_profiles` (perfil de área/departamento) e
  * `access_profile_permissions` (matriz módulo × nível por perfil),
@@ -11,7 +11,7 @@
  * admin global continua acima do sistema de perfis, ver
  * BUSINESS_RULES.md §3).
  *
- * Decisões aplicadas nesta entrega (ver docs/governance/TODO.md 1.1 e
+ * Decisões aplicadas nesta entrega (ver docs/ROADMAP.md 1.1 e
  * docs/business/BUSINESS_RULES.md):
  * - `level` restrito a `operate`/`approve` (presença da linha já
  *   significa módulo visível/`view`; `approve` inclui `operate`).

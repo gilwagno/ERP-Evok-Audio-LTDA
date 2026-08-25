@@ -26,7 +26,7 @@ deste módulo são wrappers finos sobre os models Sequelize existentes
 **Mudança de regra mais importante deste módulo até hoje.** Até 2026-08-09 a
 confirmação do pedido chamava `InventoryService.consume` e dava **baixa
 imediata** em `products.quantity`. A partir do gap G9 (decisão D-A do dono,
-`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4):
+`docs/ROADMAP.md` §4):
 
 | Evento | O que acontece com o estoque |
 |---|---|

@@ -104,7 +104,7 @@ Capacidade: Cp = (29-21)/(6x1,5) = 0,89 (NECESSITA MELHORIA)
 > ISO 9001, então o registro de inspeção nasce já no formato que a norma
 > pede — **sem** travar a operação de hoje com burocracia que ninguém ainda
 > executa. Registro em
-> `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4.
+> `docs/ROADMAP.md` §4.
 
 ### 4.1 O que existia antes (e por que não servia)
 

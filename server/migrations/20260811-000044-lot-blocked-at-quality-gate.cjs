@@ -3,7 +3,7 @@
 /**
  * G7 — `lot_controls.blocked_at`: o bloqueio de lote passa a ter DATA.
  *
- * ## O furo que esta coluna fecha (auditoria de 2026-08-11)
+ * ## O furo que esta coluna fecha (revisao tecnica de 2026-08-11)
  *
  * O gate de liberação de lote (`decideLotRelease`, G7/2026-08-10) decide
  * olhando a inspeção **mais recente** do lote. Isso resolve o caminho

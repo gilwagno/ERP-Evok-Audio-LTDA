@@ -351,7 +351,7 @@ class BomService {
           // (estocavel). `false` explicito e nao `null`: a coluna e
           // `NOT NULL DEFAULT false`, e `null` explicito ANULA o default do
           // Postgres — classe de defeito catalogada em
-          // docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md.
+          // docs/ROADMAP.md.
           is_phantom: item.is_phantom === true
         }, { transaction });
 

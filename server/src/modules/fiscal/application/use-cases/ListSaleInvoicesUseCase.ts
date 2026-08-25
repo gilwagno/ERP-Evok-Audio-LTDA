@@ -1,7 +1,7 @@
 /**
  * Lista o histórico de emissões de NF-e de uma venda (`sale_invoices`,
  * histórico multi-NF-e por pedido — 2026-08-06,
- * `docs/governance/TODO.md`), mais recente primeiro.
+ * `docs/ROADMAP.md`), mais recente primeiro.
  *
  * @module modules/fiscal/application/use-cases/ListSaleInvoicesUseCase
  */

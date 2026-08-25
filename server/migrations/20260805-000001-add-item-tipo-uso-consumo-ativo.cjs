@@ -2,7 +2,7 @@
 
 /**
  * Bloco A do TODO de reorganizacao de departamentos
- * (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md, secao 2): hoje
+ * (docs/ROADMAP.md, secao 2): hoje
  * `items.tipo` (enum Postgres `item_tipo`, criado em
  * `database/postgresql/01_schema.sql` e replicado na baseline
  * `20260731-000001-baseline-schema.cjs`) so tem `MATERIA_PRIMA`,

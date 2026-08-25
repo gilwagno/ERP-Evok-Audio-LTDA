@@ -6,7 +6,7 @@ const mrpController = require('../controllers/mrpController');
 /**
  * Rotas do modulo MRP.
  *
- * RETROFIT `authorizeModule('mrp')` (docs/governance/TODO.md, Bloco 1.2
+ * RETROFIT `authorizeModule('mrp')` (docs/ROADMAP.md, Bloco 1.2
  * retrofit geral — substitui `authorize(role)` legado conforme decisão de
  * `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view` implicito,
  * escritas exigem `operate`.

@@ -3,7 +3,7 @@
  * mesmo lote no cancelamento da nota (D-M).
  *
  * Decisões do dono em 2026-08-10,
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4.
+ * `docs/ROADMAP.md` §4.
  *
  * ## O que estava aberto
  *

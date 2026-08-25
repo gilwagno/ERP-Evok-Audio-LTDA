@@ -7,7 +7,7 @@ const dashboardController = require('../controllers/dashboardController');
  * Rotas do módulo `dashboard` (Clean Architecture), montadas sob
  * `/api/dashboard` em `server/app.ts`.
  *
- * RETROFIT `authorizeModule('dashboard')` (docs/governance/TODO.md, Bloco
+ * RETROFIT `authorizeModule('dashboard')` (docs/ROADMAP.md, Bloco
  * 1.2 retrofit geral — módulo agregador concedido a todos os perfis na
  * matriz, ver `docs/business/BUSINESS_RULES.md` §6.1): a filtragem de
  * cards por interseção com os demais módulos do perfil é responsabilidade

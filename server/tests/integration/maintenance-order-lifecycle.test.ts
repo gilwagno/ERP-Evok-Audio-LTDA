@@ -11,7 +11,7 @@
  * o nome da API, o Sequelize ignorava as chaves desconhecidas e a tela
  * "salvava" diagnóstico e custo **sem gravar nada**. Typecheck e o teste de
  * dublê passavam — a classe de defeito de
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`;
+ * `docs/ROADMAP.md`;
  * o próprio teste unitário afirmava o `'medium'` quebrado.
  *
  * ## O que esta suíte prova (contra PostgreSQL real)

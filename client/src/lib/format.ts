@@ -6,7 +6,7 @@
  * Contabilidade/Tesouraria mostravam `R$ 1.234,56` enquanto Financeiro,
  * Logística, Compras, Vendas e RFQ mostravam `R$ 1234.56` (template com
  * `toFixed(2)`, sem separador de milhar e com ponto decimal). Registro:
- * L-1 em `docs/governance/auditorias/VARREDURA_DUPLA_2026-08-11.md`.
+ * L-1 em `docs/ROADMAP.md`.
  *
  * Regras:
  * - Valor ausente/ilegível vira `'-'` — nunca `R$ 0,00`, que afirmaria um

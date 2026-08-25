@@ -40,7 +40,7 @@ Tabelas marcadas **[ÓRFÃ/DEPRECATED]** fazem parte do schema-fantasma em portu
 >    80 tabelas quando o banco tem **195**. Rode o procedimento de
 >    `03-MODELO_FISICO.md` §"Regenerando o Dicionário de Dados" antes de
 >    confiar nas seções fora da cadeia do produto. Ver
->    `docs/governance/auditorias/AUDITORIA_CONSISTENCIA_CADEIA_PRODUTO_2026-08-10.md`,
+>    `docs/ROADMAP.md`,
 >    achado **P2-08**.
 
 ---

@@ -2,7 +2,7 @@
 
 /**
  * CNAB 240 (Cobrança) v1 — pendência "CNAB (boleto/remessa/retorno)" de
- * `docs/governance/TODO.md`.
+ * `docs/ROADMAP.md`.
  *
  * Cria `company_banking_config`: tabela singleton (uma única linha, id=1)
  * com os dados bancários do cedente (a própria empresa) usados na geração

@@ -42,7 +42,7 @@ class ListMasterProductionPlansUseCase extends UseCase<ListMasterProductionPlans
       const status = String(input.status).trim();
       // Literal fora do ENUM chega ao Postgres como erro 500 de comparação —
       // a classe de defeito catalogada em
-      // `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`.
+      // `docs/ROADMAP.md`.
       // Barrar aqui transforma isso num 400 explicável.
       if (!(PLAN_STATUSES as readonly string[]).includes(status)) {
         throw new ValidationError(`status inválido: '${status}'.`, {

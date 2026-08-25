@@ -50,7 +50,7 @@ nota no topo desse arquivo).
 > migrations) são de 2026-08-06 e ficam **apenas como registro histórico** —
 > use a tabela acima.
 >
-> Ver `docs/governance/auditorias/AUDITORIA_CONSISTENCIA_CADEIA_PRODUTO_2026-08-10.md`
+> Ver `docs/ROADMAP.md`
 > (achado **P2-09**) e a auditoria documental de 2026-08-11.
 
 **Auditoria de origem:** 2026-08-06, introspecção real do PostgreSQL 16
@@ -136,7 +136,7 @@ nomenclatura isolado (`access_profiles.nome`/`descricao`) registrado em
   P0 de `docs/business/BLOCO_1_SST_REQUISITOS.md`) foram implementados e
   apontam para esse schema — **hoje aplicado**. Ver changelog narrativo em
   `DATABASE.md` (seção "BLOCO 1 SST — Implementação Backend, 2026-08-07") e
-  `docs/governance/HANDOFF_CODEX.md`.
+  `docs/ROADMAP.md`.
 - **Módulo Jurídico (BLOCO 3, departamento 16)** — `[APLICADO]` **18 tabelas
   `jur_*` no banco em 2026-08-12**. 12 migrations
   em `server/migrations/20260807-000260-*.cjs` a
@@ -165,7 +165,7 @@ nomenclatura isolado (`access_profiles.nome`/`descricao`) registrado em
   métricas em `marketing_campaigns` e de vínculo com Almoxarifado/
   aprovação em `marketing_materials`; 5 novas `CHECK` constraints).
   Corrige gaps críticos
-  identificados em `docs/business/BLOCO_5_MKT_VERIFICACAO.md` (conversão
+  identificados em `docs/ROADMAP.md` (conversão
   lead→cliente não obrigatória no banco, métricas de campanha editáveis,
   ausência de handoff/evento/consentimento LGPD). Modelo de dados
   completo, decisões de saneamento/retenção e rastreabilidade RF→tabela
@@ -201,18 +201,11 @@ nomenclatura isolado (`access_profiles.nome`/`descricao`) registrado em
   banco aplicado, por convenção desta pasta) — atualizar somente depois de
   `migration:up`.
 
-## Auditorias específicas
+## Referências específicas
 
-- **[AUDITORIA_DEPARTAMENTOS_2026-08-06.md](AUDITORIA_DEPARTAMENTOS_2026-08-06.md)**
-  — auditoria de espelhamento banco × seed (`server/src/config/seeds.ts`) ×
-  docs organizacionais para a tabela `departments`. Achado crítico: a
-  tabela `departments` está **vazia** no banco local hoje, apesar do seed
-  oficial ter 17 registros; matriz completa de divergência de
-  código/nome/sigla entre as 3 fontes e migration de reconciliação
-  preparada.
-  ⚠️ **RESOLVIDO — não leia o achado acima como estado atual.** Em 2026-08-12
-  a tabela `departments` tem **17 registros** no banco. A hierarquia saiu do
-  documento e passou a existir no banco (commit `ec54e41`, gaps F-6/F-7), e a
+- A reconciliação da tabela `departments` foi resolvida em 2026-08-12:
+  a tabela tem **17 registros** no banco e a hierarquia passou a existir no
+  schema aplicado (commit `ec54e41`). A
   guarda `client/src/lib/departments.seeds.test.ts` reprova se
   `server/src/config/seeds.ts`, `client/src/lib/departments.ts` e
   `docs/administrativo/05-ORGANOGRAMA_EXECUTIVO.md` divergirem.

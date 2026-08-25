@@ -4,7 +4,7 @@
 (`docker-compose.yml`, real e em uso) com precisão. A infraestrutura de
 **produção** está desenhada conforme `docs/infra/DEPLOY_UBUNTU.md`, mas o
 servidor de produção físico/VPS ainda **não foi adquirido** (ver
-`docs/governance/TODO.md` e `CLAUDE.md` §5, item "Infra de produção") — os
+`docs/ROADMAP.md` e `CLAUDE.md` §5, item "Infra de produção") — os
 blocos marcados `[PENDENTE]` abaixo são plano, não fato hoje.
 
 Fontes usadas para este documento: `docker-compose.yml` (raiz),
@@ -93,7 +93,7 @@ flowchart TB
   rotina de backup — perda do volume = perda de fotos/desenhos enviados.
 
 **O que falta para este bloco sair de `[PENDENTE]` (rastreado em
-`docs/governance/TODO.md` e `CLAUDE.md` §5):**
+`docs/ROADMAP.md` e `CLAUDE.md` §5):**
 1. Aquisição do servidor de produção (VPS ou on-premise).
 2. `docker-compose.prod.yml` real, exercitado em staging antes do primeiro
    deploy.

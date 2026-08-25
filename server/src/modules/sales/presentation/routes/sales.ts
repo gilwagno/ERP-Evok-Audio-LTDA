@@ -11,7 +11,7 @@ const fiscalController = require('../../../fiscal/presentation/controllers/fisca
  * paths, métodos e formato de resposta), agora montado sob o mesmo prefixo
  * `/api/sales` em `server/index.ts`.
  *
- * RETROFIT `authorizeModule('vendas')` (docs/governance/TODO.md, Bloco 1.2
+ * RETROFIT `authorizeModule('vendas')` (docs/ROADMAP.md, Bloco 1.2
  * retrofit geral — substitui `authorize(role)` legado conforme decisão de
  * `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view` implicito,
  * escritas exigem `operate`.
@@ -23,7 +23,7 @@ const fiscalController = require('../../../fiscal/presentation/controllers/fisca
  * (consulta de status) permanece em `view`/`operate` implícito — não é uma
  * ação de aprovação.
  *
- * PENDÊNCIA registrada (ver enunciado da tarefa/`docs/governance/TODO.md`):
+ * PENDÊNCIA registrada (ver enunciado da tarefa/`docs/ROADMAP.md`):
  * `PUT /:id/status` é usado tanto para transições operacionais comuns
  * quanto para a transição `shipped` (que, na matriz de negócio, seria de
  * responsabilidade do módulo `expedicao`). Não é possível diferenciar por
@@ -55,7 +55,7 @@ router.put('/:id/items', authenticate, authorizeModule('vendas', 'operate'), sal
 router.post('/:id/nfe', authenticate, authorizeModule('vendas', 'approve'), fiscalController.issueSaleNfe);
 router.get('/:id/nfe', authenticate, authorizeModule('vendas'), fiscalController.getSaleNfeStatus);
 router.post('/:id/nfe/cancel', authenticate, authorizeModule('vendas', 'approve'), fiscalController.cancelSaleNfe);
-// Histórico multi-NF-e por pedido (2026-08-06, `docs/governance/TODO.md`):
+// Histórico multi-NF-e por pedido (2026-08-06, `docs/ROADMAP.md`):
 // lista todas as emissões (`sale_invoices`) da venda, mais recente
 // primeiro. Mesmo nível de RBAC de `GET .../nfe` (leitura, sem `approve`).
 router.get('/:id/invoices', authenticate, authorizeModule('vendas'), fiscalController.listSaleInvoices);

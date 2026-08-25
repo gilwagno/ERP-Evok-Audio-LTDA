@@ -3,7 +3,7 @@
 **Departamento:** 17 — Facilities.
 **Insumos:** `docs/business/BLOCO_4_FAC_REQUISITOS.md` (60 RF-FAC, 4
 RNF-FAC, UC-58 a UC-62, §6 "Decisões e Pendências para Arquitetos") e
-`docs/business/BLOCO_4_FAC_VERIFICACAO.md` (auditoria que motivou a
+`docs/ROADMAP.md` (revisao tecnica que motivou a
 correção — GAPS CRÍTICOS).
 **Autor:** `AdmDBA`.
 **Data:** 2026-08-07.
@@ -15,7 +15,7 @@ idênticas em `erp_evok_audio_test`.
 
 > **Status original deste documento (2026-08-07), mantido como histórico:**
 > "🟡 Migrations criadas, **não aplicadas** (aguardando aprovação do dono do
-> produto após revisão do `AuditorIntegrador`, mesma convenção dos Blocos
+> produto após revisão do `revisao tecnica`, mesma convenção dos Blocos
 > 1/2/3)". Nota obsoleta, corrigida pela auditoria documental de 2026-08-11/12.
 > O restante do documento continua válido.
 
@@ -348,7 +348,7 @@ trigger, evitado por princípio do projeto):**
 `facility_fuel_records` ganha `full_tank` (BOOLEAN, default false —
 RF-FAC-025/026), `invoice_ref` (VARCHAR(100) nullable — RF-FAC-025) e
 `trip_id` (INTEGER nullable, FK → `facility_vehicle_trips.id` SET NULL —
-adicionado nesta reconciliação do `AuditorIntegrador`, 2026-08-07: o
+adicionado nesta reconciliação do `revisao tecnica`, 2026-08-07: o
 contrato de API já previa este campo em `POST /fuel-records`, mas nenhuma
 migration original o criava).
 
@@ -619,7 +619,7 @@ passada do `AnalistaNegocios` pode formalizar UC-63 se o
 ## Referências
 
 - `docs/business/BLOCO_4_FAC_REQUISITOS.md`
-- `docs/business/BLOCO_4_FAC_VERIFICACAO.md`
+- `docs/ROADMAP.md`
 - `docs/business/BLOCO_1_SST_MODELO_DADOS.md`, `BLOCO_2_TI_MODELO_DADOS.md`,
   `BLOCO_3_JUR_MODELO_DADOS.md` — mesmo padrão de entregável
 - `server/src/models/Asset.ts`, `MaintenanceOrder.ts` — âncoras estendidas

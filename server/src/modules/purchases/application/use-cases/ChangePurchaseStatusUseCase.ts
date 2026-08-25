@@ -39,7 +39,7 @@ interface ChangePurchaseStatusInput {
  * `VALID_TRANSITIONS` e a alçada de aprovação por origem (G11).
  *
  * GAP G13 (2026-08-10, decisão D-A do dono em
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4) — **a
+ * `docs/ROADMAP.md` §4) — **a
  * aprovação do pedido NÃO cria mais conta a pagar.** Até esta data a
  * transição `pending -> approved` chamava `_createPurchasePayable` e
  * lançava uma `AccountPayable` do valor do pedido inteiro, com vencimento

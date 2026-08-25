@@ -21,7 +21,7 @@
  *   bloqueio de lote e fora do indicador de qualidade (gap G8 da auditoria
  *   da cadeia do produto). A flag continua ACEITA no payload apenas por
  *   compatibilidade, e e IGNORADA — ver {@link CreateAcousticTestInput}.
- * - Bloco 4/UC-42-E (docs/governance/TODO.md; BUSINESS_RULES.md §12/§13):
+ * - Bloco 4/UC-42-E (docs/ROADMAP.md; BUSINESS_RULES.md §12/§13):
  *   quando `consumed_quantity` e informado (> 0) — teste destrutivo — o
  *   registro do teste e o debito automatico do Deposito LABORATORIO
  *   acontecem na MESMA transacao Sequelize (nao exige lancamento manual

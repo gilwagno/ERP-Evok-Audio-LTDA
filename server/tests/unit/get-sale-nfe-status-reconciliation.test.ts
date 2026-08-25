@@ -1,6 +1,6 @@
 /**
  * Test: GetSaleNfeStatusUseCase — reconciliação assíncrona de provedores
- * reais (2026-08-06, `docs/governance/TODO.md`).
+ * reais (2026-08-06, `docs/ROADMAP.md`).
  *
  * Cobre: quando o provedor confirma autorização de forma assíncrona (fora
  * do caminho síncrono de `IssueSaleNfeUseCase`), este use case agora

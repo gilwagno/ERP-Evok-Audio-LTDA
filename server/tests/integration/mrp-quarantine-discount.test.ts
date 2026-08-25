@@ -564,11 +564,11 @@ describeIntegration('MRP — saldo em quarentena nao abate a demanda (G7)', () =
     // (`POST /api/mrp/planned-orders/convert`). O upsert de
     // `SequelizeMrpRepository` so toca as linhas que o motor devolveu, e o
     // motor nao devolve linha de necessidade zero — entao o plano cresce mas
-    // nunca encolhe. E o espelho do CRITICO 1 da auditoria de 2026-08-11
+    // nunca encolhe. E o espelho do decisao tecnica 1 da revisao tecnica de 2026-08-11
     // (aquele comprava a MENOS; este compra a MAIS). Nao e afirmado aqui de
     // proposito: nem "some" (nao some) nem "fica" (fixar o comportamento
     // errado num teste o transforma em contrato). Ver
-    // `docs/governance/TODO.md`, secao de 2026-08-12.
+    // `docs/ROADMAP.md`, secao de 2026-08-12.
     const linhasCabe = await runPlan(DEMANDA_CABE_NO_FISICO, ctx.dataDemandaCabe, ctx.origemCabe);
     expect(linhasCabe).toHaveLength(0);
   });

@@ -27,7 +27,7 @@ interface CreateReceivableInput {
  * Nem toda cobrança nasce de uma venda de produto: **reembolso, aluguel e
  * venda de sucata** são casos reais da operação. O dono registrou
  * explicitamente que esse caminho é legítimo e **permanece aberto** — não é
- * achado de auditoria (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`
+ * achado de auditoria (`docs/ROADMAP.md`
  * §4, D-J). `accounts_receivable.sale_id` é nullable justamente para isso.
  *
  * ## A fronteira que este use case defende (gap G13)

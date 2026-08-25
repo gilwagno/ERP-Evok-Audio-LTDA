@@ -104,7 +104,7 @@ const { LotControl, ProductionLotConsumption, ProductionCostSettings } = require
  * Literal de ENUM inexistente passa por typecheck E por teste unitario com
  * repositorio dublê, e so explode como 500 do Postgres — classe de defeito ja
  * encontrada 4 vezes neste projeto
- * (`docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md` §2). Esta
+ * (`docs/ROADMAP.md` §2). Esta
  * constante existe para que a materializacao seja conferida contra a lista
  * real, nao contra a memoria de quem escreveu o teste.
  */

@@ -18,7 +18,7 @@ const requisitionItemSchema = z.object({
 // aceitar requester_id/approved_by/approval_date no body permitiria spoofing
 // de identidade e requisicao nascendo pre-aprovada (bypass do workflow).
 //
-// Bloco C (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md): department_id
+// Bloco C (docs/ROADMAP.md): department_id
 // tambem nao e aceito do cliente pelo mesmo motivo — o use case resolve
 // sempre a partir do Employee vinculado ao usuario autenticado
 // (requester_id -> Employee.user_id -> Employee.department_id), nunca do
@@ -51,7 +51,7 @@ export const createPurchaseRequisitionSchema = z.object({
   items: z.array(requisitionItemSchema).min(1),
 }).strict();
 
-// Bloco C (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md): department_id
+// Bloco C (docs/ROADMAP.md): department_id
 // aqui e um FILTRO de leitura (query param), diferente do create — o
 // frontend usa para pedir "so as requisicoes do meu departamento" por tela
 // de departamento (Logistica/Producao/Manutencao/Qualidade). Nao ha risco de

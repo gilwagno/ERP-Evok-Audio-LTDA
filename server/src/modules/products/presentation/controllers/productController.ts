@@ -95,7 +95,7 @@ exports.getById = async (req: Request, res: Response, next: NextFunction) => {
 
 /**
  * `GET /api/products/:id/stock-by-warehouse` — saldo de um produto
- * específico, detalhado por depósito (Bloco 4, docs/governance/TODO.md).
+ * específico, detalhado por depósito (Bloco 4, docs/ROADMAP.md).
  * Protegido com `authorizeModule('estoque')` (nível de leitura), mesmo
  * padrão do endpoint de listagem `GET /api/inventory/warehouse-stock` —
  * consulta de saldo é operação do módulo de estoque, mesmo estando

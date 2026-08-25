@@ -63,7 +63,7 @@ type RequisitionFormData = z.infer<typeof requisitionSchema>;
 
 /**
  * Requisição de compra filtrada por departamento (Bloco E,
- * `docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md`) — cada área
+ * `docs/ROADMAP.md`) — cada área
  * (Logística, Produção, Manutenção, Qualidade) enxerga só as próprias
  * requisições, resolvendo `department_id` automaticamente a partir do
  * `Employee` vinculado ao usuário logado (`useMyDepartment`). A aprovação e

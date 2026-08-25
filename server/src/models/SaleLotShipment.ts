@@ -6,7 +6,7 @@
  * Uma linha por (emissão de NF-e × lote × produto): a quantidade que
  * **aquela emissão** consumiu **daquele lote**. Criado em 2026-08-10 pelas
  * decisões **D-L** e **D-M** do dono
- * (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4), migration
+ * (`docs/ROADMAP.md` §4), migration
  * `20260810-000039`.
  *
  * ## Por que a tabela precisa existir

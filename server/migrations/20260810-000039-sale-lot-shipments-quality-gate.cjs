@@ -3,7 +3,7 @@
 /**
  * D-L / D-M — o gate de qualidade na SAÍDA e o retorno ao lote no
  * cancelamento da NF-e (decisões do dono em 2026-08-10,
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4).
+ * `docs/ROADMAP.md` §4).
  *
  * ## O problema que esta migration resolve
  *
@@ -50,7 +50,7 @@
  * antes desta migration continuam sem rastro por lote (não há como inventar
  * de qual lote saíram), e o cancelamento delas devolve estoque sem devolver
  * lote — comportamento documentado como risco residual em
- * `docs/governance/TODO.md`.
+ * `docs/ROADMAP.md`.
  *
  * ⚠️ `comment:` NÃO é usado em `createTable` (corrompe o SQL gerado neste
  * projeto) — os comentários vão em `COMMENT ON COLUMN`.

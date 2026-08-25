@@ -15,7 +15,7 @@
  * banco**: as suites que cobrem os dois caminhos usam repositorio dublê, e
  * dublê nao tem coluna `NOT NULL`, nem `ENUM`, nem `DEFAULT`. As quatro
  * rodadas de defeito silencioso do projeto vieram exatamente dessa diferenca
- * (`docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`).
+ * (`docs/ROADMAP.md`).
  *
  * ## O que e provado aqui
  *

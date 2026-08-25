@@ -211,7 +211,7 @@ ativa.
 Isto é hardening progressivo, não um bloqueador de Go-Live — o item mais
 crítico (privilégio mínimo do runtime da API) já está implementado e
 testado; os itens restantes ficam registrados em
-`docs/governance/TODO.md` como melhorias futuras opcionais, não como
+`docs/ROADMAP.md` como melhorias futuras opcionais, não como
 achado de risco em aberto.
 
 ### 1.1.1 Reconfirmação real (2026-08-06) — tabelas novas do módulo COMEX herdaram os grants automaticamente

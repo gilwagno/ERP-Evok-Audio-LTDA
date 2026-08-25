@@ -7,7 +7,7 @@
  *
  * PROBLEMA: `marketing_leads.status='converted'` sem
  * `converted_to_customer_id` preenchido é um estado alcançável hoje
- * (`BLOCO_5_MKT_VERIFICACAO.md`, achado BR-MKT-008/2.1) — a aplicação
+ * (`docs/ROADMAP.md`, achado BR-MKT-008/2.1) — a aplicação
  * (`ChangeLeadStatusUseCase`) só grava o vínculo `if (converted_to_
  * customer_id)`, nunca exige. Esta migration fecha essa porta no banco,
  * não só na aplicação (CLAUDE.md §7 "A Verdade no Banco").
@@ -49,7 +49,7 @@
  * 3) grava o log, 4) executa o UPDATE de saneamento, 5) só então adiciona
  * o CHECK constraint.
  *
- * TRANSAÇÃO (correção da auditoria cruzada): `sequelize-cli` (`db:migrate`,
+ * TRANSAÇÃO (correcao tecnica): `sequelize-cli` (`db:migrate`,
  * ver `server/src/scripts/run-sequelize-cli.cjs`) **não** envolve `up()`
  * automaticamente em uma transação — é responsabilidade de cada migration.
  * A versão original deste arquivo executava os passos 1-5 fora de qualquer
@@ -64,7 +64,7 @@
  * zero linhas após a primeira execução) — a transação é defesa em
  * profundidade, não pré-requisito da idempotência.
  *
- * CORREÇÃO DA AUDITORIA CRUZADA (`AuditorIntegrador`, 2026-08-07):
+ * CORREÇÃO DA AUDITORIA CRUZADA (`revisao tecnica`, 2026-08-07):
  * `docs/business/BLOCO_5_MKT_API.md` (UC-63, `POST /leads/:id/convert`)
  * usa `converted_at` no payload de resposta e no cálculo de
  * `median_lead_cycle_days` (RF-MKT-026), mas nenhuma migration/model
@@ -119,7 +119,7 @@ module.exports = {
       // ---- 2) colunas novas em marketing_leads ----
       const columns = await queryInterface.describeTable('marketing_leads', { transaction });
 
-      // ---- 2a) converted_at (gap fechado pela auditoria cruzada — API
+      // ---- 2a) converted_at (gap fechado pela revisao tecnica — API
       // referenciava o campo sem coluna correspondente) ----
       if (!columns.converted_at) {
         await queryInterface.addColumn(
@@ -129,7 +129,7 @@ module.exports = {
           { transaction }
         );
         await queryInterface.sequelize.query(
-          `COMMENT ON COLUMN marketing_leads.converted_at IS 'RF-MKT-002/026 (via auditoria cruzada AuditorIntegrador) — momento em que o lead foi convertido (status=converted gravado), usado por median_lead_cycle_days; nulo para leads convertidos antes desta migration';`,
+          `COMMENT ON COLUMN marketing_leads.converted_at IS 'RF-MKT-002/026 (via revisao tecnica revisao tecnica) — momento em que o lead foi convertido (status=converted gravado), usado por median_lead_cycle_days; nulo para leads convertidos antes desta migration';`,
           { transaction }
         );
       }

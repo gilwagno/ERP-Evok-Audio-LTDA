@@ -3,7 +3,7 @@
  * `getCostCenterTotalsByReceivable` devem filtrar "realizado" pela data
  * REAL de pagamento (`payment_date`), não pelo vencimento (`due_date`) —
  * correção do achado P1-1 da auditoria
- * `docs/governance/auditorias/AUDITORIA_CONT_TES_CTR_2026-08-07.md`.
+ * `docs/ROADMAP.md`.
  *
  * @group unit
  */

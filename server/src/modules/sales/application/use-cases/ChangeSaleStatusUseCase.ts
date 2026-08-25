@@ -87,7 +87,7 @@ const VALID_TRANSITIONS: Record<string, string[]> = {
  * deposito 'ACABADOS', preservando a invariante de soma por deposito.
  *
  * Tratamento diferenciado da transicao `invoiced -> shipped` (pendencia
- * registrada em docs/governance/TODO.md, Bloco 1.2): `PUT /:id/status` e um
+ * registrada em docs/ROADMAP.md, Bloco 1.2): `PUT /:id/status` e um
  * endpoint generico compartilhado por qualquer transicao de status de
  * venda, mas embarque (`shipped`) e a unica transicao cuja pre-condicao de
  * negocio nao e garantida so pela maquina de estados. `status === 'invoiced'`

@@ -100,7 +100,7 @@ const runtimeEnvSchema = z.object({
   // transição é legítima em desenvolvimento/homologação; em produção ela é
   // uma obrigação fiscal desligada.
   //
-  // A auditoria de 2026-08-11 encontrou a variável sem nenhuma declaração no
+  // A revisao tecnica de 2026-08-11 encontrou a variável sem nenhuma declaração no
   // repositório (nem `.env.example`, nem docker-compose, nem script de
   // boot): só o código a lia. Uma linha esquecida num `.env` de produção
   // depois do UAT desligaria as duas regras **em silêncio**. Falhar o boot é

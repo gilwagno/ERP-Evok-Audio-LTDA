@@ -208,7 +208,7 @@ async function ensureFixtures() {
       },
     });
 
-    // Dual-write por deposito (Bloco 4, docs/governance/TODO.md; §12 da
+    // Dual-write por deposito (Bloco 4, docs/ROADMAP.md; §12 da
     // BUSINESS_RULES.md): `CreateSaleUseCase`/`ChangeSaleStatusUseCase`
     // debitam o saldo do produto ESPECIFICAMENTE no deposito ACABADOS, nao
     // mais so `products.quantity` global. Este fixture so ajustava

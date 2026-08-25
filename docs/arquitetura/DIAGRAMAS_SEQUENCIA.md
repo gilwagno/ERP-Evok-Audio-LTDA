@@ -11,7 +11,7 @@ implementação que o UC não descreve.
 
 Convenção: `[IMPLEMENTADO]` ao lado de uma nota indica que aquele passo
 está confirmado em código/uso de caso já formalizado; `[PENDENTE]` indica
-lacuna conhecida (ver `docs/governance/TODO.md`).
+lacuna conhecida (ver `docs/ROADMAP.md`).
 
 ---
 
@@ -197,7 +197,7 @@ sequenceDiagram
 
 - Estes diagramas descrevem o comportamento **documentado** nos use cases
   e no `CLAUDE.md`; não substituem teste de integração real. O
-  `docs/governance/TODO.md` já registra como pendência o teste de
+  `docs/ROADMAP.md` já registra como pendência o teste de
   concorrência real (2 clients simultâneos) para o fluxo de contagem
   cíclica e para os três recursos de maior risco da terceira rodada de
   2026-08-06 (conciliação bancária, índice único parcial de downtime,

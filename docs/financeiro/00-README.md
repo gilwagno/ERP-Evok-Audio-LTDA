@@ -213,7 +213,7 @@ migration cria em vez disso um ÍNDICE DE EXPRESSÃO:
 - Categoria de orçamento é um enum simples (4 valores), não um plano de
   contas completo — cruzar linha de orçamento com conta contábil real
   (`accounting_chart_of_accounts`) fica registrado como evolução futura em
-  `docs/governance/TODO.md`, não implementado agora.
+  `docs/ROADMAP.md`, não implementado agora.
 - Proração linear (÷12) de linha anual ao consultar um mês específico é uma
   simplificação deliberada; não há suporte a curva de sazonalidade.
 

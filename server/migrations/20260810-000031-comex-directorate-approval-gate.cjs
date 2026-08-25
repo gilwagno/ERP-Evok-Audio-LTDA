@@ -43,7 +43,7 @@
  * exigir a aprovação da diretoria para embarcar (não há grandfathering —
  * decisão consciente, já que o gate só faz sentido se valer para o
  * estoque de processos abertos). Processos já em `shipped` ou adiante não
- * são afetados. Registrado em `docs/governance/TODO.md`.
+ * são afetados. Registrado em `docs/ROADMAP.md`.
  *
  * ⚠️ `comment:` NÃO é usado em `addColumn`/`createTable` (corrompe o SQL
  * gerado neste projeto) — os comentários vão em `COMMENT ON COLUMN`.

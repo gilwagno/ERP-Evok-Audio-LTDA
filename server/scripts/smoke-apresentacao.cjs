@@ -9,7 +9,7 @@
  *
  * Typecheck e testes unitários não provam que uma tela abre — a suíte
  * unitária usa repositório dublê e não toca o Postgres (ver
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`).
+ * `docs/ROADMAP.md`).
  * Antes de apresentar, o que interessa é: **o usuário entra e a tela carrega,
  * ou dá erro na frente de todo mundo?**
  *

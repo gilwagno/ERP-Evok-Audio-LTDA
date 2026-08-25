@@ -9,11 +9,9 @@
  *
  * ⚠️ `action` NÃO é mais `string`. O vocabulário é fechado e vive em
  * `src/shared/domain/auditActions.ts` (SSOT) — era justamente `action: string`
- * que fazia o `tsc` não enxergar os 37 literais fora do `ENUM` que a varredura
- * de 2026-08-10 encontrou (`docs/governance/auditorias/
- * VARREDURA_ESCRITA_REAL_2026-08-10.md` §2). A lista de `DataTypes.ENUM` abaixo
- * é derivada da mesma constante, para que model e vocabulário não possam
- * divergir de novo.
+ * que fazia o `tsc` não enxergar literais fora do `ENUM`. A lista de
+ * `DataTypes.ENUM` abaixo é derivada da mesma constante, para que model e
+ * vocabulário não possam divergir de novo.
  */
 
 import { DataTypes, Model, ModelStatic } from 'sequelize';

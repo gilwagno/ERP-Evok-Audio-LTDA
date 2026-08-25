@@ -13,7 +13,7 @@
  * é o gate de ASO de que UC-69/UC-70 dependem). Os grupos P1/P2 do
  * contrato (Cargos, Afastamentos, Benefícios, Treinamentos, Ponto,
  * Histórico Contratual, Quotas, Folha importada, Painel/KPIs, Avaliação/
- * Recrutamento) ficam para a passada 2 — ver `docs/governance/TODO.md`.
+ * Recrutamento) ficam para a passada 2 — ver `docs/ROADMAP.md`.
  *
  * ## RBAC (desenho do contrato §0 + decisão normativa do dono do produto)
  *
@@ -29,7 +29,7 @@
  *      `decision === 'rescindir'` (§5.2 — encaminha para demissão);
  *      `prorrogar`/`efetivar` seguem em `operate`.
  * - **Decisão do dono do produto (2026-08-09), fecha o achado 10 da
- *   auditoria cruzada:** `rh:approve` **não** é reaproveitado como nível de
+ *   revisao tecnica:** `rh:approve` **não** é reaproveitado como nível de
  *   leitura de dado sensível. `hr_absences.cid` e
  *   `hr_payroll_import_items.bruto/liquido` usam **interseção de módulos**
  *   (`rh`+`sst` e `rh`+`financeiro`), implementada como omissão de campo em

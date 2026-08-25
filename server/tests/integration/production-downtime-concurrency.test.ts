@@ -7,7 +7,7 @@ const describeIntegration = hasIntegrationPrerequisites() ? describe : describe.
  * Teste de integracao contra PostgreSQL real do indice unico parcial
  * `uq_production_downtimes_open_per_work_center` (migration
  * `20260806-000060-create-production-downtimes.cjs`) —
- * `docs/governance/TODO.md`, "Teste de integracao real das 3 features de
+ * `docs/ROADMAP.md`, "Teste de integracao real das 3 features de
  * maior risco da terceira rodada de 2026-08-06".
  *
  * `OpenProductionDowntimeUseCase` ja checa em aplicacao (`SELECT ... FOR

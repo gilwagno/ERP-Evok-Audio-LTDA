@@ -15,7 +15,7 @@ Sequelize (`server/src/models/Sst*.ts`) e o módulo
 
 > **Status original deste documento (2026-08-06), mantido como histórico:**
 > "🟡 Migrations criadas, **não aplicadas** (aguardando aprovação do dono do
-> produto após revisão do `AuditorIntegrador`, convenção do projeto)". Essa
+> produto após revisão do `revisao tecnica`, convenção do projeto)". Essa
 > nota ficou obsoleta e induzia a erro — corrigida pela auditoria documental
 > de 2026-08-11/12. O restante do documento (modelagem, decisões, matriz
 > RF→tabela) continua válido.
@@ -47,7 +47,7 @@ banco (`ca`, `ativo`, `tamanhos_variacoes` como string) podem não bater
 1:1 com os nomes de campo já esboçados em `docs/business/BLOCO_1_SST_API.md`
 (`ca_numero`, `active`, `tamanhos` como array) — a camada de
 repositório/DTO deve fazer a tradução. **Correção de expectativa feita na
-auditoria cruzada (`AuditorIntegrador`, 2026-08-06):** isso NÃO é "como em
+revisao tecnica (`revisao tecnica`, 2026-08-06):** isso NÃO é "como em
 qualquer módulo Clean Architecture do projeto" — verificado em
 `server/src/modules/nonConformities/infrastructure/sequelize/SequelizeNonConformitiesRepository.ts`
 e no model `NonConformity.ts` (módulo maduro de referência citado pelo
@@ -198,7 +198,7 @@ tabelas diretamente nem replica dados clínicos.
 | `sst_acidentes` | employee_id, data_hora, tipo (ENUM), setor_local, descricao, parte_corpo_atingida, agente_causador, gravidade (ENUM 4 valores), dias_perdidos (CHECK ≥0), houve_cat, justificativa_sem_cat, **confirmado**, confirmado_em, registrado_por | `employee_id`→employees RESTRICT · `registrado_por`→users RESTRICT |
 | `sst_acidente_testemunhas` | acidente_id, employee_id (UNIQUE par) | `acidente_id`→sst_acidentes **CASCADE** · `employee_id`→employees RESTRICT |
 | `sst_investigacoes_acidente` | acidente_id (**UNIQUE**), causas_identificadas, participantes, evidencias_urls, concluida_em, created_by | `acidente_id`→sst_acidentes RESTRICT · `created_by`→users RESTRICT |
-| `sst_acidente_complementos` (adicionada na auditoria cruzada) | acidente_id, campo (ENUM `dias_perdidos`\|`houve_cat`), valor_anterior, valor_novo, motivo, registrado_por | `acidente_id`→sst_acidentes RESTRICT · `registrado_por`→users RESTRICT |
+| `sst_acidente_complementos` (adicionada na revisao tecnica) | acidente_id, campo (ENUM `dias_perdidos`\|`houve_cat`), valor_anterior, valor_novo, motivo, registrado_por | `acidente_id`→sst_acidentes RESTRICT · `registrado_por`→users RESTRICT |
 
 `sst_acidente_testemunhas.acidente_id` é CASCADE por ser um join puro sem
 valor probatório isolado (a lista de testemunhas só existe se o acidente
@@ -206,7 +206,7 @@ existir); o acidente em si nunca é excluído fisicamente na prática (ver
 §5 retenção), então o CASCADE é uma garantia teórica, não um caminho
 esperado de uso.
 
-**Correção aplicada na auditoria cruzada (`AuditorIntegrador`, 2026-08-06):**
+**Correcao tecnica aplicada (`revisao tecnica`, 2026-08-06):**
 a versão original desta migration só permitia `UPDATE` direto de
 `dias_perdidos`/`houve_cat` (via trigger, sem histórico de quem/quando
 alterou), com uma nota do próprio `AdmDBA` prevendo promover para tabela
@@ -307,7 +307,7 @@ responsabilidade da aplicação (use-case de desligamento do RH lê
 registro histórico do inventário do PGR — não pode desaparecer numa
 reorganização de departamentos, mesmo que o setor mude de nome/estrutura.
 
-**Correção aplicada na auditoria cruzada (`AuditorIntegrador`, 2026-08-06):**
+**Correcao tecnica aplicada (`revisao tecnica`, 2026-08-06):**
 `categoria_agente` e `agente` nasceram `NOT NULL` na migration original, o
 que tornava impossível representar RF-SST-036/BR-SST-026 ("todo setor
 produtivo deve ter ao menos um risco avaliado, **ou** registro explícito de
@@ -478,8 +478,8 @@ um contador de expiração:
    `authorizeModule`, diferente de `rh`).
 2. **`inventory_movements.reference_type`** (ENUM) — adicionado o valor
    `'sst_epi_delivery'` (migration `20260806-000131`), sem alterar nenhuma
-   linha existente. **Correção aplicada na auditoria cruzada
-   (`AuditorIntegrador`, 2026-08-06):** o valor só tinha sido adicionado ao
+   linha existente. **Correcao tecnica aplicada
+   (`revisao tecnica`, 2026-08-06):** o valor só tinha sido adicionado ao
    tipo ENUM do Postgres — três pontos de validação em código (TypeScript)
    ainda listavam só os 5 valores antigos e rejeitariam `'sst_epi_delivery'`
    em runtime mesmo com o schema já aceitando: `server/src/models/InventoryMovement.ts`

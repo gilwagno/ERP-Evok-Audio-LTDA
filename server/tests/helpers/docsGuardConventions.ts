@@ -9,12 +9,11 @@
  * - **Documento vivo** (`CLAUDE.md`, `docs/arquitetura/API.md`,
  *   `docs/database/00-INDICE.md`): descreve o estado ATUAL. Se contradiz o
  *   banco ou cita um arquivo que não existe, é um defeito — deve reprovar.
- * - **Registro datado** (relatório de auditoria de 2026-08-07, entrada de
- *   diário, handoff append-only): descreve o estado de UM DIA. Reescrevê-lo
- *   para "ficar verdadeiro hoje" destrói a evidência que ele existe para
- *   guardar. Corrigir um relatório de auditoria é falsificá-lo.
+ * - **Registro datado** (documento histórico declarado): descreve o estado de
+ *   UM DIA. Reescrevê-lo para "ficar verdadeiro hoje" destrói a evidência que
+ *   ele existe para guardar.
  *
- * A auditoria de 2026-08-11 achou drift em 12+ arquivos e a limpeza do mesmo
+ * A revisao tecnica de 2026-08-11 achou drift em 12+ arquivos e a limpeza do mesmo
  * dia mostrou o caminho: em vez de reescrever histórico, **anotar**. Esta
  * convenção transforma aquela prática manual em regra mecânica.
  *

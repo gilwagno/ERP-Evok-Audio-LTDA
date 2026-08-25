@@ -8,7 +8,7 @@
  *
  * `INSERT` direto pula validação de payload, regra de unicidade de código,
  * RBAC e log de auditoria. É exatamente a classe de defeito descrita em
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`:
+ * `docs/ROADMAP.md`:
  * o dado entra, o typecheck passa, e o sistema quebra no primeiro uso real.
  * Carregando pela API, a carga inicial **é** a prova de escrita real que o
  * critério de aceite exige — 327 escritas bem-sucedidas contra o PostgreSQL.

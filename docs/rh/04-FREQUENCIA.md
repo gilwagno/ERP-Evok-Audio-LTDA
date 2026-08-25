@@ -3,7 +3,7 @@
 > **Implementado em 2026-08-12.** Este documento descrevia originalmente uma
 > especificação aprovada; a partir desta data reflete o código real —
 > tabelas, rotas e o que o parser cobre de fato. Ver
-> `docs/governance/HANDOFF_CODEX.md`, entrada 2026-08-12.
+> `docs/ROADMAP.md`, entrada 2026-08-12.
 
 ## Decisão do dono (2026-08-12)
 

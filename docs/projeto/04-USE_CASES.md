@@ -385,7 +385,7 @@ reserva de venda a vincular.
 ### Alcada de aprovacao do pedido — G11 [IMPLEMENTADO 2026-08-10]
 
 Decisao D-C do dono do produto
-(`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4). A alcada e
+(`docs/ROADMAP.md` §4). A alcada e
 por **ORIGEM**, nao apenas por faixa de valor:
 
 | Origem | Regra |
@@ -466,7 +466,7 @@ de acao, nao um defeito.
 **Regra de negocio do passivo — G13 [IMPLEMENTADO 2026-08-10]**
 
 Decisao D-A do dono
-(`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4). Base
+(`docs/ROADMAP.md` §4). Base
 normativa: **CPC 00 (R2) item 4.56** — pedido aprovado e nao entregue e
 *contrato executorio*, nao passivo — e **item 4.58** — o passivo surge
 quando a outra parte cumpre primeiro, isto e, quando o fornecedor entrega.
@@ -605,7 +605,7 @@ e a pergunta **C9** ao contador, em aberto.
 **Decisao de negocio:** D-H do dono do produto, 2026-08-10 — a empresa
 pretende se certificar ISO 9001, entao o registro de inspecao nasce no
 formato que a norma pede, **sem** travar a operacao com burocracia que
-ninguem executa (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4).
+ninguem executa (`docs/ROADMAP.md` §4).
 
 **Fluxo Principal:**
 1. Usuario acessa "Qualidade > Inspecao de Lote"
@@ -707,7 +707,7 @@ commit `612e116`), e já conhece o gate de aprovação da diretoria. A afirmaç�
 corrigida pela auditoria documental de 2026-08-11.
 
 **Decisões de escopo tomadas (não pedidas explicitamente pelo UC, mas
-necessárias para implementar; detalhadas em `docs/governance/HANDOFF_CODEX.md`, seção
+necessárias para implementar; detalhadas em `docs/ROADMAP.md`, seção
 "UC-19 — Importação/COMEX"):**
 - Reaproveitado o cadastro de `Supplier` existente. ⚠️ **Superado em
   2026-08-10 (G11):** o campo dedicado passou a existir —
@@ -729,9 +729,9 @@ necessárias para implementar; detalhadas em `docs/governance/HANDOFF_CODEX.md`,
   cancelled`), sem tabela de eventos separada.
 - **Sem geração automática de Conta a Pagar** dos tributos de importação
   — `AccountPayable` não suporta moeda estrangeira; fica como melhoria
-  futura (`docs/governance/TODO.md`).
+  futura (`docs/ROADMAP.md`).
 
-**Corrigido em 2026-08-09 (gap G14, `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`):**
+**Corrigido em 2026-08-09 (gap G14, `docs/ROADMAP.md`):**
 a entrada de estoque da importação era uma versão **degradada** do
 recebimento de compra — mexia em `products.quantity` e no custo médio, mas
 **não criava lote, não passava por quarentena e não fazia dual-write de
@@ -851,7 +851,7 @@ revisão de BOM que ela executou (`production_orders` não tem `bom_id`) — a
 conclusão explode a revisão **vigente no momento da conclusão**. Se a
 engenharia revisar a estrutura no meio de uma OP aberta, ela é consumida e
 custeada pela revisão nova. Mesmo gap que o G5 registrou para roteiro.
-Registrado em `docs/governance/TODO.md`.
+Registrado em `docs/ROADMAP.md`.
 
 **Testes:** `server/tests/unit/bom-single-source-g1.test.ts` (15 casos),
 `bom-engineering-change-control-g1.test.ts` (10), `bom-create-revision-rules-g1.test.ts`
@@ -1037,7 +1037,7 @@ Regra de decisão (recálculo **total** a cada recebimento, nunca incremental �
 do planejador)
 **Pré-condições:** Item com `items.conversao_automatica = true`
 **Decisão de design (roadmap pós-Go-Live item 3,
-`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md` seção 3):** dado que o projeto tem
+`docs/ROADMAP.md` seção 3):** dado que o projeto tem
 cultura forte de rastreabilidade/auditoria, comprar automaticamente **sem
 nenhuma revisão humana para qualquer item** foi descartado por risco de
 negócio. O trigger automático é um **opt-in explícito por item**
@@ -1629,7 +1629,7 @@ admin deve realocar (UC-33) todos antes de tentar novamente.
 
 **Nota de escopo:** este UC cobre apenas o endpoint de dados brutos de
 permissão; a renderização do menu lateral no frontend consumindo este
-payload é tarefa do Bloco 1.4 (`docs/governance/TODO.md`), ainda pendente.
+payload é tarefa do Bloco 1.4 (`docs/ROADMAP.md`), ainda pendente.
 
 **Regras de Negócio:** ver `docs/business/BUSINESS_RULES.md` §3, UC-34/UC-35-Exceção em `docs/business/01-USE_CASES.md`.
 
@@ -1728,7 +1728,7 @@ implementada por decisão de escopo.
 **Regra central:** uma ação de aprovação só é liberada quando o módulo da
 ação está no perfil do usuário com nível `approve` — não existe campo
 `access_level` separado no usuário (decisão de arquitetura registrada em
-`docs/governance/TODO.md` Bloco 1.2): o "gestor" de uma área é justamente
+`docs/ROADMAP.md` Bloco 1.2): o "gestor" de uma área é justamente
 quem tem `approve` no módulo daquela área; `operate` isolado nunca
 autoriza uma ação que exija `approve`.
 
@@ -1781,7 +1781,7 @@ em `docs/business/01-USE_CASES.md`.
 > perfis + atribuição + menu dinâmico + telas de acesso negado +
 > endpoints compartilhados), com retrofit completo em todos os módulos de
 > rota do backend (não mais restrito aos pilotos `laboratory`/
-> `engineering` — ver `docs/governance/TODO.md` Bloco 1.2). O texto
+> `engineering` — ver `docs/ROADMAP.md` Bloco 1.2). O texto
 > normativo completo (critérios de aceite BDD, tabelas, decisões do dono)
 > permanece em `docs/business/01-USE_CASES.md` e
 > `docs/business/BUSINESS_RULES.md`, que continuam a fonte de verdade
@@ -1792,7 +1792,7 @@ em `docs/business/01-USE_CASES.md`.
 **Ator:** Qualquer usuário com permissão `operate` no módulo `requisicoes`
 (inclusive perfis de Engenharia, aos quais o módulo `requisicoes` é
 concedido — **não existe módulo `engenharia` dedicado a esta ação**,
-decisão registrada em `docs/governance/TODO.md` Bloco 2).
+decisão registrada em `docs/ROADMAP.md` Bloco 2).
 **Endpoints:** `POST /api/purchase-requisitions` (reaproveitado, sem rota
 nova), `POST /api/purchase-requisitions/:id/convert`,
 `POST /api/purchases/:id/receive`.
@@ -1826,7 +1826,7 @@ nova), `POST /api/purchase-requisitions/:id/convert`,
 **Nota de escopo:** este UC cobre apenas o backend (schema + validação +
 roteamento de depósito). Telas de frontend ("Engenharia > Solicitar
 Amostra", badge "Amostra — Engenharia" no Recebimento) permanecem
-pendentes — ver `docs/governance/TODO.md` Bloco 2.3.
+pendentes — ver `docs/ROADMAP.md` Bloco 2.3.
 
 ---
 
@@ -1859,7 +1859,7 @@ Recebimento, Requisições, Qualidade, Expedição e Dashboard.
 
 **Nota de escopo:** este UC cobre apenas o backend. O componente visual de
 "bolinha de status" (semáforo) e sua aplicação nas telas existentes
-permanecem pendentes — ver `docs/governance/TODO.md` Bloco 3.2.
+permanecem pendentes — ver `docs/ROADMAP.md` Bloco 3.2.
 
 ---
 
@@ -1958,7 +1958,7 @@ sendo status do lote, não depósito — as duas dimensões são ortogonais
 
 **Nota de escopo:** sem coluna `tipo` (`insumos|acabados|laboratorio|outro`)
 em `warehouses` — o `code` único cumpre esse papel nesta fase (desvio
-deliberado, ver `docs/governance/TODO.md` Bloco 4.1). Filtro de depósito
+deliberado, ver `docs/ROADMAP.md` Bloco 4.1). Filtro de depósito
 em Expedição e no inventário mobile QR ainda não implementado.
 
 ---
@@ -1996,12 +1996,12 @@ clique, botão desabilitado até todos os pré-requisitos estarem atendidos)
 foi de fato aplicado às 6 telas mapeadas (liberar OP, concluir OP, embarcar
 venda, converter requisição, aprovar requisição, liberar/bloquear lote).
 Decisão técnica de caminho de implementação já registrada
-caso a caso (`docs/governance/TODO.md` Bloco 6.1), mas a aplicação em UI
+caso a caso (`docs/ROADMAP.md` Bloco 6.1), mas a aplicação em UI
 ainda não foi feita.
 
 **Pendente adicional:** retrofit das demais ~25 telas do projeto que ainda
 usam `extractApiErrorMessage`/alerta cru fora das 9 priorizadas (inventário
-completo em `docs/governance/TODO.md` Bloco 6.2); `RegisterTestTab.tsx`
+completo em `docs/ROADMAP.md` Bloco 6.2); `RegisterTestTab.tsx`
 tem conformidade parcial deliberada (alerta não-bloqueante, formulário
 permite submeter mesmo com o aviso visível — decisão de UX, não bug).
 
@@ -2141,7 +2141,7 @@ sempre derivado por leitura (`prazo` × data corrente). Testes:
 **Regras de Negócio:** ver `docs/business/BLOCO_1_SST_REQUISITOS.md` (55
 RF-SST, 36 BR-SST) e `docs/business/BLOCO_1_SST_API.md` (contrato completo
 de 75 endpoints, 100% implementados — ver
-`docs/governance/HANDOFF_CODEX.md`).
+`docs/ROADMAP.md`).
 
 ---
 
@@ -2209,14 +2209,14 @@ RF-TI, 18 BR-TI, RNF-TI-01 a 05) e `docs/business/BLOCO_2_TI_API.md`
 `ti-ticket-use-cases.test.ts` (15), `ti-term-use-cases.test.ts` (7),
 `ti-license-use-cases.test.ts` (10), `ti-access-request-use-cases.test.ts`
 (9), `ti-backup-use-cases.test.ts` (6) — 54 casos novos, ver
-`docs/governance/HANDOFF_CODEX.md`.
+`docs/ROADMAP.md`.
 
 ---
 
 ## UC-52 (SUBSTITUÍDO pelo BLOCO 4 FAC — correção, 2026-08-07): Módulo Facilities
 
 **Status:** 🔴 A implementação original descrita abaixo (14/17 regras do
-brief não atendidas, `docs/business/BLOCO_4_FAC_VERIFICACAO.md`) foi
+brief não atendidas, `docs/ROADMAP.md`) foi
 **reescrita** na mesma data pelo BLOCO 4 FAC (correção) — ver UC-58 a
 UC-62 logo abaixo, que são os casos de uso REAIS e atuais do módulo. Texto
 original preservado nesta seção apenas como registro histórico do que
@@ -2267,7 +2267,7 @@ atribuídos a outros módulos no mesmo dia).
   novos, `asset_id` nullable com CHECK garantindo ao menos um vínculo),
   abertura auto-serviço (qualquer autenticado), leitura com
   `authorizeAnyModule(['manutencao','facilities'])` (middleware novo —
-  achado 9 da auditoria, `authorizeModule` só aceitava um módulo por vez).
+  revisao tecnica 9, `authorizeModule` só aceitava um módulo por vez).
 - **UC-61 — Visitantes e Correspondência:** `FacilityVisitor`/`FacilityVisit`
   (check-in/check-out, dado pessoal mascarado em listagem — LGPD,
   RNF-FAC-04), `FacilityCorrespondence` (recebimento/entrega).
@@ -2293,12 +2293,12 @@ E1-E4/A1), `facilities-driver-use-cases.test.ts` (6, novo — CNH/suspensão),
 `facilities-visitor-use-cases.test.ts` (3, novo — mascaramento LGPD),
 `facilities-cleaning-schedule-use-cases.test.ts` (3, mantido),
 `facilities-area-use-cases.test.ts` (2, mantido) — 50 casos, ver
-`docs/governance/HANDOFF_CODEX.md` e `docs/business/BLOCO_4_FAC_API.md`
+`docs/ROADMAP.md` e `docs/business/BLOCO_4_FAC_API.md`
 (contrato completo).
 
 **Migrations `20260807-000290..300` — APLICADAS.** Estavam marcadas aqui como
 "ainda NÃO aplicadas" (aguardando teste contra cópia de banco com dados reais,
-RNF-FAC-03). A auditoria de 2026-08-11 conferiu `SequelizeMeta` nos dois bancos
+RNF-FAC-03). A revisao tecnica de 2026-08-11 conferiu `SequelizeMeta` nos dois bancos
 e encontrou as **11 migrations aplicadas** (`000290` a `000300`), além de
 estarem no baseline congelado
 (`server/database/postgresql/00_baseline_frozen.sql`). Nota corrigida em
@@ -2362,7 +2362,7 @@ fluxos principais (criar campanha, criar lead com/sem campanha, avançar o
 funil, converter lead, criar/aprovar material, upload de arquivo) e os
 principais fluxos de exceção (datas inválidas, campanha/lead/material
 inexistente, transição de funil inválida, upload sem arquivo). Ver
-`docs/governance/HANDOFF_CODEX.md` e `docs/comercial/02-MARKETING.md`
+`docs/ROADMAP.md` e `docs/comercial/02-MARKETING.md`
 (contrato completo de 13 endpoints).
 
 ---
@@ -2381,8 +2381,8 @@ consolidação de documentação, fora do escopo desta implementação.
 
 Substitui o módulo Jurídico enxuto (contratos + PI, sem contencioso, sem
 prazos fatais com dupla confirmação) mesclado anteriormente — ver
-`docs/business/BLOCO_3_JUR_AUDITORIA.md` §6 e
-`docs/governance/HANDOFF_CODEX.md`.
+`docs/ROADMAP.md` §6 e
+`docs/ROADMAP.md`.
 
 **UC-52-JUR — Gerenciar Contrato Ponta a Ponta com Alertas de Vencimento:**
 `POST /api/jur/contracts` cria em `draft`, contraparte polimórfica
@@ -2443,7 +2443,7 @@ nesta passada — desenho mais restritivo do catálogo, igual a `sst`/`ti`,
 `juridico-deadline-use-cases.test.ts` (18) — 49 casos novos, com foco no
 fluxo de dupla confirmação (mesmo usuário tentando confirmar a própria
 baixa, baixa sem evidência, baixa retroativa sem justificativa, escalada
-sem `escalation_user_id`). Ver `docs/governance/HANDOFF_CODEX.md` e
+sem `escalation_user_id`). Ver `docs/ROADMAP.md` e
 `docs/business/BLOCO_3_JUR_API.md` (contrato completo, 71 endpoints — 35
 implementados nesta passada, 36 restantes para a passada 2: Procurações,
 Propriedade Intelectual, LGPD, Transversal).
@@ -2488,8 +2488,8 @@ módulo: `authorizeModule('juridico', 'operate')`.
 **Testes:** `server/tests/unit/juridico-corporate-act-use-cases.test.ts`
 (10 casos, novo) + 11 casos novos em
 `server/tests/unit/juridico-contract-use-cases.test.ts`. Ver
-`docs/governance/TODO.md` (entrada 2026-08-08) e
-`docs/governance/HANDOFF_CODEX.md` para o detalhamento completo.
+`docs/ROADMAP.md` (entrada 2026-08-08) e
+`docs/ROADMAP.md` para o detalhamento completo.
 
 ---
 
@@ -2501,13 +2501,13 @@ RF-RH-006 mantém a rota aberta a qualquer autenticado com segregação por
 campo). Artefatos de origem: `docs/business/BLOCO_6_RH_REQUISITOS.md`
 (81 RF-RH), `docs/business/BLOCO_6_RH_MODELO_DADOS.md` + migrations
 `20260808-000010` a `-000025`, `docs/business/BLOCO_6_RH_API.md` e
-`docs/business/BLOCO_6_RH_AUDITORIA.md`.
+`docs/ROADMAP.md`.
 
 Esta passada entrega **apenas o escopo P0** (Grupos 2 a 6 do contrato de
 API, 34 endpoints). Os grupos P1/P2 (Cargos, Afastamentos, Benefícios,
 Treinamentos, Ponto, Histórico Contratual, Quotas PCD/aprendiz, Folha
 importada, Painel/KPIs, Avaliação/Recrutamento) ficam para a passada 2 —
-ver `docs/governance/TODO.md`.
+ver `docs/ROADMAP.md`.
 
 ### UC-67 — Férias com alertas de dobra (RF-RH-031 a 043, P0)
 
@@ -2578,7 +2578,7 @@ nível `rh:approve` e, na mesma transação, grava
 (`users.active=false`); é bloqueada enquanto houver ativo/EPI vinculado ao
 funcionário ou ASO demissional pendente.
 
-**Reconciliação com a rota antiga (achado 13 da auditoria, decisão do dono
+**Reconciliação com a rota antiga (revisao tecnica 13, decisão do dono
 do produto):** `DELETE /api/employees/:id` passa a ser **bloqueado com
 422** quando existir `HrTerminationProcess` em aberto para o funcionário —
 o desligamento formal só pode ser concluído pelo novo fluxo. Sem processo
@@ -2604,7 +2604,7 @@ adicionado a `SENSITIVE_EMPLOYEE_FIELDS` (achado 11).
 `rh-sensitive-fields`, `rh-validators` (guarda que cruza cada literal de
 enum do validador contra o `ENUM` real da migration) e
 `rh-deactivate-employee-termination-guard` em `server/tests/unit/`.
-Ver `docs/governance/HANDOFF_CODEX.md` (entrada 2026-08-09) para o
+Ver `docs/ROADMAP.md` (entrada 2026-08-09) para o
 detalhamento, as divergências lei × requisito e os riscos residuais.
 
 ---
@@ -2664,7 +2664,7 @@ sustentar os apontamentos já feitos e o custeio da OP em curso.
 ⚠️ **Decisão de negócio ainda em aberto:** não existe coluna ligando a OP a uma
 revisão específica (`production_orders` não tem `production_route_id`), então
 relatórios derivados usam a revisão **ativa no momento da consulta**. Registrado
-em `docs/governance/TODO.md`.
+em `docs/ROADMAP.md`.
 
 **Testes:** `server/tests/unit/production-routes.test.ts` (43 casos — regras de
 sequência, vínculo com centro de trabalho, imutabilidade, revisão, unicidade e
@@ -2679,7 +2679,7 @@ guarda de apontamento; todo teste de erro afirma `details.rule`).
 `/api/production/master-plans` — contrato em `docs/arquitetura/API.md` §34,
 visão de processo em `docs/producao/02-PCP.md`.
 **Decisão do dono:** **D-F** — *existe PCP formal, há quem planeje*
-(`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4).
+(`docs/ROADMAP.md` §4).
 
 **Problema que fecha.** Não havia ligação nenhuma entre a carteira de pedidos e
 a fábrica. Conferido no código: confirmar venda só reservava estoque
@@ -2775,7 +2775,7 @@ PCP (`producao:operate`) 🔒
 `domain/productionTrackingRules.ts`; contrato em `docs/arquitetura/API.md` §10;
 visão de processo em `docs/producao/04-ROTEIROS.md`.
 **Decisão do dono:** **D-A** — *"Sim, siga a lei nas 3"*
-(`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`).
+(`docs/ROADMAP.md`).
 
 ### Base normativa (não é preferência de processo)
 
@@ -2869,7 +2869,7 @@ Sem migration: cada apontamento materializado guarda o
 imutável (UC-71). O processo **como executado** passa a ser reconstituível pelos
 apontamentos. Não cobre OP liberada sem roteiro nem apontamento manual sem
 etapa — cobrir 100% ainda exige a coluna em `production_orders`. Registrado em
-`docs/governance/TODO.md`.
+`docs/ROADMAP.md`.
 
 **Testes:** `server/tests/unit/production-tracking-required-g4.test.ts`
 (21 casos — modo de vigência, funções puras de horas/taxa, as 6 regras de

@@ -1,6 +1,6 @@
 /**
  * Segregação de função na cadeia de compras — **decisão D-K do dono do
- * produto em 2026-08-10** (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`
+ * produto em 2026-08-10** (`docs/ROADMAP.md`
  * §4), respondendo à pergunta direta *"aprovador ≠ solicitante?"* com
  * **"Sim, aprovador ≠ solicitante"**.
  *

@@ -38,7 +38,7 @@ const STATUS_LABEL: Record<financialApi.BankStatementEntryStatus, string> = {
  * ignorar/desfazer.
  *
  * CNAB fica fora desta v1 (registrado como etapa futura em
- * `docs/governance/TODO.md`).
+ * `docs/ROADMAP.md`).
  */
 export function ReconciliationTab() {
   const { hasRole } = useAuth();

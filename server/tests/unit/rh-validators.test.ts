@@ -5,7 +5,7 @@
  *
  * ## Por que este teste existe
  *
- * Armadilha real e recorrente deste projeto (ver `HANDOFF_CODEX.md`,
+ * Armadilha real e recorrente deste projeto (ver `docs/ROADMAP.md`,
  * entradas de 2026-08-09 sobre Jurídico e TI): um literal de enum errado
  * **passa pelo typecheck e por toda a suíte** — o `where`/`create` do
  * Sequelize é `any` e os testes de use case usam repositório mockado — e só

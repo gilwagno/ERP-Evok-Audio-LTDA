@@ -103,7 +103,7 @@ class CostCenterRepository {
    * filtrado pela data real de pagamento `payment_date` no período — com
    * fallback para `due_date` em registros legados sem `payment_date`
    * preenchido). Correção do achado P1-1 de
-   * `docs/governance/auditorias/AUDITORIA_CONT_TES_CTR_2026-08-07.md`
+   * `docs/ROADMAP.md`
    * (antes, `realized` usava `due_date`, misturando vencimento com
    * pagamento efetivo).
    *

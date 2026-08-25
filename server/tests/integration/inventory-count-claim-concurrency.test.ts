@@ -9,7 +9,7 @@ const describeIntegration = hasIntegrationPrerequisites() ? describe : describe.
 /**
  * Teste de integracao contra PostgreSQL real do claim (lock pessimista) de
  * contagem de inventario ciclico (`StartInventoryCountUseCase`) —
- * `docs/governance/TODO.md`, "Teste de integracao real das 3 features de
+ * `docs/ROADMAP.md`, "Teste de integracao real das 3 features de
  * maior risco da terceira rodada de 2026-08-06" (o item de contagem
  * ciclica foi agrupado nesta mesma frente de testes de integracao).
  *

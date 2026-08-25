@@ -107,7 +107,7 @@ export const PRODUCTION_TRACKING_RULES = {
    * **G6** — existem linhas de apontamento, mas **nenhuma delas aponta para
    * uma etapa de roteiro**, e o produto também não tem roteiro ativo.
    *
-   * Fecha a brecha encontrada na auditoria de 2026-08-11: o gate contava
+   * Fecha a brecha encontrada na revisao tecnica de 2026-08-11: o gate contava
    * linhas, e `POST /api/production-orders/:id/tracking` aceita
    * `production_route_step_id: null`. Uma linha manual vazia bastava para a
    * OP entrar em produção sem roteiro nenhum — o mesmo defeito de processo
@@ -364,7 +364,7 @@ export function assertTrackingExists(orderNumber: string, steps: TrackingStepSna
  *    ativo com etapas — caso em que a partida é liberada porque existe contra
  *    o que apontar, mesmo que as linhas atuais sejam manuais.
  *
- *    Esta condição nasceu da auditoria de 2026-08-11. Sem ela o gate contava
+ *    Esta condição nasceu da revisao tecnica de 2026-08-11. Sem ela o gate contava
  *    linhas, e `POST /api/production-orders/:id/tracking` aceita
  *    `production_route_step_id: null`: **uma linha manual vazia destravava a
  *    partida de uma OP sem roteiro nenhum**. O apontamento manual continua

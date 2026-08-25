@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
 /**
- * Teste de regressão (Bloco 6, `docs/governance/TODO.md` §6.3): garante que
+ * Teste de regressão (Bloco 6, `docs/ROADMAP.md` §6.3): garante que
  * nenhuma tela **nova** entregue pelos Blocos 1–5 (perfis de acesso,
  * depósitos, transferências entre depósitos, e as telas retrofitadas que
  * ganharam a coluna de semáforo de handoff — Bloco 3) usa `alert()`/

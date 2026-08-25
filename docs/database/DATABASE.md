@@ -382,7 +382,7 @@ prospectivamente, a partir da próxima RNC criada para cada fornecedor).
 ### Tabela: `items` (Item Mestre Canônico) — coluna `conversao_automatica`
 Novo campo do núcleo `items` (roadmap pós-Go-Live item 3, "fechar o ciclo
 MRP — plano → requisição/OP automático", ver
-`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md` seção 3):
+`docs/ROADMAP.md` seção 3):
 
 | Coluna | Tipo | Restrições | Descrição |
 |--------|------|------------|-----------|
@@ -576,7 +576,7 @@ quantidade fracionada, achado de auditoria DBA; coluna estava vazia, sem
 dados, `changeColumn` seguro).
 
 ### Tabela: `access_profiles` (Perfis de Acesso Configuráveis por Área)
-Origem: `docs/governance/TODO.md` Bloco 1.1, `docs/business/BUSINESS_RULES.md`
+Origem: `docs/ROADMAP.md` Bloco 1.1, `docs/business/BUSINESS_RULES.md`
 §1-§4, `docs/business/01-USE_CASES.md` UC-30 a UC-33.
 
 | Coluna | Tipo | Restrições | Descrição |
@@ -614,7 +614,7 @@ permissão por módulo por perfil.
 `users.access_profile_id` e semeia o perfil "Administrador Geral".
 
 **Nota de escopo/decisão de arquitetura (atualizada no Bloco 1.2, ver
-`docs/governance/TODO.md` e `BUSINESS_RULES.md` §4):** o campo
+`docs/ROADMAP.md` e `BUSINESS_RULES.md` §4):** o campo
 `access_level` (`operador`/`gestor`) por usuário mencionado como pendência
 na entrega do schema (Bloco 1.1) **não foi criado** — decisão do
 orquestrador foi que o nível gestor/operador não mora no usuário, mora no
@@ -936,7 +936,7 @@ depósitos (`POST /api/inventory/transfers` → `pending` →
 /api/inventory/warehouses`, Bloco 4.3) e débito automático de teste
 destrutivo de laboratório (Fluxo E/UC-42-E, `CreateAcousticTestUseCase`
 + `acoustic_test_results.consumed_quantity`). **Ainda não integrado:**
-expedição de venda (Fluxo D do UC-42) — ver `docs/governance/TODO.md`
+expedição de venda (Fluxo D do UC-42) — ver `docs/ROADMAP.md`
 Bloco 4.2.
 
 ### Tabela `warehouses`
@@ -1283,7 +1283,7 @@ removido, para simetria completa do rollback).
 ## Custeio de Produção — Mão-de-Obra e Overhead (roadmap pós-Go-Live, item 7/9)
 
 Fecha o gap "custeio real vs padrão não incorpora mão-de-obra nem
-overhead" listado em `docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md`. Schema/modelagem
+overhead" listado em `docs/ROADMAP.md`. Schema/modelagem
 e cálculo (uso destes campos em `costingService.ts` /
 `ChangeProductionOrderStatusUseCase`) implementados na mesma frente — ver
 "Cálculo implementado" ao final desta seção.
@@ -1516,7 +1516,7 @@ simples, sem efeitos colaterais em outras tabelas).
 ## Cotação / RFQ Multi-Fornecedor (`rfqs`, `rfq_items`, `rfq_suppliers`, `rfq_quotes`) — 2026-08-06
 
 Fecha o gap "Cotação/RFQ multi-fornecedor" (item 1,
-`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md` seção 2). Módulo
+`docs/ROADMAP.md` seção 2). Módulo
 `server/src/modules/rfq/`. Contrato completo dos endpoints em
 `docs/arquitetura/API.md` §11.1.
 
@@ -1593,7 +1593,7 @@ duplicadas).
 
 ## Financeiro — Centros de Custo (`cost_centers`) — 2026-08-06
 
-Fecha o gap "centros de custo" (`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md`,
+Fecha o gap "centros de custo" (`docs/ROADMAP.md`,
 linha `financial`). Módulo `server/src/modules/financial/`. Contrato
 completo dos endpoints em `docs/arquitetura/API.md` §6.
 
@@ -1629,7 +1629,7 @@ automático departamento → centro de custo na criação automática de
 `AccountPayable` (ex.: ao aprovar um pedido de compra) — hoje
 `cost_center_id` só é atribuído manualmente via `PUT
 .../cost-center` ou no payload de `POST /api/finance/payable`. Ver
-`docs/governance/TODO.md`.
+`docs/ROADMAP.md`.
 
 ---
 
@@ -1637,7 +1637,7 @@ automático departamento → centro de custo na criação automática de
 
 Continuação do mesmo padrão de bug já corrigido em `item_estruturas`
 (migration `20260802-000005-fix-item-estruturas-user-columns`) e listado
-como pendência em `docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md`, seção "Bombas
+como pendência em `docs/ROADMAP.md`, seção "Bombas
 latentes conhecidas": colunas `UUID` referenciando usuário/fornecedor
 `INTEGER`, tornando o campo estruturalmente impossível de preencher
 corretamente via API (ou quebrando em runtime com `operator does not
@@ -1662,7 +1662,7 @@ atualizados no mesmo commit. **BREAKING CHANGE de API:** ver
 **Migration:** `server/migrations/20260806-000040-fix-items-fornecedor-padrao-id-type.cjs`.
 
 ### 2–7. Bombas em tabelas órfãs do schema-fantasma em português
-As 4 colunas já documentadas em `docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md`
+As 4 colunas já documentadas em `docs/ROADMAP.md`
 ("Bombas latentes conhecidas") + 2 encontradas nesta rodada pelo mesmo
 padrão de auditoria:
 
@@ -1692,7 +1692,7 @@ para a fonte de verdade real de usuários (`users`, não `usuarios`).
 
 12 tabelas criadas pelo `01_schema.sql`/migration baseline
 (`20260731-000001-baseline-schema.cjs`) em um schema em português que
-**nunca foi adotado pelo app real** — confirmado por auditoria completa:
+**nunca foi adotado pelo app real** — confirmado por revisao tecnica completa:
 **0 linhas** em todas, **0 models Sequelize**, **0 referências** em
 `server/src` (controllers, use cases, repositories, migrations
 posteriores) fora de comentários genéricos sem relação com a tabela.
@@ -1720,9 +1720,9 @@ de trabalho. Cada tabela recebeu apenas `COMMENT ON TABLE` marcando-a
 
 > "DEPRECATED (2026-08-06): tabela órfã do schema-fantasma em português
 > criado pelo 01_schema.sql baseline. 0 linhas, 0 models Sequelize, 0 uso
-> em código vivo (confirmado por auditoria). NÃO usar em código novo.
+> em código vivo (confirmado por revisao tecnica). NÃO usar em código novo.
 > Equivalente ativo em inglês com PKs INTEGER. Ver
-> docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md e
+> docs/ROADMAP.md e
 > server/tests/unit/no-orphan-pt-schema-tables.test.ts."
 
 **Migration:** `server/migrations/20260806-000042-comment-deprecated-orphan-pt-schema-tables.cjs`.
@@ -1745,7 +1745,7 @@ antigas legitimamente referenciam essas tabelas para criá-las/alterá-las).
 **Decisão futura em aberto:** avaliar `DROP TABLE` definitivo dessas 12
 tabelas em uma janela dedicada, após confirmação formal de que não há
 nenhuma dependência de auditoria/compliance sobre o schema-fantasma — ver
-item registrado em `docs/governance/TODO.md`.
+item registrado em `docs/ROADMAP.md`.
 
 ---
 
@@ -1757,7 +1757,7 @@ local (junto com as das rodadas anteriores do dia — 64 migrations no
 total ao final desta rodada).
 
 ### Tabela: `customer_price_lists` (Tabela de Preços por Cliente)
-Gap 1/3 do módulo `sales` (`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md`, linha
+Gap 1/3 do módulo `sales` (`docs/ROADMAP.md`, linha
 `sales`). Contrato completo em `docs/arquitetura/API.md` §5.
 
 | Coluna | Tipo | Restrições | Descrição |
@@ -1807,14 +1807,14 @@ no-op, remover valor de ENUM no Postgres exige recriar o tipo inteiro).
 recente — múltiplas emissões parciais sobrescrevem
 chave/protocolo/XML uma da outra, sem histórico por emissão. Não há
 tabela `sale_invoices` (1 venda : N NF-e) nesta v1 — ver
-`docs/governance/TODO.md`. `GetSaleNfeStatusUseCase` (path assíncrono de
+`docs/ROADMAP.md`. `GetSaleNfeStatusUseCase` (path assíncrono de
 provedores reais — `focus_nfe`/`enotas`) ainda não atualiza
 `invoiced_quantity`/`partially_invoiced`, só finaliza `confirmed →
 invoiced`; afeta apenas provedor real, não o mock usado em dev.
 
 ### Tabela: `production_downtimes` (Paradas de Máquina/Centro de Trabalho)
 Fecha a pendência "campo de downtime/paradas para OEE preciso" registrada
-em `docs/governance/TODO.md`. Contrato completo em `docs/arquitetura/API.md` §7.
+em `docs/ROADMAP.md`. Contrato completo em `docs/arquitetura/API.md` §7.
 
 | Coluna | Tipo | Restrições | Descrição |
 |--------|------|------------|-----------|
@@ -1851,7 +1851,7 @@ Postgres para o índice único parcial (só unitário com mock).
 
 ### Tabelas: `bank_statements` / `bank_statement_entries` (Conciliação Bancária OFX)
 Fecha parte do gap "conciliação bancária/CNAB" de
-`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md` — **CNAB fica fora desta v1**.
+`docs/ROADMAP.md` — **CNAB fica fora desta v1**.
 Contrato completo em `docs/arquitetura/API.md` §6.
 
 #### Tabela: `bank_statements` (um registro por arquivo `.ofx` importado)
@@ -1911,7 +1911,7 @@ conservadora (`UnmatchEntryUseCase`).
 
 **Risco residual documentado:** sem teste de integração end-to-end contra
 Postgres real (só unitários com mocks); CNAB (boleto/remessa/retorno)
-fora de escopo desta v1 — ver `docs/governance/TODO.md`.
+fora de escopo desta v1 — ver `docs/ROADMAP.md`.
 
 ---
 
@@ -2018,7 +2018,7 @@ entrega adicionou apenas o CÓDIGO que aponta para esse schema:
   bloco anterior — descoberta na implementação).
 - **Nenhuma migration foi criada, alterada ou aplicada** nesta entrega —
   os models refletem exatamente o schema já revisado pelo
-  `AuditorIntegrador`. Se o schema mudar antes da aprovação, os models
+  `revisao tecnica`. Se o schema mudar antes da aprovação, os models
   precisam ser atualizados manualmente (não há introspecção automática).
 - **NOTA DE GAP DE SCHEMA (transparência para a próxima passada):**
   `sst_acidentes` não tem uma coluna de status de encerramento dedicada
@@ -2030,7 +2030,7 @@ entrega adicionou apenas o CÓDIGO que aponta para esse schema:
   status de encerramento auditável, é necessária uma migration adicional
   (fora do escopo desta passada).
 
-Ver `docs/governance/HANDOFF_CODEX.md` para o detalhamento completo da
+Ver `docs/ROADMAP.md` para o detalhamento completo da
 entrega (endpoints implementados, testes, pendências).
 
 ---
@@ -2079,7 +2079,7 @@ models abaixo apontam para o schema já existente
   `total_votantes`/`data_votacao`/`atas_urls` no processo eleitoral, sem
   necessidade de tabela adicional.
 
-Ver `docs/governance/HANDOFF_CODEX.md` para o detalhamento completo da
+Ver `docs/ROADMAP.md` para o detalhamento completo da
 entrega (endpoints implementados, testes, pendências).
 
 ---
@@ -2141,7 +2141,7 @@ reabrir o PRÓPRIO chamado) e a elegibilidade de aprovador de
 `ItAccessRequest` (`ti:approve` OU gestor do departamento). Reutilizável por
 qualquer módulo futuro com a mesma necessidade (RNF-TI-02).
 
-Ver `docs/governance/HANDOFF_CODEX.md` para o detalhamento completo desta
+Ver `docs/ROADMAP.md` para o detalhamento completo desta
 entrega (endpoints implementados, testes, pendências, decisões próprias).
 
 ---
@@ -2187,7 +2187,7 @@ Abastecimento, Limpeza, Áreas), `client/src/api/facilities.ts`. Rota
 `/facilities` protegida por `ModuleRoute module="facilities"`, item de menu
 em "Administração" (junto de TI).
 
-Ver `docs/governance/HANDOFF_CODEX.md` para o detalhamento completo desta
+Ver `docs/ROADMAP.md` para o detalhamento completo desta
 entrega (endpoints, testes, decisões próprias).
 
 ---
@@ -2195,7 +2195,7 @@ entrega (endpoints, testes, decisões próprias).
 ## BLOCO 4 FAC (correção) — Módulo Facilities reescrito (2026-08-07)
 
 Correção completa dos GAPS CRÍTICOS apontados em
-`docs/business/BLOCO_4_FAC_VERIFICACAO.md` (14/17 regras do brief não
+`docs/ROADMAP.md` (14/17 regras do brief não
 atendidas na primeira entrega, acima). Migrations `20260807-000290` a
 `20260807-000300` (11 migrations, `docs/business/BLOCO_4_FAC_MODELO_DADOS.md`)
 **ainda NÃO aplicadas neste passo** (por instrução explícita — aplicação
@@ -2223,8 +2223,7 @@ substituída pela extensão 1:1 `facility_vehicle_details` sobre `assets`
 | `facility_correspondence` (singular) | `FacilityCorrespondence` | `000299` |
 | `facility_resource_reservations` (`EXCLUDE USING gist`, extensão `btree_gist`) | `FacilityResourceReservation` | `000300` |
 
-**Endurecimento do backfill `000290` na implementação** (ressalva da
-auditoria `BLOCO_4_FAC_AUDITORIA.md`): todo o backfill
+**Endurecimento do backfill `000290` na implementação**: todo o backfill
 `facility_vehicles → assets + facility_vehicle_details` roda dentro de UMA
 transação Sequelize explícita (`queryInterface.sequelize.transaction`) —
 falha em qualquer linha reverte tudo; e idempotência por linha (checagem
@@ -2270,7 +2269,7 @@ telas vão quebrar com os breaking changes acima; correção de frontend é
 tarefa separada (`PromadorFonteEnd`), fora do escopo deste passo de
 backend.
 
-Ver `docs/governance/HANDOFF_CODEX.md` para o handoff completo desta
+Ver `docs/ROADMAP.md` para o handoff completo desta
 correção (endpoints, testes, riscos residuais).
 
 ---
@@ -2327,7 +2326,7 @@ kanban simples por status com botões de avanço/perda —, Materiais),
 `ModuleRoute module="marketing"`, item de menu no grupo "Vendas" (junto de
 Vendas).
 
-Ver `docs/governance/HANDOFF_CODEX.md` para o detalhamento completo desta
+Ver `docs/ROADMAP.md` para o detalhamento completo desta
 entrega (endpoints, testes, decisões próprias).
 
 ---
@@ -2339,7 +2338,7 @@ mesclado ao `main` (`2ad27fd`, migration `20260807-000220-create-legal-module.cj
 tabelas `legal_contracts`/`legal_contract_addendums`/
 `legal_contract_reminders`/`legal_intellectual_property`) quando o Bloco 3
 completo (46 RF-JUR, 16 tabelas `jur_*`, 71 endpoints) foi desenhado — ver
-`docs/business/BLOCO_3_JUR_AUDITORIA.md` §6 "Plano de Substituição". Decisão
+`docs/ROADMAP.md` §6 "Plano de Substituição". Decisão
 do dono do produto: o Bloco 3 SUBSTITUI o enxuto por completo.
 
 ### Migração de dados e remoção do módulo enxuto
@@ -2399,7 +2398,7 @@ campo — `docs/business/BLOCO_3_JUR_MODELO_DADOS.md` §0 confirma que os
 nomes de coluna já são os nomes de campo esperados de API (inglês,
 snake_case), decisão tomada antes da implementação.
 
-Ver `docs/governance/HANDOFF_CODEX.md` para o detalhamento completo desta
+Ver `docs/ROADMAP.md` para o detalhamento completo desta
 entrega (endpoints, testes, decisões próprias, pendências da passada 2).
 
 ## BLOCO 3 Jurídico — correção das 2 pendências reais: Atos Societários e alçada de aprovação (2026-08-08)
@@ -2458,8 +2457,8 @@ registrados em `server/src/models/index.ts` com associação
 `authorizeAnyModule([{moduleKey:'diretor'},{moduleKey:'financeiro'}])` —
 aprovadores de alçada não necessariamente têm o módulo `juridico`.
 
-Ver `docs/governance/TODO.md` (entrada 2026-08-08) e
-`docs/governance/HANDOFF_CODEX.md` para o detalhamento completo (endpoints,
+Ver `docs/ROADMAP.md` (entrada 2026-08-08) e
+`docs/ROADMAP.md` para o detalhamento completo (endpoints,
 testes, decisões de inferência).
 
 ---
@@ -2468,8 +2467,8 @@ testes, decisões de inferência).
 
 **Migrations:** `20260808-000010` a `20260808-000025` (16 arquivos, 20
 tabelas `hr_*`), criadas pelo `AdmDBA` e corrigidas pelo
-`AuditorIntegrador` (achados 1 a 5 de
-`docs/business/BLOCO_6_RH_AUDITORIA.md`). **⚠️ Ainda NÃO aplicadas a
+`revisao tecnica` (achados 1 a 5 de
+`docs/ROADMAP.md`). **⚠️ Ainda NÃO aplicadas a
 nenhum banco** — a implementação backend desta passada foi validada apenas
 por typecheck, suíte unitária (repositórios mockados) e boot real do
 Express; nenhum `INSERT`/`SELECT` real foi executado contra as tabelas.
@@ -2501,7 +2500,7 @@ Migration `20260808-000011` adiciona duas colunas **nullable** e aditivas
 (INTEGER FK → `hr_job_positions.id`, RF-RH-025). Ambas refletidas em
 `server/src/models/Employee.ts`. **`pcd` foi adicionado a
 `SENSITIVE_EMPLOYEE_FIELDS`** (`modules/employees/domain/services/
-employeeSensitiveFields.ts`) — achado 11 da auditoria: como
+employeeSensitiveFields.ts`) — revisao tecnica 11: como
 `GET /api/employees` continua aberto a qualquer autenticado (RF-RH-006),
 sem essa inclusão a condição de PCD (dado de saúde, LGPD art. 5º II)
 ficaria visível para todo mundo assim que a coluna existisse.
@@ -2540,8 +2539,8 @@ do Sequelize é `any` e os testes usam repositório mockado) e só explode em
 produção como `invalid input value for enum ...` — um 500 que o
 `errorHandler` não mapeia para 400.
 
-Ver `docs/governance/HANDOFF_CODEX.md` (entrada 2026-08-09, BLOCO 6 RH) e
-`docs/governance/TODO.md` para endpoints, divergências lei × requisito e
+Ver `docs/ROADMAP.md` (entrada 2026-08-09, BLOCO 6 RH) e
+`docs/ROADMAP.md` para endpoints, divergências lei × requisito e
 riscos residuais.
 
 ---
@@ -2549,7 +2548,7 @@ riscos residuais.
 ## G3 — Reserva de material vinculada à Ordem de Produção (2026-08-09)
 
 **Migration:** `20260809-000026-create-production-order-reservations.cjs`
-(Onda 2 do `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`).
+(Onda 2 do `docs/ROADMAP.md`).
 **Aplicação:** ✅ migration **aplicada ao banco** (confirmado em
 `SequelizeMeta` na auditoria de consistência de 2026-08-10). ⚠️ O **backfill
 `server/src/scripts/backfill/05_production_order_reservations.ts` continua
@@ -2785,7 +2784,7 @@ critério é exatamente o da regra pura
 **Migration:** `20260810-000029-purchase-approval-authority-g11.cjs`
 (**ainda não aplicada** — aplicação é do dono do ambiente).
 **Decisão de negócio:** D-C do dono do produto,
-`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4.
+`docs/ROADMAP.md` §4.
 **Regra em código:** `server/src/modules/purchases/domain/constants.ts`.
 
 ### A regra
@@ -2857,7 +2856,7 @@ Nenhuma linha muda: pedidos e fornecedores já cadastrados assumem o DEFAULT
 (`national` / `false`), preservando o comportamento atual. **Fornecedores
 estrangeiros já cadastrados precisam ser marcados manualmente** pelo
 Suprimentos — não há como inferir isso do dado atual, já que o `cnpj` é
-obrigatório para todos. Registrado em `docs/governance/TODO.md`.
+obrigatório para todos. Registrado em `docs/ROADMAP.md`.
 
 ---
 
@@ -2934,14 +2933,14 @@ COMEX:** processos que já estiverem em `draft` quando a migration subir
 passam a exigir a aprovação da diretoria para embarcar (sem
 grandfathering — decisão consciente: o gate só protege se valer para o
 estoque de processos abertos). Processos já em `shipped` ou adiante não são
-afetados. Registrado em `docs/governance/TODO.md`.
+afetados. Registrado em `docs/ROADMAP.md`.
 
 ---
 
 ## G9 — Baixa de estoque da venda migra da confirmação para a NF-e (2026-08-10)
 
 **Migration:** `20260810-000030-generalize-stock-reservations-for-sales-g9.cjs`
-(Onda 3 do `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`, decisão
+(Onda 3 do `docs/ROADMAP.md`, decisão
 D-A do dono).
 **Status:** ✅ **aplicada em 2026-08-10** (commit `e2a8d7e`, junto com as demais
 pendentes). Os dois bancos estão com as 160 migrations aplicadas.
@@ -3213,7 +3212,7 @@ carga-máquina** na primeira revisão criada pela nova API.
 
 **Migration:** `20260810-000032-create-quality-inspections-g7.cjs`
 **Decisão:** D-H do dono do produto, 2026-08-10
-(`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4) — a empresa
+(`docs/ROADMAP.md` §4) — a empresa
 pretende se certificar ISO 9001, então o registro de inspeção nasce no
 formato que a norma pede, **sem** travar a operação com burocracia que
 ninguém executa.
@@ -3532,7 +3531,7 @@ falsa.
 
 ### Literais de ENUM conferidos contra `pg_enum` antes de escritos
 
-Exigência de `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`
+Exigência de `docs/ROADMAP.md`
 (a classe de defeito que passa por typecheck **e** pela suíte inteira):
 
 - `enum_sales_status` = `quote,confirmed,invoiced,canceled,shipped,partially_invoiced`
@@ -3551,7 +3550,7 @@ Nomes de coluna conferidos em `information_schema.columns`:
 **`sales` não tem coluna de data de entrega prometida.** Sem ela, a demanda só
 pode ser consolidada por produto **no horizonte inteiro, sem baldes de tempo** —
 o MPS semanal que `docs/producao/02-PCP.md` desenha desde sempre depende dessa
-coluna existir. Registrado em `docs/governance/TODO.md` (entrada 2026-08-10 G17),
+coluna existir. Registrado em `docs/ROADMAP.md` (entrada 2026-08-10 G17),
 não implementado: é coluna nova **mais** decisão de negócio (prazo prometido ×
 prazo negociado × prazo confirmado) **mais** tela de venda.
 
@@ -3562,7 +3561,7 @@ prazo negociado × prazo confirmado) **mais** tela de venda.
 **Migration:** `20260810-000036-extend-audit-log-action-enum.cjs`
 (✅ **aplicada em 2026-08-10**, commit `e2a8d7e`).
 **Origem:** achado P0 §2 de
-`docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md`.
+`docs/ROADMAP.md`.
 
 ### O defeito, e por que ele é pior que um 500
 
@@ -3642,7 +3641,7 @@ Degradação declarada em `AUDIT_ACTION_DB_FALLBACK`:
 `permission_change → update`; `cancel`/`close`/`post`/`reverse`/`settle →
 status_change`. Regra que governou a escolha: **nunca mentir de categoria** —
 evento não-mutante só cai em valor não-mutante, senão uma leitura passaria a
-contar como escrita e o relatório de auditoria ficaria pior do que sem a
+contar como escrita e o documento tecnico ficaria pior do que sem a
 linha.
 
 ### Backfill: deliberadamente NÃO feito
@@ -3674,7 +3673,7 @@ inofensivo. Mesmo critério de `20260804-000009` e `20260809-000027`.
 
 **Sem migration** — o defeito era de código, não de schema.
 **Origem:** achado §3 de
-`docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md`.
+`docs/ROADMAP.md`.
 
 `UpdateNonConformityUseCase` gravava `closed_at`. A coluna real de
 `non_conformities` é **`closed_date`** (`DATE`); `closed_at` não existe. O

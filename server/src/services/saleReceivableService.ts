@@ -2,7 +2,7 @@
  * 💵 SaleReceivableService — a conta a receber da venda nasce na NF-e.
  *
  * Gap G13 (2026-08-10, decisão D-A do dono em
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4): as parcelas
+ * `docs/ROADMAP.md` §4): as parcelas
  * de `AccountReceivable` saíram da **confirmação do pedido** e passaram para
  * a **autorização da NF-e**.
  *

@@ -10,7 +10,7 @@
  * ISO 9001:2015 §8.7 e §10.2 exigem essa data — sem ela não há como medir
  * tempo de tratativa nem provar tempestividade em auditoria.
  *
- * A varredura de 2026-08-10 apontou **uma** ocorrência. Ao varrer o módulo,
+ * A revisão técnica de 2026-08-10 apontou **uma** ocorrência. Ao revisar o módulo,
  * apareceu uma **segunda**, no outro caminho de encerramento
  * (`DELETE /api/quality/non-conformities/:id` →
  * `CloseNonConformityUseCase`), que gravava apenas `status = 'closed'`, sem

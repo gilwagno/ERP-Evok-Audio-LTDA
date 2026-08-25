@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Auditoria DBA pos-Bloco 4.3 (docs/governance/TODO.md; CLAUDE.md §
+ * Auditoria DBA pos-Bloco 4.3 (docs/ROADMAP.md; CLAUDE.md §
  * "Precisao Industrial"): corrige `acoustic_test_results.consumed_quantity`,
  * criada em `20260804-000004-add-consumed-quantity-acoustic-tests.cjs` como
  * `NUMERIC(12,4)`, para `NUMERIC(18,6)` — o padrao obrigatorio do projeto

@@ -130,7 +130,7 @@ cadastro ao desembaraço.
 >   de auditoria devolver um pedido de compra alheio).
 >
 > Ver `docs/arquitetura/API.md` §32. Achado **P2-10** de
-> `docs/governance/auditorias/AUDITORIA_CONSISTENCIA_CADEIA_PRODUTO_2026-08-10.md`.
+> `docs/ROADMAP.md`.
 
 ```sql
 -- IMPORTAÇÕES

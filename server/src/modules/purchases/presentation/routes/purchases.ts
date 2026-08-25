@@ -11,7 +11,7 @@ const fiscalController = require('../../../fiscal/presentation/controllers/fisca
  * (mesmos paths, métodos e formato de resposta), agora montado sob o mesmo
  * prefixo `/api/purchases` em `server/index.ts`.
  *
- * RETROFIT `authorizeModule` (docs/governance/TODO.md, Bloco 1.2 retrofit
+ * RETROFIT `authorizeModule` (docs/ROADMAP.md, Bloco 1.2 retrofit
  * geral — substitui `authorize(role)` legado conforme decisão de
  * `docs/business/BUSINESS_RULES.md` §8): a maior parte das rotas pertence
  * ao módulo `compras` (leitura = `view` implicito, escrita comum =

@@ -4,7 +4,7 @@ import type { IProductRepository } from '../../domain/repositories/ProductReposi
 
 /**
  * Use case: saldo de UM produto específico, detalhado por depósito
- * (Bloco 4, docs/governance/TODO.md — pendência
+ * (Bloco 4, docs/ROADMAP.md — pendência
  * `GET /api/products/:id/stock-by-warehouse`).
  *
  * Complementa `GET /api/inventory/warehouse-stock?product_id=` (que cobre o

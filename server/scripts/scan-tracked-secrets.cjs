@@ -11,7 +11,6 @@ const allowedFragments = [
   'dist',
   'tmp',
   '.git',
-  'audit/runs',
 ];
 const contentChecks = [
   /BEGIN [A-Z ]*PRIVATE KEY/,
@@ -20,7 +19,7 @@ const contentChecks = [
   /xox[baprs]-[A-Za-z0-9-]{10,}/,
 ];
 
-const findings = [];
+const pendencias = [];
 const trackedFiles = execFileSync('git', ['ls-files'], {
   cwd: rootDir,
   encoding: 'utf8',
@@ -39,21 +38,21 @@ for (const relativePath of trackedFiles) {
   }
 
   if (blockedFileNames.has(path.basename(relativePath))) {
-    findings.push(`Arquivo sensivel versionado: ${relativePath}`);
+    pendencias.push(`Arquivo sensivel versionado: ${relativePath}`);
     continue;
   }
 
   const content = fs.readFileSync(absolutePath, 'utf8');
   for (const pattern of contentChecks) {
     if (pattern.test(content)) {
-      findings.push(`Possivel segredo em ${relativePath} (${pattern})`);
+      pendencias.push(`Possivel segredo em ${relativePath} (${pattern})`);
       break;
     }
   }
 }
 
-if (findings.length > 0) {
-  console.error(findings.join('\n'));
+if (pendencias.length > 0) {
+  console.error(pendencias.join('\n'));
   process.exit(1);
 }
 

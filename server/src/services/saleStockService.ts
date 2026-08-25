@@ -2,7 +2,7 @@
  * 🚚 SaleStockService — baixa de estoque da venda no momento fiscal correto.
  *
  * Gap G9 (2026-08-10, decisão D-A do dono em
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4): a baixa de
+ * `docs/ROADMAP.md` §4): a baixa de
  * estoque do pedido de venda saiu da **confirmação** e passou para a
  * **autorização da NF-e**.
  *
@@ -199,7 +199,7 @@ export interface RestoreInvoicedStockResult {
  * **D-M — cancelar a NF-e devolve o produto ao estoque.**
  *
  * Decisão do dono em 2026-08-10
- * (`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4): até então
+ * (`docs/ROADMAP.md` §4): até então
  * cancelar uma NF-e autorizada **não devolvia estoque** — comportamento
  * mantido de propósito no G9 para "baixado == faturado" seguir valendo.
  * Cancelou a nota, a mercadoria volta a existir.

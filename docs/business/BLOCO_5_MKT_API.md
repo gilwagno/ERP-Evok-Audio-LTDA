@@ -13,7 +13,7 @@ campanha e aprovação de material.
 
 **Insumos:** `docs/business/BLOCO_5_MKT_REQUISITOS.md` (RF-MKT-001 a
 RF-MKT-040, UC-63 a UC-66, §5 pontos em aberto), `docs/business/
-BLOCO_5_MKT_VERIFICACAO.md` (gaps críticos do commit `2ad27fd`),
+docs/ROADMAP.md` (gaps críticos do commit `2ad27fd`),
 `server/src/modules/marketing/` (código atual), `server/src/modules/
 clients/` (padrão de criação/consulta de `Client`, reaproveitado via
 adapter — nunca Sequelize direto), `server/src/modules/ti/application/
@@ -210,7 +210,7 @@ módulo:**
 | Antes (`2ad27fd`) | Depois (este contrato) | Motivo |
 |---|---|---|
 | `POST /leads/:id/status` aceita `status='converted'` + `converted_to_customer_id` opcional | `POST /leads/:id/status` **rejeita** `status='converted'` (422, orienta a usar `/convert`); conversão só via `POST /leads/:id/convert`, transacional e com cliente obrigatório | RF-MKT-001/002/003, achado 2.1 da verificação |
-| Campo `converted_to_customer_id` | **Mantido sem rename** (mesmo nome, mesmo tipo, mesma FK `clients.id`) — correção de nomenclatura deste contrato: uma passada anterior deste documento havia proposto renomear para `converted_client_id` no payload da API, mas a coluna já existe em produção desde `20260807-000210` com FK e índice ativos (`AdmDBA`, `docs/business/BLOCO_5_MKT_MODELO_DADOS.md` §0); rejeitado explicitamente pelo `AuditorIntegrador` para não introduzir um rename disruptivo sem necessidade funcional nem divergência de nome entre Requisito/Banco/API | Alinhamento Requisito↔Banco↔API — nome definitivo em todas as três camadas é `converted_to_customer_id` |
+| Campo `converted_to_customer_id` | **Mantido sem rename** (mesmo nome, mesmo tipo, mesma FK `clients.id`) — correção de nomenclatura deste contrato: uma passada anterior deste documento havia proposto renomear para `converted_client_id` no payload da API, mas a coluna já existe em produção desde `20260807-000210` com FK e índice ativos (`AdmDBA`, `docs/business/BLOCO_5_MKT_MODELO_DADOS.md` §0); rejeitado explicitamente pelo `revisao tecnica` para não introduzir um rename disruptivo sem necessidade funcional nem divergência de nome entre Requisito/Banco/API | Alinhamento Requisito↔Banco↔API — nome definitivo em todas as três camadas é `converted_to_customer_id` |
 | `PUT /campaigns/:id` aceita `leads_generated`/`conversions`/`roi` | Removidos de `updateCampaignSchema`/`createCampaignSchema` — envio rejeita com 400 (`.strict()` já barra chave desconhecida) | RF-MKT-006 |
 | `campaign.budget` (campo único) | Substituído por `budget_requested`/`budget_approved`/`budget_approval_status`/`budget_approved_by`/`budget_approved_at` | RF-MKT-030 |
 | `POST /materials` aceita `approved: true` | `approved` removido do payload de criação — todo material nasce `false` | RF-MKT-039 |

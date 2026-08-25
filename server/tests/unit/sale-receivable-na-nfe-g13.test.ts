@@ -3,7 +3,7 @@
  * passa para a AUTORIZACAO DA NF-e; e nenhuma parcela nasce paga.
  *
  * Base normativa (decisao D-A do dono,
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4; pesquisa em
+ * `docs/ROADMAP.md` §4; pesquisa em
  * `docs/business/PESQUISA_NORMATIVA_CADEIA_PRODUTO_2026-08-09.md`,
  * Decisao 6-C):
  *

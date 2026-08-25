@@ -10,7 +10,7 @@ import { ACCESS_MODULES } from '../../src/shared/domain/accessModules';
  * navegação do ERP agrupava departamentos inexistentes ("Logística",
  * "Gestão", "Qualidade & Engenharia"), fundindo áreas reais da fábrica. O
  * levantamento de impacto (§7 de
- * `docs/governance/auditorias/AUDITORIA_AMPLA_2026-08-11.md`) mostrou que a
+ * `docs/ROADMAP.md`) mostrou que a
  * causa não foi desatenção pontual: **nada ligava** a estrutura declarada em
  * `server/src/config/seeds.ts` e no organograma
  * (`docs/administrativo/05-ORGANOGRAMA_EXECUTIVO.md`) ao código que a

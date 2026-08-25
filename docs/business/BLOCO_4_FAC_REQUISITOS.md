@@ -3,13 +3,13 @@
 **Departamento:** 17 — Facilities, conforme `docs/00-ESTRUTURA_ORGANIZACIONAL.md`.
 **Natureza deste documento:** **correção e complementação**, não greenfield. O
 módulo já existe em produção parcial (commit `2ad27fd`) e foi auditado com
-veredito **GAPS CRÍTICOS** — ver `docs/business/BLOCO_4_FAC_VERIFICACAO.md`
+veredito **GAPS CRÍTICOS** — ver `docs/ROADMAP.md`
 (14 de 17 regras do brief não atendidas, decisão arquitetural D-2 violada).
 Este documento não repete a auditoria; parte dela como fato consumado e
 formaliza o que precisa mudar.
 **Insumos:** `docs/business/briefs/BRIEF_FAC_2026-08-06.md` (17 regras
 BR-FAC-001…017, 5 processos P-FAC-01…05, decisões D-1…D-4),
-`docs/business/BLOCO_4_FAC_VERIFICACAO.md` (auditoria regra-a-regra),
+`docs/ROADMAP.md` (revisao regra-a-regra),
 código real em `server/src/modules/facilities/`, `server/src/models/
 Facility*.ts`, migration `20260807-000200-create-facilities-module.cjs`,
 `docs/administrativo/03-FACILITIES.md`.
@@ -65,7 +65,7 @@ BR-FAC-015 do brief. Ver §5.1.
 
 Cada RF referencia o processo do brief (P-FAC-01…05), a regra de negócio
 `BR-FAC-NNN` aplicável e, quando pertinente, o achado da verificação
-(`BLOCO_4_FAC_VERIFICACAO.md`) que o motiva.
+(`docs/ROADMAP.md`) que o motiva.
 
 ### 1.1 Refatoração da Frota — Veículo como extensão de `Asset` (D-2, P0)
 
@@ -188,7 +188,7 @@ Cada RF referencia o processo do brief (P-FAC-01…05), a regra de negócio
 | RF-FAC-060 | Toda ação de escrita neste módulo passa a gerar trilha de auditoria (`AuditLog`), no mesmo padrão adotado pelos módulos SST/TI/Jurídico — a primeira entrega não confirma isso explicitamente; deve ser verificado/corrigido junto com o restante | P1 | RNF geral §2 |
 
 **Total: 60 RF-FAC catalogados** (38 P0, 17 P1, 5 P2 — contagem corrigida
-pelo `AuditorIntegrador` em 2026-08-07 após recontagem linha a linha da
+pelo `revisao tecnica` em 2026-08-07 após recontagem linha a linha da
 coluna "Prioridade" de cada tabela acima; a versão original deste documento
 citava "37 P0, 19 P1, 4 P2", que não batia com a soma das linhas de fato —
 ver nota de reconciliação em §7).
@@ -596,7 +596,7 @@ definição de EPIs obrigatórios (SST). Nenhum RF acima cobre esses itens.
 
 ## 7. Priorização Consolidada
 
-**Nota de reconciliação (`AuditorIntegrador`, 2026-08-07):** os totais
+**Nota de reconciliação (`revisao tecnica`, 2026-08-07):** os totais
 abaixo foram recontados linha a linha contra a coluna "Prioridade" de cada
 tabela de RF em §1 (não apenas contra este resumo narrativo, que havia
 perdido `RF-FAC-042` na passagem para P1 apesar de a tabela de origem, §1.8,
@@ -666,7 +666,7 @@ formal (UC-63) antes da modelagem definitiva dessas duas tabelas, caso o
 
 - `docs/business/briefs/BRIEF_FAC_2026-08-06.md` — brief de domínio
   (insumo primário).
-- `docs/business/BLOCO_4_FAC_VERIFICACAO.md` — auditoria regra-a-regra que
+- `docs/ROADMAP.md` — revisao regra-a-regra que
   motivou esta correção (GAPS CRÍTICOS).
 - `docs/business/BLOCO_1_SST_REQUISITOS.md`,
   `docs/business/BLOCO_2_TI_REQUISITOS.md`,

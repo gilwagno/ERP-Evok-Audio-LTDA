@@ -1,6 +1,6 @@
 /**
  * Testes de invariante pendentes do Bloco 4 (Multiplos Depositos, UC-42) —
- * `docs/governance/TODO.md`.
+ * `docs/ROADMAP.md`.
  *
  * Cobre os 4 itens que estavam marcados `[ ]` na secao "4.x Testes de
  * invariante" do Bloco 4:

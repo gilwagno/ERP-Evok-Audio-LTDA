@@ -6,7 +6,7 @@
  * `ConcludeAdmissionProcessUseCase` (abertura do primeiro período, na mesma
  * transação da admissão) e, futuramente, por um job de aniversário de 12
  * meses (mecanismo de agendamento NÃO implementado nesta passada P0 — ver
- * nota no HANDOFF_CODEX; o contrato de API já delega essa decisão ao
+ * nota no documentacao operacional; o contrato de API já delega essa decisão ao
  * programador, §8.1).
  *
  * @module modules/rh/application/use-cases/vacation/OpenVacationAccrualPeriodUseCase

@@ -5,8 +5,8 @@
  * projeto (`server/src/config/seeds.ts` → `DEPARTMENTS`, 17 registros,
  * códigos 01–17).
  *
- * ORIGEM DO PROBLEMA (ver docs/database/AUDITORIA_DEPARTAMENTOS_2026-08-06.md):
- * a auditoria de 2026-08-06 encontrou a tabela `departments` **vazia** (0
+ * ORIGEM DO PROBLEMA (ver docs/ROADMAP.md):
+ * a revisao tecnica de 2026-08-06 encontrou a tabela `departments` **vazia** (0
  * linhas) no banco `erp_evok_audio` local, apesar de `users` já ter 54
  * linhas (a maioria fixtures de teste RBAC/e2e criadas por scripts que
  * bateram na API local, ex.: "Almoxarife RBAC", "Vendedor Sem Produtos").

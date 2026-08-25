@@ -2,7 +2,7 @@
 
 /**
  * G11 — alçada de aprovação de pedido de compra (decisão D-C do dono do
- * produto em 2026-08-10, `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`
+ * produto em 2026-08-10, `docs/ROADMAP.md`
  * §4).
  *
  * A regra é por ORIGEM, não só por valor: nacional até R$ 500.000 segue
@@ -37,7 +37,7 @@
  * hoje é preservado. Se já existirem fornecedores estrangeiros cadastrados,
  * marcá-los é ação manual do Suprimentos — não há como inferir isso do dado
  * atual (o `cnpj` é obrigatório mesmo para eles). Registrado como risco
- * residual em `docs/governance/TODO.md`.
+ * residual em `docs/ROADMAP.md`.
  *
  * ⚠️ `comment:` NÃO é usado em `addColumn` (corrompe o SQL gerado com
  * parênteses neste projeto) — os comentários vão em `COMMENT ON COLUMN`.

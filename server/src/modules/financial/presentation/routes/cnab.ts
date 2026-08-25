@@ -6,9 +6,9 @@ const cnabController = require('../controllers/cnabController');
 
 /**
  * Rotas da Cobrança CNAB 240 v1 (remessa/retorno) — pendência "CNAB
- * (boleto/remessa/retorno)" de `docs/governance/TODO.md`. Emissão visual do
+ * (boleto/remessa/retorno)" de `docs/ROADMAP.md`. Emissão visual do
  * boleto (PDF) fica FORA desta v1 (pendência futura registrada em
- * `docs/governance/TODO.md`).
+ * `docs/ROADMAP.md`).
  *
  * Montado como sub-router em `server/src/modules/financial/presentation/routes/finance.ts`
  * sob `/cnab`, dentro do mesmo prefixo `/api/finance` já registrado em

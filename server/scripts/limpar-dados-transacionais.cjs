@@ -82,7 +82,7 @@
  * A recusa por `NODE_ENV` cobre o deploy de produção; **não cobre** a estação
  * de trabalho de um desenvolvedor ou de um agente automatizado apontando para
  * o banco real fora do NODE_ENV de produção. Residual registrado em
- * `coretriad/governance/RISK_CLASS-RC-PROC-01_CONTENCAO_POR_DISCIPLINA.md`
+ * `docs/ROADMAP.md`
  * (`CE-03`) — recomendação de reforço (checar sufixo `_test`/`_ci` em
  * `DB_NAME`, como `run-api-suite.cjs`) é decisão de engenharia do dono, não
  * implementada por esta nota.

@@ -1,7 +1,7 @@
 /**
  * Rotas do modulo production.
  *
- * RETROFIT `authorizeModule` (docs/governance/TODO.md, Bloco 1.2 retrofit
+ * RETROFIT `authorizeModule` (docs/ROADMAP.md, Bloco 1.2 retrofit
  * geral — substitui `authorize(role)` legado conforme decisão de
  * `docs/business/BUSINESS_RULES.md` §8): rotas de OP (Ordem de Produção)
  * mapeiam para o módulo `producao` (leitura = `view` implicito, escrita

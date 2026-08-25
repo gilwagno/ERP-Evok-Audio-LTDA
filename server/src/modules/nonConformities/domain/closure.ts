@@ -22,7 +22,7 @@
  * tempestividade em auditoria. Centralizar aqui garante que os dois caminhos
  * (e qualquer terceiro que apareca) gravem o MESMO conjunto de campos.
  *
- * Ver `docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md` §3.
+ * Ver `docs/ROADMAP.md` §3.
  */
 
 /** Status terminal de encerramento de uma RNC (`non_conformities.status`). */

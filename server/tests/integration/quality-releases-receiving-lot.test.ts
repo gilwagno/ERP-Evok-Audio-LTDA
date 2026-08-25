@@ -3,7 +3,7 @@ import { api, approverToken, authToken, hasIntegrationPrerequisites, mintToken }
 const describeIntegration = hasIntegrationPrerequisites() ? describe : describe.skip;
 
 /**
- * Fecha o item pendente do Bloco 1 (`docs/governance/TODO.md`, Bloco 1.5):
+ * Fecha o item pendente do Bloco 1 (`docs/ROADMAP.md`, Bloco 1.5):
  * "Teste E2E: Qualidade libera lote criado pelo Recebimento (permissao
  * avaliada pelo modulo da acao, nao pela origem do dado — UC-37)".
  *

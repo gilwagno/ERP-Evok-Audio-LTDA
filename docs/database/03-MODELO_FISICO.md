@@ -11,7 +11,7 @@ seção "Schema Strategy & Migrations (ADR-DB-001)".
 >
 > `erp_evok_audio` é o banco classificado **PRODUÇÃO REAL** por decisão
 > humana explícita (`APR-2026-016`), e a **regra permanente de segurança de
-> dado real** (`coretriad/states/ERP-LEGACY-001/PROJECT_STATE.md`) proíbe
+> dado real** (`docs/ROADMAP.md`) proíbe
 > qualquer agente de executar comando que abra conexão com ele, mesmo
 > somente leitura. Os comandos desta seção são **introspecção de schema**
 > (`pg_dump --schema-only`, `SELECT` em `information_schema`), não operação
@@ -21,7 +21,7 @@ seção "Schema Strategy & Migrations (ADR-DB-001)".
 > que precise regenerar este artefato a partir do banco real pode substituir
 > o nome do banco manualmente — mas o exemplo versionado aqui nunca deve
 > apontar por padrão para dado real. Referência: `APR-2026-016` +
-> `AUD-PROC-CUSTODIA-01`.
+> `controle de execucao segura`.
 
 `docs/database/schema.sql` (anexo deste diretório) é o resultado literal
 de:

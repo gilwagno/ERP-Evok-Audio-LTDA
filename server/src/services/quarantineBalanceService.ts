@@ -43,9 +43,8 @@
  * ## Invariante defensiva
  *
  * O desconto é sempre `max(0, físico − retido)`. Sem esse clamp, um desvio
- * de dado entre `lot_controls` e `products.quantity` (que existe: ver
- * `docs/governance/` sobre o drift de schema/saldo) produziria disponibilidade
- * NEGATIVA e MRP planejando quantidades absurdas.
+ * de dado entre `lot_controls` e `products.quantity` produziria
+ * disponibilidade NEGATIVA e MRP planejando quantidades absurdas.
  *
  * @module services/quarantineBalanceService
  */

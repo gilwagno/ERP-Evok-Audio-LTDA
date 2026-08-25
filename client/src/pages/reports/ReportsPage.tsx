@@ -48,7 +48,7 @@ function isReportTab(value: string | null): value is ReportTab {
  * departamentos**, e sem escopo ela entrega a área errada: quem clicava em
  * "Relatórios de Compras" caía numa página que também oferecia as abas
  * Produção, OEE, Custos e Financeiro — a mesma mistura departamental que a
- * auditoria de 2026-08-11 apontou no menu (F1–F3), um nível mais fundo.
+ * revisao tecnica de 2026-08-11 apontou no menu (F1–F3), um nível mais fundo.
  *
  * Regra: com `?tab=` na URL (que é como todo item de menu chega aqui), só
  * aparecem as abas **do departamento daquela aba**. Sem `?tab=` — entrada
@@ -156,7 +156,7 @@ function EmptyRow({ colSpan, text }: { colSpan: number; text: string }) {
 /**
  * Relatórios de manufatura, compras e custos (item 9 do levantamento).
  *
- * Bloco E (`docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md`): decisão
+ * Bloco E (`docs/ROADMAP.md`): decisão
  * técnica de manter uma única página com abas (em vez de 3 páginas
  * separadas) — os 3 relatórios compartilham quase todo o layout
  * (tiles/tabelas/período), e o backend já expõe os módulos de RBAC

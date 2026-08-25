@@ -25,7 +25,7 @@
  * pelo dono, o ocupante não. O banco não inventa diretor.
  *
  * Criado pela migration `20260811-000043-create-directorates-hierarchy.cjs`
- * (achado F-6 de `docs/governance/auditorias/AUDITORIA_AMPLA_2026-08-11.md`).
+ * (achado F-6 de `docs/ROADMAP.md`).
  */
 
 import { DataTypes } from 'sequelize';

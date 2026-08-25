@@ -1,6 +1,6 @@
 /**
  * Teste de guarda (anti-regressão) do retrofit `authorizeModule` (Bloco
- * 1.2, `docs/governance/TODO.md`): garante que todo arquivo de rota de
+ * 1.2, `docs/ROADMAP.md`): garante que todo arquivo de rota de
  * módulo de negócio em `src/modules/*​/presentation/routes/*.ts` usa o
  * middleware `authorizeModule` do novo modelo de Perfis de Acesso
  * (`docs/business/BUSINESS_RULES.md` §1/§4/§8 — decisão de SUBSTITUIR o
@@ -24,7 +24,7 @@
  *   `BUSINESS_RULES.md` §1 (`categories`, `departments`, `employees`,
  *   `fiscal`, `maintenance`, `serviceOrders`): fora do escopo desta
  *   tarefa — ver pendência de RH/`rh` anotada em `BUSINESS_RULES.md` §1 e
- *   em `docs/governance/TODO.md`.
+ *   em `docs/ROADMAP.md`.
  *
  * Este teste é propositalmente simples (leitura de arquivo + regex/grep),
  * sem precisar montar o Express nem mockar controllers — serve apenas

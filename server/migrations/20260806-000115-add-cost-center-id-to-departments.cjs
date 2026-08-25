@@ -2,7 +2,7 @@
 
 /**
  * Centro de custo automático na AP de compras — pendência "centro de custo
- * automático na AP de compras" de `docs/governance/TODO.md`.
+ * automático na AP de compras" de `docs/ROADMAP.md`.
  *
  * Adiciona `cost_center_id` (nullable, FK `ON DELETE SET NULL`) em
  * `departments`: de-para simples departamento → centro de custo, usado por

@@ -3,7 +3,7 @@
 **Status**: ✅ Implementado (2026-08-07) — backend completo em
 `server/src/modules/legal/`, endpoints reais em `/api/legal/*`, tela web
 `/legal` (aba Propriedade Intelectual). Ver
-`docs/governance/HANDOFF_CODEX.md` seção "Módulo Jurídico" para o handoff
+`docs/ROADMAP.md` seção "Módulo Jurídico" para o handoff
 completo da implementação.
 
 ## Ativos de Propriedade Intelectual da EVOK ÁUDIO

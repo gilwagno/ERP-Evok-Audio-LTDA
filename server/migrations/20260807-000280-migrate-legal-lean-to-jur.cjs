@@ -8,7 +8,7 @@
  * 3 completo (`jur_*`, migrations `20260807-000260` a `20260807-000271`).
  *
  * Segue à risca o plano de substituição de
- * `docs/business/BLOCO_3_JUR_AUDITORIA.md` §6.2:
+ * `docs/ROADMAP.md` §6.2:
  *
  * 1. COPIA (nunca move) os dados das 4 tabelas antigas para as `jur_*`
  *    equivalentes, com tradução explícita de enum PT-BR → inglês e

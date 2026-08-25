@@ -2,7 +2,7 @@
 
 /**
  * CNAB 240 (Cobrança) v1 — pendência "CNAB (boleto/remessa/retorno)" de
- * `docs/governance/TODO.md`.
+ * `docs/ROADMAP.md`.
  *
  * Cria `cnab_remittances` (um registro por arquivo de remessa gerado — ver
  * `server/src/models/CnabRemittance.ts`).

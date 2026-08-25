@@ -4,8 +4,8 @@
  * BLOCO 3 JUR (departamento 16) — UC-52, RF-JUR-001 a 011, BR-JUR-001 a 007.
  *
  * Cria `jur_contracts`, núcleo do módulo Jurídico. Prefixo de tabela `jur_`
- * ADOTADO (correção da auditoria cruzada `AuditorIntegrador`,
- * `docs/business/BLOCO_3_JUR_AUDITORIA.md`): a primeira versão desta
+ * ADOTADO (correcao tecnica `revisao tecnica`,
+ * `docs/ROADMAP.md`): a primeira versão desta
  * migration criava a tabela como `contracts`, sem prefixo, alegando não
  * colisão com nada existente — decisão revertida porque o precedente real
  * e forte do projeto é PREFIXAR toda tabela nova de módulo (`sst_*` no

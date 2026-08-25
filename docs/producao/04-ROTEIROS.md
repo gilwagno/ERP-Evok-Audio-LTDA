@@ -137,7 +137,7 @@ daquela OP). O que muda é o que a fábrica passa a executar dali para frente.
 que amarre uma OP a uma revisão específica de roteiro. Relatórios derivados
 (carga-máquina) usam sempre a revisão **ativa no momento da consulta**. Amarrar
 a OP à revisão vigente na liberação é decisão do dono do produto — registrada em
-`docs/governance/TODO.md`.
+`docs/ROADMAP.md`.
 
 > **Mitigação parcial entregue no G4 (2026-08-10), sem migration.** Ao liberar
 > a OP, cada etapa do roteiro ativo vira uma linha de
@@ -267,7 +267,7 @@ tinha `cost_per_hour = 0`.
 - ✅ `cost_per_hour` passou a ser configurável em `POST`/`PUT /api/work-centers`
   (entregue junto com o G4 — antes só existia por SQL direto).
 - ⚠️ `default_labor_rate_per_hour` **continua sem API**. Etapa de apontamento
-  sem centro de trabalho depende dele. Registrado em `docs/governance/TODO.md`.
+  sem centro de trabalho depende dele. Registrado em `docs/ROADMAP.md`.
 
 ### Janela de transição
 
@@ -309,7 +309,7 @@ Regras puras: `server/src/modules/production/domain/productionTrackingRules.ts`.
 >   consumíveis por operação.
 >
 > Achado **P2-10** de
-> `docs/governance/auditorias/AUDITORIA_CONSISTENCIA_CADEIA_PRODUTO_2026-08-10.md`.
+> `docs/ROADMAP.md`.
 
 ```sql
 -- ROTEIROS DETALHADOS (expansão do manufacturing_routes)

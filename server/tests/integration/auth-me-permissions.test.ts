@@ -27,7 +27,7 @@ function mintToken(user: { id: number; passwordVersion?: number | null }): strin
 }
 
 /**
- * Fecha o item pendente do Bloco 1 (`docs/governance/TODO.md`, Bloco 1.5):
+ * Fecha o item pendente do Bloco 1 (`docs/ROADMAP.md`, Bloco 1.5):
  * "Teste: Dashboard retorna apenas cards dos modulos do perfil (UC-38)".
  *
  * Reinterpretacao deliberada do item: "Dashboard retorna apenas cards dos

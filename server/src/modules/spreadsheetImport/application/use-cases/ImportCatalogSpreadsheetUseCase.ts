@@ -51,7 +51,7 @@ export interface ImportCatalogSpreadsheetInput {
    * Id do usuário autenticado, **sempre** vindo de `req.user.id`.
    *
    * Nunca aceito do corpo da requisição: é a regra P0 de anti-spoofing de
-   * identidade da auditoria de 2026-08-02 (remediação 3.1). Ele vira o
+   * identidade da revisao tecnica de 2026-08-02 (remediação 3.1). Ele vira o
    * `created_by` das estruturas criadas.
    */
   usuarioId: number;

@@ -58,7 +58,7 @@ async function executar(
     const relatorio: RelatorioImportacao = await useCase.execute({
       arquivoProdutos: arquivo(req, CAMPO_ARQUIVO_PRODUTOS),
       arquivoEstrutura: arquivo(req, CAMPO_ARQUIVO_ESTRUTURA),
-      // Anti-spoofing (remediação 3.1 da auditoria de 2026-08-02): quem
+      // Anti-spoofing (remediação 3.1 da revisao tecnica de 2026-08-02): quem
       // importou vem SEMPRE do JWT, nunca do corpo da requisição.
       usuarioId: req.user.id,
       modo,

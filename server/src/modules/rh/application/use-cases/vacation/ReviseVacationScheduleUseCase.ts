@@ -8,11 +8,10 @@
  * (`superseded_by_id`, `revision_reason`) e um trigger que bloqueia
  * `DELETE` — mas a tabela de endpoints de §8.1 **não lista nenhuma rota**
  * capaz de executar essa revisão. Sem ela, RF-RH-040 (P0) ficaria sem
- * implementação possível. Reportado no HANDOFF_CODEX como lacuna do
- * contrato de API (mesma classe dos gaps de `aso-confirmation` já
- * registrados na passada 1).
+ * implementação possível. Mantido como complemento do contrato de API, na
+ * mesma classe do endpoint de confirmação de ASO.
  *
- * Semântica de nomes (achado 9 da auditoria cruzada — divergência
+ * Semântica de nomes (achado 9 da revisao tecnica — divergência
  * payload × coluna, mapeada linha a linha, sem assumir 1:1):
  * `superseded_schedule_id` (payload) → `superseded_by_id` (coluna, e o
  * sentido é invertido: a coluna vive no registro ANTIGO e aponta para o

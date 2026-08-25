@@ -1,7 +1,7 @@
 /**
  * Rotas do modulo de rastreabilidade industrial.
  *
- * RETROFIT `authorizeModule('rastreabilidade')` (docs/governance/TODO.md,
+ * RETROFIT `authorizeModule('rastreabilidade')` (docs/ROADMAP.md,
  * Bloco 1.2 retrofit geral — módulo de leitura, concedido explicitamente
  * aos perfis que precisam rastrear ponta a ponta, ver
  * `docs/business/BUSINESS_RULES.md` §6.3): todas as rotas exigem `view`

@@ -4,7 +4,7 @@
  * BLOCO 5 MKT (correção) — RF-MKT-035/036 (BR-MKT-012).
  *
  * Adiciona o campo estrutural de consentimento LGPD ao lead — a
- * verificação (`BLOCO_5_MKT_VERIFICACAO.md` §2.4) apontou que sua
+ * revisao tecnica (`docs/ROADMAP.md` §2.4) apontou que sua
  * ausência já era um problema ("hoje seria necessária uma nova migration
  * para adicionar"): esta é exatamente essa migration.
  *

@@ -7,7 +7,7 @@ const QualityRepository = require('../../domain/repositories/QualityRepository')
 // registra a tabela na instância, então tudo funciona — o que falta são as
 // ASSOCIAÇÕES (`belongsTo` de lote/inspetor/RNC). Por isso nenhuma consulta
 // deste repositório usa `include`; ela devolveria erro de alias inexistente.
-// Registro em `models/index.ts` pendente, reportado em `docs/governance/TODO.md`.
+// Registro em `models/index.ts` pendente, reportado em `docs/ROADMAP.md`.
 const QualityInspection = require('../../../../models/QualityInspection');
 const { LotControl } = require('../../../../models/index');
 

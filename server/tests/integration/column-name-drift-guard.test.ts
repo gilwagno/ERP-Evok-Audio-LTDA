@@ -9,7 +9,7 @@
  * o dado simplesmente **não é gravado**.
  *
  * Caso catalogado e ainda aberto (ver
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`):
+ * `docs/ROADMAP.md`):
  * `UpdateNonConformityUseCase` grava `closed_at`, mas a coluna real de
  * `non_conformities` é `closed_date` — **toda RNC fechada fica sem data de
  * fechamento**, e nada acusa.
@@ -45,7 +45,7 @@ const MODULES_DIR = path.join(SERVER_DIR, 'src', 'modules');
  */
 const KNOWN_NON_ATTRIBUTE_KEYS: Array<{ file: RegExp; key: string; reason: string }> = [
   // Vazio de propósito. Ao adicionar, registre também em
-  // docs/governance/TODO.md com prazo de resolução.
+  // docs/ROADMAP.md com prazo de resolução.
 ];
 
 function isKnownKey(file: string, key: string): boolean {

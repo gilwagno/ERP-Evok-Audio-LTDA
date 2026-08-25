@@ -18,7 +18,7 @@ function capitalize(text: string): string {
 
 /**
  * Home por Perfil (workspace por papel) — substitui o `DashboardPage`
- * executivo como rota `/` (`docs/governance/HANDOFF_CODEX.md`). Monta dinamicamente os
+ * executivo como rota `/` (`docs/ROADMAP.md`). Monta dinamicamente os
  * cards de `widgetRegistry.tsx` filtrados pelos módulos do perfil do usuário
  * logado (`hasModuleAccess`, UC-34), na mesma lógica de fallback de
  * segurança já usada pelo menu (`AppLayout`) e pelo painel executivo: role

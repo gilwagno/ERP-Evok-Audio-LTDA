@@ -2,7 +2,7 @@
 
 /**
  * Bloco A do TODO de reorganizacao de departamentos
- * (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md, secao 4):
+ * (docs/ROADMAP.md, secao 4):
  * "produto digital" cobre licenca/software comprado — decisao do dono:
  * licenca perpetua/multianual de alto valor e capitalizada como
  * intangivel, mesmo tratamento de Ativo fisico (pratica de mercado).

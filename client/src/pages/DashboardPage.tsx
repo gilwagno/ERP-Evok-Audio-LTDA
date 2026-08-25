@@ -14,7 +14,7 @@ import { Badge } from '@/components/ui/badge';
 
 /**
  * Painel executivo (KPIs consolidados + estoque baixo + atalhos). Extraído
- * como componente próprio (Home por Perfil, `docs/governance/HANDOFF_CODEX.md`) para
+ * como componente próprio (Home por Perfil, `docs/ROADMAP.md`) para
  * ser reaproveitado tanto na rota dedicada `/dashboard` (link direto, sem
  * saudação duplicada) quanto como widget `kpis-executivos` da Home
  * (`client/src/pages/home/widgetRegistry.tsx`), restrito a admin/financial.

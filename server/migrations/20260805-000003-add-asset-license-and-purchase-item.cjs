@@ -2,7 +2,7 @@
 
 /**
  * Bloco A do TODO de reorganizacao de departamentos
- * (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md, secoes 3 e 4):
+ * (docs/ROADMAP.md, secoes 3 e 4):
  *
  * - `license_expires_at` (DATE nullable): data de vencimento da licenca,
  *   usada apenas quando `asset_type = 'license'` (ver migration

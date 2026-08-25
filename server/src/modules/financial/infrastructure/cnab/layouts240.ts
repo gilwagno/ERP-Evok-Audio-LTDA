@@ -22,7 +22,7 @@
  * padronizadas pela FEBRABAN. Este layout NÃO foi validado byte-a-byte
  * contra um arquivo de retorno real emitido por um banco — antes de usar em
  * produção, validar com um arquivo de teste/homologação do banco
- * efetivamente contratado (registrado em `docs/governance/TODO.md`).
+ * efetivamente contratado (registrado em `docs/ROADMAP.md`).
  *
  * @module modules/financial/infrastructure/cnab/layouts240
  */

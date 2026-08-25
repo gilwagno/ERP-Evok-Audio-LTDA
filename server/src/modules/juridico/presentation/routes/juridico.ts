@@ -16,7 +16,7 @@
  * `jur_contract_approvals`).
  *
  * SUBSTITUI o módulo Jurídico enxuto (`/api/legal`, commit `2ad27fd`) — ver
- * plano de substituição em `docs/business/BLOCO_3_JUR_AUDITORIA.md` §6.
+ * plano de substituição em `docs/ROADMAP.md` §6.
  *
  * RBAC: `authorizeModule('juridico', ...)` bloqueando a rota inteira em
  * TODAS as rotas (desenho mais restritivo do projeto, igual a `sst`/`ti` —

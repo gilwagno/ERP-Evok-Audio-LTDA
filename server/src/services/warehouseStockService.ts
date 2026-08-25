@@ -4,7 +4,7 @@
  * Complementa `inventoryService.ts` (que continua sendo a fonte de
  * verdade de `products.quantity`, usada por MRP e telas legadas) com o
  * dual-write obrigatório em `ProductWarehouseStock` (Bloco 4,
- * docs/governance/TODO.md; docs/business/BUSINESS_RULES.md §12).
+ * docs/ROADMAP.md; docs/business/BUSINESS_RULES.md §12).
  *
  * INVARIANTE (BUSINESS_RULES.md §12 item 3, obrigatória e testável):
  *   saldo_total(produto) = SOMA(quantity) de ProductWarehouseStock do

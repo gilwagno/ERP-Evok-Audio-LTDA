@@ -34,7 +34,7 @@
  *
  * ⚠️ A migration `20260810-000037` **não foi aplicada** ao banco de
  * desenvolvimento (aplicar migrations está bloqueado por permissão do
- * ambiente — ver `docs/governance/TODO.md`). Registrar o model é inócuo até
+ * ambiente — ver `docs/ROADMAP.md`). Registrar o model é inócuo até
  * lá (Sequelize não valida contra o banco em tempo de `define`), mas nenhuma
  * consulta a `master_production_plans` funciona antes de a migration rodar.
  */

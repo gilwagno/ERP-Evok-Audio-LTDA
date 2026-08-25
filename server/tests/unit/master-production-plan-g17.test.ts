@@ -1,7 +1,7 @@
 /**
  * G17 — Plano Mestre de Produção (MPS): a camada de decisão entre a carteira
  * de pedidos e a ordem de produção (decisão D-F do dono do produto,
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4).
+ * `docs/ROADMAP.md` §4).
  *
  * O que estas suítes provam:
  *
@@ -27,7 +27,7 @@
  * ⚠️ Todo teste de erro afirma `details.rule === 'G17'`. Sem isso, um mock
  * incompleto que derrubasse o caso de uso com `TypeError` faria o teste passar
  * pelo motivo errado — a classe de defeito catalogada em
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`.
+ * `docs/ROADMAP.md`.
  *
  * @module tests/unit/master-production-plan-g17
  */

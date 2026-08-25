@@ -178,7 +178,7 @@ class ChangeProductionOrderStatusUseCase extends UseCase<ChangeProductionOrderSt
    * ativo. Apontamento criado a mao (`POST /api/production-orders/:id/tracking`
    * sem `production_route_step_id`) e OP liberada quando o produto ainda nao
    * tinha roteiro continuam sem o vinculo. Reconstituir 100% dos casos exige a
-   * coluna — ver `docs/governance/TODO.md`.
+   * coluna — ver `docs/ROADMAP.md`.
    *
    * ## Idempotencia
    *

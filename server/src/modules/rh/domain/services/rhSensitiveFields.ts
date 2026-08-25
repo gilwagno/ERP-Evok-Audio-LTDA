@@ -4,11 +4,11 @@
  *
  * ## Decisão normativa do dono do produto (2026-08-09) — fecha o achado 10
  *
- * `docs/business/BLOCO_6_RH_AUDITORIA.md` achado 10 e
+ * `docs/ROADMAP.md` achado 10 e
  * `docs/business/BLOCO_6_RH_API.md` §0/§21-4 deixaram em aberto o conflito
  * de o nível `rh:approve` significar duas coisas não relacionadas
  * (autorizar ação de alto impacto × ler dado sensível). O dono do produto
- * escolheu a **Opção C** recomendada pelo `AuditorIntegrador`:
+ * escolheu a **Opção C** recomendada pelo `revisao tecnica`:
  *
  * 1. `rh:approve` fica **exclusivamente** para as 2 ações de alto impacto
  *    (concluir demissão — RF-RH-022; decidir rescisão de contrato de

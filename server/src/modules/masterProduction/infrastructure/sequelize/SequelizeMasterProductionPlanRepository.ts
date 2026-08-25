@@ -13,7 +13,7 @@
  *
  * Todos foram conferidos contra o banco real (`information_schema.columns` e
  * `pg_enum`) antes de escritos, conforme
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`:
+ * `docs/ROADMAP.md`:
  * `sale_items.invoiced_quantity`, `products.min_quantity` (**não**
  * `min_stock`), `products.reserved_quantity`, `production_orders.quantity_produced`;
  * `enum_sales_status` = `quote,confirmed,invoiced,canceled,shipped,partially_invoiced`;

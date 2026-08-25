@@ -20,7 +20,7 @@
  * nao deixava rastro nenhum. Achado de seguranca — e o motivo de esta
  * migration nao poder esperar o Go-Live.
  *
- * Ver `docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md` §2.
+ * Ver `docs/ROADMAP.md` §2.
  *
  * ## Decisao: 9 valores novos, 29 sinonimos normalizados
  *

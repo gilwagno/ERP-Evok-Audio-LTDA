@@ -14,7 +14,7 @@
  * perfis de área — `usuarios` e `audit_logs` são exclusivos do papel
  * `admin` global e propositalmente NÃO fazem parte deste catálogo, ver nota
  * em §1). `manutencao` e `garantia` foram adicionados em 2026-08-05 (Bloco A
- * de `docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md`) para cobrir os
+ * de `docs/ROADMAP.md`) para cobrir os
  * dois departamentos novos do menu (Manutenção interna de máquina e
  * Ativos & Garantia/Assistência Técnica), desbloqueando o retrofit RBAC do
  * Bloco D sobre `maintenance.ts`/`serviceOrders.ts`. `comex` foi adicionado
@@ -119,7 +119,7 @@
  * `server/src/modules/juridico/`) — o módulo enxuto original (apenas
  * contratos + PI, `docs/juridico/01-CONTRATOS.md`/
  * `02-PROPRIEDADE_INTELECTUAL.md`) foi removido (ver plano de substituição
- * em `docs/business/BLOCO_3_JUR_AUDITORIA.md` §6). Diferente do parágrafo
+ * em `docs/ROADMAP.md` §6). Diferente do parágrafo
  * acima (que já documentava o desenho restritivo alvo), `juridico` TEM
  * nível `approve` (ativação de contrato acima de alçada, avaliação de risco
  * `probable`, encerramento de processo, revogação de procuração, decisão
@@ -289,7 +289,7 @@ export interface AccessModuleDescriptor {
    * frontend** (`client/src/lib/departments.ts`), escrito de memória — foi
    * assim que o menu passou meses agrupando departamentos que não existem
    * na empresa (achado F-8 de
-   * `docs/governance/auditorias/AUDITORIA_AMPLA_2026-08-11.md`).
+   * `docs/ROADMAP.md`).
    *
    * O consumidor imediato é a guarda que cruza este catálogo com o menu.
    * O próximo é o Bloco 7 (assistente WhatsApp): `whatsapp_contacts`

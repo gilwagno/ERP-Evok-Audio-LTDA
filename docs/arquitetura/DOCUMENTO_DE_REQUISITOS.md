@@ -42,7 +42,7 @@ Convenção de tags (igual ao restante da documentação do projeto, ver
 | RF-AUT-06 | Menu do frontend resolvido dinamicamente conforme perfil (módulo oculto = sem acesso) | `[IMPLEMENTADO]` | UC-34, `GET /api/auth/me/permissions` |
 | RF-AUT-07 | Bloqueio de tela/API para módulo fora do perfil (403 consistente) | `[IMPLEMENTADO]` | UC-35, UC-35-Exceção |
 | RF-AUT-08 | Distinção de ação de gestor (`approve`) vs. operador (`operate`) dentro da mesma área | `[IMPLEMENTADO]` | UC-37 |
-| RF-AUT-09 | Registro de auditoria de ações sensíveis (quem/quando/o quê) | `[PARCIAL]` | O mecanismo existe e funciona (modelo `AuditLog`, `/api/audit-logs`, tela `/audit-logs`), mas a **cobertura não é universal**: **35 dos 98 controllers não chamam `logAction`** (63 chamam) — entre eles o do item mestre. **14 módulos** estão em *débito congelado* na guarda `server/tests/unit/audit-coverage-guard.test.ts` (`accessProfiles`, `assets`, `categories`, `clients`, `departments`, `employees`, `items`, `maintenance`, `mobileInventory`, `nonConformities`, `serviceOrders`, `suppliers`, `users`, `webhooks`) — a lista é catraca, só pode encolher. Fonte medida: `docs/governance/RESIDUAIS_ABERTOS_2026-08-10.md` §3 |
+| RF-AUT-09 | Registro de auditoria de ações sensíveis (quem/quando/o quê) | `[PARCIAL]` | O mecanismo existe e funciona (modelo `AuditLog`, `/api/audit-logs`, tela `/audit-logs`), mas a **cobertura não é universal**: **35 dos 98 controllers não chamam `logAction`** (63 chamam) — entre eles o do item mestre. **14 módulos** estão em *débito congelado* na guarda `server/tests/unit/audit-coverage-guard.test.ts` (`accessProfiles`, `assets`, `categories`, `clients`, `departments`, `employees`, `items`, `maintenance`, `mobileInventory`, `nonConformities`, `serviceOrders`, `suppliers`, `users`, `webhooks`) — a lista é catraca, só pode encolher. Fonte medida: `docs/ROADMAP.md` §3 |
 
 ---
 
@@ -77,7 +77,7 @@ Convenção de tags (igual ao restante da documentação do projeto, ver
 | RF-COM-09 | Catálogo item×fornecedor (N:N), com preço/prazo e fornecedor preferencial | `[IMPLEMENTADO]` | UC-22 |
 | RF-COM-10 | Avaliação de fornecedor (`rating` manual) + `quality_score` automático via NCs vinculadas | `[IMPLEMENTADO]` | tela `/purchases/suppliers` |
 | RF-COM-11 | Cockpit de compras (visão consolidada de pedidos/requisições em aberto) | `[IMPLEMENTADO]` | UC-28, `GET /api/purchases/cockpit` |
-| RF-COM-12 | Importação (COMEX): registro de processo, cálculo de tributos de importação, nacionalização de custo | `[IMPLEMENTADO]` (backend 2026-08-06; **tela web entregue em 2026-08-10**) | UC-19, `server/src/modules/comex/`, `/api/comex/import-processes`, **tela `/purchases/comex`** (`client/src/pages/purchases/ComexPage.tsx`, commit `612e116`), `docs/arquitetura/API.md` §32. Gate da diretoria na saída de `draft` (G11-COMEX/D-G, `import_process_approvals`, commit `4b60a81`). Limitações conhecidas: fórmula fiscal simplificada e alíquotas manuais (sem integração Siscomex/NCM), **sem AP automática de tributos** (escopo do G13, depende de decisão sobre moeda estrangeira — ver `docs/governance/HANDOFF_CODEX.md`) |
+| RF-COM-12 | Importação (COMEX): registro de processo, cálculo de tributos de importação, nacionalização de custo | `[IMPLEMENTADO]` (backend 2026-08-06; **tela web entregue em 2026-08-10**) | UC-19, `server/src/modules/comex/`, `/api/comex/import-processes`, **tela `/purchases/comex`** (`client/src/pages/purchases/ComexPage.tsx`, commit `612e116`), `docs/arquitetura/API.md` §32. Gate da diretoria na saída de `draft` (G11-COMEX/D-G, `import_process_approvals`, commit `4b60a81`). Limitações conhecidas: fórmula fiscal simplificada e alíquotas manuais (sem integração Siscomex/NCM), **sem AP automática de tributos** (escopo do G13, depende de decisão sobre moeda estrangeira — ver `docs/ROADMAP.md`) |
 
 ---
 
@@ -92,7 +92,7 @@ Convenção de tags (igual ao restante da documentação do projeto, ver
 | RF-EST-05 | Liberação/bloqueio de lote (ação exclusiva da Qualidade sobre dado criado pelo Recebimento) | `[IMPLEMENTADO]` | UC-17B, UC-37, `POST /api/inventory/lots/:id/release` \| `/block` |
 | RF-EST-06 | Inventário cíclico por pool (qualquer operador assume) ou atribuído a pessoa específica | `[IMPLEMENTADO]` | `/api/inventory-counts`, tela `/products/inventory-counts` |
 | RF-EST-07 | Execução de contagem cíclica e scan de estoque via app mobile (QR Code) | `[IMPLEMENTADO]` (validado só por typecheck/bundle, sem hardware real) | `mobile/`, `/api/mobile-inventory` |
-| RF-EST-08 | Curva ABC e valuação financeira de estoque | `[PENDENTE]` | **Estava marcado `[IMPLEMENTADO]` indevidamente; a auditoria de 2026-08-11 não encontrou implementação.** O Auditor Inteligente (`SequelizeIntelligentAuditorRepository.auditStock`) só devolve estoque negativo, itens sem movimentação e 3 contadores — não há classificação ABC nem valuação (custo médio/PEPS/preço de reposição) em nenhuma rota. Rastreado em `docs/governance/RESIDUAIS_ABERTOS_2026-08-10.md` |
+| RF-EST-08 | Curva ABC e valuação financeira de estoque | `[PENDENTE]` | **Estava marcado `[IMPLEMENTADO]` indevidamente; a revisão técnica de 2026-08-11 não encontrou implementação.** O Auditor Inteligente (`SequelizeIntelligentAuditorRepository.auditStock`) só devolve estoque negativo, itens sem movimentação e 3 contadores — não há classificação ABC nem valuação (custo médio/PEPS/preço de reposição) em nenhuma rota. Rastreado em `docs/ROADMAP.md` |
 
 ---
 
@@ -101,7 +101,7 @@ Convenção de tags (igual ao restante da documentação do projeto, ver
 | RF | Descrição | Status | Referência |
 |---|---|---|---|
 | RF-PRD-01 | Cadastro de OP com verificação de disponibilidade de material contra estoque real (não congelado) | `[IMPLEMENTADO]` | UC-12, CLAUDE.md §7, `/api/production-orders` |
-| RF-PRD-02 | Apontamento de produção (quantidade boa/refugada) reconciliado com a OP na conclusão | `[IMPLEMENTADO]` | UC-13, remediação 1.3 `AUDITORIA_PRE_PRODUCAO_2026-08-02.md` |
+| RF-PRD-02 | Apontamento de produção (quantidade boa/refugada) reconciliado com a OP na conclusão | `[IMPLEMENTADO]` | UC-13, fluxo de conclusão de OP |
 | RF-PRD-03 | BOM multi-nível (componentes, perdas %, validação de ciclos) | `[IMPLEMENTADO]` | UC-20, `/api/engineering/bom`, tela `/production/bom` |
 | RF-PRD-04 | MRP contra estoque real; conversão manual ou automática (opt-in por item) de ordens planejadas em requisição | `[IMPLEMENTADO]` | UC-24, UC-24b, `/api/mrp`, tela `/production/mrp` |
 | RF-PRD-05 | Registro de paradas de máquina por motivo categorizado, com bloqueio de 2ª parada aberta simultânea por centro | `[IMPLEMENTADO]` | `/api/production/downtimes`, CLAUDE.md §4 (2026-08-06) |
@@ -141,7 +141,7 @@ Convenção de tags (igual ao restante da documentação do projeto, ver
 | RF-FIN-04 | Projeção de fluxo de caixa 30/60/90 dias (semanal) | `[IMPLEMENTADO]` | UC-29, `GET /api/finance/cash-flow-projection` |
 | RF-FIN-05 | Projeção diária de fluxo de caixa com saldo acumulado dia a dia | `[IMPLEMENTADO]` | `GET /api/finance/cashflow/projection` (2026-08-06) |
 | RF-FIN-06 | Conciliação bancária: importação de extrato OFX (dedup por FITID), sugestão automática de match, baixa em lote | `[IMPLEMENTADO]` | `/api/finance/reconciliation/*`, CLAUDE.md §4 (2026-08-06) |
-| RF-FIN-07 | Conciliação bancária via CNAB (boleto/remessa/retorno) | `[PENDENTE]` | `docs/governance/TODO.md`; só OFX foi implementado |
+| RF-FIN-07 | Conciliação bancária via CNAB (boleto/remessa/retorno) | `[PENDENTE]` | `docs/ROADMAP.md`; só OFX foi implementado |
 | RF-FIN-08 | Configuração fiscal da empresa (dados para NF-e) | `[IMPLEMENTADO]` | `/api/fiscal`, tela `/settings/fiscal` |
 | RF-FIN-09 | Mapeamento departamento→centro de custo na geração automática de AP | `[PENDENTE]` | CLAUDE.md §5, item residual da Fase 2 |
 
@@ -181,7 +181,7 @@ Convenção de tags (igual ao restante da documentação do projeto, ver
 | RF-REL-02 | Semáforo de handoff entre departamentos (recebimento, requisições, expedição, qualidade) | `[IMPLEMENTADO]` | UC-40, `GetDashboardHandoffsUseCase` |
 | RF-REL-03 | Relatórios de vendas, estoque, clientes, fluxo de caixa, produção, compras | `[IMPLEMENTADO]` | `docs/arquitetura/API.md` §7 |
 | RF-REL-04 | Auditor Inteligente de estoque: **itens com saldo negativo**, **itens com saldo positivo e nenhuma movimentação**, e **3 contadores de resumo** (`total_negative`, `total_no_movement`, `products_audited`) | `[IMPLEMENTADO]` | `/api/auditor`, tela `/reports/auditor`, `SequelizeIntelligentAuditorRepository.auditStock`. O auditor cobre ainda vendas (`auditSales`), compras paradas há 30+ dias (`auditPurchases`) e financeiro vencido (`auditFinancial`) |
-| RF-REL-04b | Auditor: estoque **zerado**, **baixo**, **excessivo**, **sugestão de reposição** e **curva ABC** | `[PENDENTE]` | Estava descrito como parte do RF-REL-04 e marcado `[IMPLEMENTADO]`; a auditoria de 2026-08-11 leu o código e **nada disso existe**. "Estoque baixo" tem rota própria e separada (`GET /api/inventory/low-stock`, RF-EST-02) — não vem do auditor. Curva ABC/valuação: ver RF-EST-08 |
+| RF-REL-04b | Auditor: estoque **zerado**, **baixo**, **excessivo**, **sugestão de reposição** e **curva ABC** | `[PENDENTE]` | Estava descrito como parte do RF-REL-04 e marcado `[IMPLEMENTADO]`; a revisao tecnica de 2026-08-11 leu o código e **nada disso existe**. "Estoque baixo" tem rota própria e separada (`GET /api/inventory/low-stock`, RF-EST-02) — não vem do auditor. Curva ABC/valuação: ver RF-EST-08 |
 | RF-REL-05 | Consulta de rastreabilidade por lote/série de produto | `[IMPLEMENTADO]` | `/api/traceability`, tela `/traceability` |
 | RF-REL-06 | Painel de demandas por departamento em Android TV (auto-refresh 60s) | `[IMPLEMENTADO]` (validado só por typecheck/bundle, sem hardware real) | `tv/`, `/api/dashboard` |
 | RF-REL-07 | Log de auditoria de ações sensíveis, consulta por tela dedicada | `[IMPLEMENTADO]` | `/api/audit-logs`, tela `/audit-logs` |
@@ -226,7 +226,7 @@ RF-PRD-02, RF-FIN-06).
 
 - `docs/projeto/04-USE_CASES.md` — **UC-01 a UC-73** (fluxo de negócio) — SSOT dos casos de uso.
 - `docs/business/01-USE_CASES.md` — UC-30 a UC-43 (RBAC/perfis de acesso), **consolidado** em `04-USE_CASES.md`; mantido apenas como histórico, não editar.
-- `docs/governance/RESIDUAIS_ABERTOS_2026-08-10.md` — fonte **medida** das pendências abertas (prevalece sobre `TODO.md`, que é diário histórico).
+- `docs/ROADMAP.md` — fonte **medida** das pendências abertas (prevalece sobre `TODO.md`, que é diário histórico).
 - `docs/business/BUSINESS_RULES.md` — regras de negócio transversais.
 - `docs/arquitetura/API.md` — contrato de cada endpoint (payload, resposta, erros).
 - `docs/arquitetura/REQUISITOS_NAO_FUNCIONAIS.md` — RNFs completos.
@@ -240,7 +240,7 @@ RF-PRD-02, RF-FIN-06).
 
 ## Revisão de 2026-08-12 (auditoria documental)
 
-A auditoria de 2026-08-11 leu o código por trás de cada RF marcado
+A revisao tecnica de 2026-08-11 leu o código por trás de cada RF marcado
 `[IMPLEMENTADO]` e encontrou **7 alegações falsas neste arquivo**. Todas foram
 corrigidas nesta revisão, sem apagar o requisito (a demanda de negócio
 continua válida — o que mudou foi o *status*):
@@ -257,5 +257,5 @@ continua válida — o que mudou foi o *status*):
 
 **Lição de governança:** marcar `[IMPLEMENTADO]` por existir uma rota com nome
 parecido é o mesmo defeito de verificação descrito em
-`docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`. O
+`docs/ROADMAP.md`. O
 aceite honesto é ler o corpo do use case, não o nome do endpoint.

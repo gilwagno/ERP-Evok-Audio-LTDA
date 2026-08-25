@@ -3,7 +3,7 @@
  * `Sale` (papel de infraestrutura, não de domínio; diferente dos use cases
  * do módulo, pode usar Sequelize diretamente aqui). Usa `customer_id`
  * (coluna real de `Sale` — `client_id` NÃO existe, correção da auditoria
- * cruzada `AuditorIntegrador`, `docs/business/BLOCO_5_MKT_AUDITORIA.md`
+ * cruzada `revisao tecnica`, `docs/ROADMAP.md`
  * achado 5) e `sales.created_at` como data de referência da janela de
  * atribuição (RF-MKT-010) — `Sale` não tem campo de faturamento dedicado
  * hoje (confirmado na auditoria).

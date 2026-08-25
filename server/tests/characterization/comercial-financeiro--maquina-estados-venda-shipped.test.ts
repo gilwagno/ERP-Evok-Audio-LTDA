@@ -50,8 +50,7 @@
  * — para os mesmos cenários. Este arquivo fecha essa lacuna de nível de
  * integração.
  *
- * DIVERGÊNCIA DOCUMENTAL A REPORTAR (não corrigida aqui — só documentada,
- * fora do escopo deste arquivo editar `docs/coretriad/**` ou `src/**`):
+ * DIVERGÊNCIA DOCUMENTAL OBSERVADA:
  *   - `ChangeSaleStatusUseCase.ts:89-101` (JSDoc da classe, código de
  *     produção, não documento) descreve o motivo da guarda dedicada de
  *     `:159-170` afirmando textualmente que "a NF-e pode ser cancelada
@@ -69,14 +68,8 @@
  *     `sale_invoices` snapshot — venda legada pré-histórico-multi-NF-e — ou
  *     inconsistência de dual-write entre `Sale.nfe_status` e
  *     `SaleInvoice.nfe_status`) que este teste não teve como forçar via API
- *     pública. Reportado como observação para o passo 31 (auditoria), não
- *     promovido a finding — decisão de VeriCore/finding-validator, não
- *     minha.
- *   - `BUSINESS_RULE_CANDIDATES_comercial-financeiro.md` (BR-COM-003, L-3) e
- *     a matriz de rastreabilidade (`LEGACY_TRACEABILITY_MATRIX_comercial-financeiro.md:35-36`)
- *     herdam a mesma premissa desatualizada ao descrever a razão de ser da
- *     regra — não a corrijo aqui (fora do meu escopo de escrita), apenas
- *     sinalizo no retorno estruturado desta tarefa.
+ *     pública. Mantido aqui como observação técnica para futura decisão de
+ *     produto.
  *   - `tests/unit/onda3-shipping-cockpit-cashflow.test.ts:65-85` continua
  *     verde porque constrói o objeto `sale` diretamente
  *     (`{status:'invoiced', nfe_status:'cancelled'}`), sem passar por

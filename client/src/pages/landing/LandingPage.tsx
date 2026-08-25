@@ -11,7 +11,7 @@ const LOGO_EVOK_SRC = '/landing/logo-evok.png';
 
 /**
  * Landing institucional pública da EVOK ÁUDIO — rota `/`, exibida ANTES do
- * login (`docs/governance/HANDOFF_CODEX.md`, entrada 2026-08-12; ajuste de
+ * login (`docs/ROADMAP.md`, entrada 2026-08-12; ajuste de
  * navbar transparente + hero em carrossel na mesma data, a partir de
  * referência visual circulada pelo dono sobre o modelo totvs.com — só a
  * ESTRUTURA, nenhum conteúdo/marca/logo da TOTVS foi copiado).

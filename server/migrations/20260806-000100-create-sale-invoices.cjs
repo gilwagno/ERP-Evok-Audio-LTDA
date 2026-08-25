@@ -2,7 +2,7 @@
 
 /**
  * Histórico multi-NF-e por pedido (`sale_invoices`) — gap "Histórico
- * multi-NF-e por pedido" de `docs/governance/TODO.md`. Hoje `Sale.nfe_*`
+ * multi-NF-e por pedido" de `docs/ROADMAP.md`. Hoje `Sale.nfe_*`
  * guarda apenas a NF-e mais recente; múltiplas emissões parciais (ver
  * faturamento parcial de 2026-08-06) sobrescreviam chave/protocolo/XML uma
  * da outra. `sale_invoices` guarda 1 registro por EMISSÃO (1 venda : N

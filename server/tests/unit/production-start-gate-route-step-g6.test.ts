@@ -1,6 +1,6 @@
 /**
  * G6 — regra pura do gate de PARTIDA da OP, com o furo do apontamento manual
- * fechado (auditoria de 2026-08-11).
+ * fechado (revisao tecnica de 2026-08-11).
  *
  * `assertOrderCanStart` contava linhas de apontamento. Como
  * `POST /api/production-orders/:id/tracking` aceita

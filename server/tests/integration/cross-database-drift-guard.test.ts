@@ -17,7 +17,7 @@
  * tinha sido aplicada.
  *
  * É a mesma classe de defeito descrita em
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`,
+ * `docs/ROADMAP.md`,
  * um nível acima: não é "o código não bate com o banco", é "o banco testado
  * não é o banco usado".
  *

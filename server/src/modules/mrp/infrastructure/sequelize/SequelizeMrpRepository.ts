@@ -58,7 +58,7 @@ class SequelizeMrpRepository extends MrpRepository {
    * item + origem + origem_id + data de necessidade).
    *
    * **`status` fica de fora do UPDATE** (correcao do defeito CRITICO 2 da
-   * auditoria de 2026-08-11). O plano e sempre montado com
+   * revisao tecnica de 2026-08-11). O plano e sempre montado com
    * `status: 'RASCUNHO'` — e ele nao e um dado recalculado, e uma **maquina
    * de estados**: quem move a ordem para `EM_EXECUCAO` e a conversao em
    * requisicao/OP. Enquanto o payload inteiro era aplicado, cada rodada do

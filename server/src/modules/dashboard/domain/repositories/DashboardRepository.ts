@@ -46,7 +46,7 @@ class DashboardRepository {
   }
 
   /**
-   * Bloco 3.3 (UC-40, docs/governance/TODO.md) — resumo por área do
+   * Bloco 3.3 (UC-40, docs/ROADMAP.md) — resumo por área do
    * semáforo de handoff, para o badge/contador do menu lateral.
    *
    * @returns Contadores por área (recebimento, requisições, expedição, qualidade, compras).

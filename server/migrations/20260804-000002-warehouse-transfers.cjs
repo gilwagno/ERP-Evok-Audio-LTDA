@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Bloco 4 (docs/governance/TODO.md) — Multiplos Depositos (UC-42), backend.
+ * Bloco 4 (docs/ROADMAP.md) — Multiplos Depositos (UC-42), backend.
  *
  * Continuacao de `20260804-000001-create-warehouses.cjs` (schema de saldo
  * por deposito): esta migration adiciona o tipo de movimentacao

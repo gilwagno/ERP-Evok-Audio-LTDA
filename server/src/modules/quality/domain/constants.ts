@@ -1,7 +1,7 @@
 /**
  * Constantes de negócio do módulo Qualidade — **G7, inspeção como entidade e
  * gate de liberação de lote** (decisão D-H do dono do produto em 2026-08-10,
- * registrada em `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4).
+ * registrada em `docs/ROADMAP.md` §4).
  *
  * Mesmo padrão já aprovado em `modules/purchases/domain/constants.ts` (G11) e
  * `modules/juridico/domain/constants.ts` (RF-JUR-003): a regra mora numa
@@ -14,7 +14,7 @@
  * Um lote só sai de `quarantine`/`blocked` se a inspeção **mais recente**
  * daquele lote tiver veredito `approved` ou `approved_under_concession` —
  * e, quando o lote está sob bloqueio, se essa inspeção for **posterior ao
- * bloqueio** (auditoria de 2026-08-11, ver {@link decideLotRelease}).
+ * bloqueio** (revisao tecnica de 2026-08-11, ver {@link decideLotRelease}).
  *
  * ## Por que "a mais recente", e não "existe alguma aprovada"
  *
@@ -76,7 +76,7 @@ export type InspectionVerdict = (typeof INSPECTION_VERDICTS)[number];
  *   "clique com observação livre" que existia antes de 2026-08-10;
  * - `last_inspection_rejected`: a inspeção mais recente reprovou o lote;
  * - `inspection_before_block`: existe inspeção aprovada, mas ela é **anterior
- *   ao bloqueio vigente** do lote (auditoria de 2026-08-11 — ver
+ *   ao bloqueio vigente** do lote (revisao tecnica de 2026-08-11 — ver
  *   {@link decideLotRelease}).
  */
 export type LotReleaseDenialReason = 'no_inspection' | 'last_inspection_rejected' | 'inspection_before_block';
@@ -109,7 +109,7 @@ interface InspectionLike {
  *    cabeçalho deste módulo para o porquê de "a mais recente" e não "existe
  *    alguma aprovada").
  * 2. **Essa inspeção é posterior ao bloqueio vigente?** Pergunta nova, da
- *    auditoria de 2026-08-11. Sem ela, a sequência
+ *    revisao tecnica de 2026-08-11. Sem ela, a sequência
  *    `aprovada → liberada → RNC/bloqueio → release` era concedida **com a
  *    inspeção antiga**: ninguém tinha olhado o material depois que o defeito
  *    apareceu, e o bloqueio virava decorativo. A comparação é estrita

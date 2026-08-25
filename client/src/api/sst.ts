@@ -9,7 +9,7 @@ import type { ItemResponse, ListResponse } from './types';
  *
  * Cobre apenas os endpoints consumidos pelas telas construídas nesta
  * passada (EPI, ASO, Acidente/CAT, fila eSocial, CIPA, Treinamentos) — não
- * os 75 do contrato completo. Ver `docs/governance/HANDOFF_CODEX.md` para o
+ * os 75 do contrato completo. Ver `docs/ROADMAP.md` para o
  * que ficou de fora.
  */
 

@@ -73,4 +73,4 @@ re-inspeção após retrabalho vira o mecanismo natural de reabertura.
 - Migration `20260810-000032` **escrita e não aplicada**. Sem ela o código não
   roda.
 
-Ver `docs/governance/TODO.md`, entrada de 2026-08-10 (G7).
+Ver `docs/ROADMAP.md`, entrada de 2026-08-10 (G7).

@@ -7,7 +7,7 @@
  * (`server/src/modules/financial/**`). `bank_name`/`account_number` e o
  * período (`period_start`/`period_end`) são meramente informativos,
  * extraídos do próprio OFX quando presentes — nunca usados para lógica de
- * negócio (ver `docs/governance/TODO.md`, gap "conciliação
+ * negócio (ver `docs/ROADMAP.md`, gap "conciliação
  * bancária/CNAB"; CNAB fica fora desta v1).
  */
 

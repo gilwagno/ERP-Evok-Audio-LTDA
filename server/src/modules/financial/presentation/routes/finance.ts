@@ -11,7 +11,7 @@ const reconciliationRouter = require('./reconciliation');
  * (mesmos paths, métodos, middlewares e formato de resposta), agora montado
  * sob o mesmo prefixo `/api/finance` em `server/index.ts`.
  *
- * RETROFIT `authorizeModule('financeiro')` (docs/governance/TODO.md, Bloco
+ * RETROFIT `authorizeModule('financeiro')` (docs/ROADMAP.md, Bloco
  * 1.2 retrofit geral — substitui `authorize(role)` legado conforme decisão
  * de `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view`
  * implicito, escritas (pagamentos, criação de contas a pagar, projeção de
@@ -40,10 +40,10 @@ router.put('/payable/:id/cost-center', authenticate, authorizeModule('financeiro
 router.get('/cash-flow', authenticate, authorizeModule('financeiro'), financialController.cashFlow);
 router.get('/cash-flow-projection', authenticate, authorizeModule('financeiro', 'operate'), financialController.cashFlowProjection);
 // Projeção diária (série dia a dia, horizonte 30/60/90) — gap "fluxo
-// projetado" de docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md.
+// projetado" de docs/ROADMAP.md.
 router.get('/cashflow/projection', authenticate, authorizeModule('financeiro'), financialController.dailyCashFlowProjection);
 
-// Centros de Custo — gap "centros de custo" de docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md.
+// Centros de Custo — gap "centros de custo" de docs/ROADMAP.md.
 // Rotas estáticas (`/report`) montadas ANTES de `/:id` para evitar conflito
 // de roteamento do Express (mesmo cuidado de outros módulos com sub-rotas
 // estáticas e `:id` no mesmo prefixo).
@@ -53,7 +53,7 @@ router.post('/cost-centers', authenticate, authorizeModule('financeiro', 'operat
 router.put('/cost-centers/:id', authenticate, authorizeModule('financeiro', 'operate'), costCenterController.update);
 
 // Conciliação Bancária v1 (importação OFX) — gap "conciliação
-// bancária/CNAB" de docs/governance/TODO.md (CNAB fica fora desta v1).
+// bancária/CNAB" de docs/ROADMAP.md (CNAB fica fora desta v1).
 // Sub-router com RBAC próprio em cada rota (ver `./reconciliation.ts`),
 // resultando em `/api/finance/reconciliation/...`.
 router.use('/reconciliation', reconciliationRouter);

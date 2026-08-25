@@ -86,7 +86,7 @@ describe('ProtectedRoute / RoleRoute', () => {
   });
 
   /**
-   * `ModuleRoute` (Bloco E, `docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md`)
+   * `ModuleRoute` (Bloco E, `docs/ROADMAP.md`)
    * bloqueia a rota `/maintenance` (nova, ligada a `MaintenanceOrdersTab`)
    * para um usuario `operator` sem o modulo `manutencao` no perfil de
    * acesso — mostra a tela de acesso negado, nao a tela do modulo.

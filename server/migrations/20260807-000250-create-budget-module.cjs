@@ -43,7 +43,7 @@
  * origem não especifica esse nível de detalhe, e o plano de contas real já
  * existe em `accounting_chart_of_accounts` (módulo Contabilidade); cruzar
  * orçamento com conta contábil fica registrado como possível evolução futura
- * em `docs/governance/TODO.md`, não implementado agora.
+ * em `docs/ROADMAP.md`, não implementado agora.
  *
  * DECISÃO — sem soft delete: `budget_lines` é artefato de PLANEJAMENTO (não
  * histórico transacional imutável como uma OP ou uma NF-e) — `CLAUDE.md` §7

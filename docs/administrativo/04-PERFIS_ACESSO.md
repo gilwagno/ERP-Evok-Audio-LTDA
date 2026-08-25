@@ -30,7 +30,7 @@ Acesso vinculado a eles — sem perfil vinculado, `authorizeModule` nega
 ### ⚠️ A exceção onde `admin` NÃO passa direto: segregação de função (D-K)
 
 **(NOVO 2026-08-10 — decisão D-K do dono do produto,
-`docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4.)** Existe uma
+`docs/ROADMAP.md` §4.)** Existe uma
 terceira camada, e ela **não** é de permissão: na cadeia de compras, **quem
 solicitou um documento não pode aprová-lo**, qualquer que seja o `role` ou o
 Perfil de Acesso — **inclusive `admin`**.
@@ -203,7 +203,7 @@ transição `active: true → false`. Tentativas de acesso negadas por
   (`laboratory`, `engineering`).
 - [PENDENTE] Retrofit de `authorizeModule` nos demais módulos (vendas,
   compras, estoque, produção, qualidade, financeiro, patrimônio,
-  rastreabilidade, relatórios) — ver `docs/governance/TODO.md` Bloco 1.2.
+  rastreabilidade, relatórios) — ver `docs/ROADMAP.md` Bloco 1.2.
 - [PENDENTE] Seed dos perfis operacionais padrão por departamento (matriz de
   `docs/business/BUSINESS_RULES.md` §1) — adiado pelo dono do produto até
   validação de nomenclatura/UX.

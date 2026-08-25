@@ -1,7 +1,7 @@
 /**
  * G6 — o gate de partida deixa de aceitar linha de apontamento VAZIA.
  *
- * ## A brecha (auditoria de 2026-08-11)
+ * ## A brecha (revisao tecnica de 2026-08-11)
  *
  * `assertOrderCanStart` contava linhas: `steps.length === 0` reprovava, e
  * qualquer coisa acima disso passava. Só que

@@ -1,6 +1,6 @@
 /**
  * Atribuição de contagens de inventário cíclico a funcionário específico
- * e/ou "pool" (docs/governance/TODO.md, evolução 2026-08-06).
+ * e/ou "pool" (docs/ROADMAP.md, evolução 2026-08-06).
  *
  * Cobre:
  * 1. Criação com `assigned_to` definido.

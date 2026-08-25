@@ -5,8 +5,8 @@
  *
  * ## O defeito que esta migration corrige
  *
- * Achados **F-6** e **F-7** da auditoria de 2026-08-11
- * (`docs/governance/auditorias/AUDITORIA_AMPLA_2026-08-11.md` §7):
+ * Achados **F-6** e **F-7** da revisao tecnica de 2026-08-11
+ * (`docs/ROADMAP.md` §7):
  *
  * - `departments` tinha 17 linhas planas, **sem nenhuma noção de diretoria**.
  *   As 4 diretorias viviam apenas em

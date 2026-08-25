@@ -27,7 +27,7 @@ class PurchaseRequisitionRepository {
    * RFQ, contrato e importacao.
    *
    * Substitui o antigo `RQ-${Date.now()}`, que nao era numeracao: era
-   * carimbo de tempo (achado BAIXO 15 da auditoria de 2026-08-11). Nao
+   * carimbo de tempo (achado BAIXO 15 da revisao tecnica de 2026-08-11). Nao
    * ordenava, nao dizia nada ao usuario, nao respeitava a serie anual usada
    * pelo resto do ERP e ainda colidia entre duas requisicoes criadas no
    * mesmo milissegundo (a coluna e `UNIQUE`).

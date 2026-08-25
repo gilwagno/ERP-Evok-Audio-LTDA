@@ -2,8 +2,8 @@
 
 /**
  * BLOCO 2 TI — RF-TI-046/RNF-TI-05, resolução do conflito de parametrização
- * apontado pela auditoria cruzada (`docs/business/BLOCO_2_TI_AUDITORIA.md`,
- * achado #1).
+ * apontado por revisao tecnica (`docs/ROADMAP.md`,
+ * ajuste tecnico #1).
  *
  * DECISÃO REVISADA: o `AdmDBA` original decidiu "sem tabela, configuração de
  * aplicação", citando como precedente RF-SST-019 (Bloco 1 SST). Essa citação

@@ -1,7 +1,7 @@
 /**
  * Constantes de negócio do módulo Compras — **G11, alçada de aprovação de
  * pedido de compra** (decisão D-C do dono do produto em 2026-08-10,
- * registrada em `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md`
+ * registrada em `docs/ROADMAP.md`
  * §4).
  *
  * ⚠️ A alçada é por **ORIGEM** da compra, não apenas por faixa de valor —
@@ -75,7 +75,7 @@ export const PURCHASE_APPROVAL_THRESHOLD_DIRECTOR = 500000;
 
 /**
  * `details.rule` da recusa de **incoerência entre a origem declarada no
- * pedido e o cadastro do fornecedor** (auditoria de 2026-08-11).
+ * pedido e o cadastro do fornecedor** (revisao tecnica de 2026-08-11).
  *
  * Declarar `origin = 'import'` para um fornecedor `is_foreign = false`
  * significa que **um dos dois está errado** — ou o fornecedor deveria estar
@@ -115,7 +115,7 @@ export function resolvePurchaseOrigin(
 
 /**
  * Verifica a coerência entre a origem DECLARADA no pedido e o CADASTRO do
- * fornecedor (auditoria de 2026-08-11).
+ * fornecedor (revisao tecnica de 2026-08-11).
  *
  * Função pura, sem exceção: devolve o diagnóstico para o caso de uso montar
  * o erro (mesmo padrão de `decideLotRelease` no módulo de qualidade).

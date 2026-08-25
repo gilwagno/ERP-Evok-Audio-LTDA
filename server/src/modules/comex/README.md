@@ -79,7 +79,7 @@ nacionalizado sem proteger nada.
 **Consequência operacional:** corrigir câmbio/frete antes de embarcar exige
 cancelar e recriar o processo. É a mesma regra que já valia para fornecedor
 e itens. Registrado como pendência de validação com o dono em
-`docs/governance/TODO.md`, seção G11-COMEX.
+`docs/ROADMAP.md`, seção G11-COMEX.
 
 ### Anti-spoofing (regra P0 do projeto)
 
@@ -183,4 +183,4 @@ geram auditoria.
 - **Migration `20260810-000031` ainda não aplicada** ao banco.
 - **Sem Conta a Pagar automática dos tributos** — ligada ao G13 (momento de
   reconhecimento do passivo), decisão do dono.
-- Demais riscos residuais em `docs/governance/TODO.md`, seção G11-COMEX.
+- Demais riscos residuais em `docs/ROADMAP.md`, seção G11-COMEX.

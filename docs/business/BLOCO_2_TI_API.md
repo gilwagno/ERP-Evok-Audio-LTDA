@@ -16,8 +16,8 @@ Bloco 1) e a implementação real madura de `server/src/modules/sst/`
 (Clean Architecture + mapper DTO PT-BR↔inglês).
 
 **Nota de auditoria (2026-08-07):** este documento foi revisado e corrigido
-pela auditoria cruzada `AuditorIntegrador` — ver
-`docs/business/BLOCO_2_TI_AUDITORIA.md` para o relatório completo. Trechos
+pela revisao tecnica `revisao tecnica` — ver
+`docs/ROADMAP.md` para o relatório completo. Trechos
 corrigidos estão marcados inline. Resumo: (1) parametrização resolvida com
 tabela `ti_settings`; (2) elegibilidade de aprovador de acesso corrigida
 para refletir `departments.manager_id`/`employees.user_id` já existentes;
@@ -295,7 +295,7 @@ CRUD livre de status.
   "opened_on_behalf_of": null
 }
 ```
-**Nota de nomenclatura/tipo (corrigida por auditoria cruzada, achado de
+**Nota de nomenclatura/tipo (corrigida por revisao tecnica, achado de
 naming):** `urgency_perceived` (string enum `low|medium|high|urgent`, a
 percepção do solicitante na abertura) **não é** a mesma coisa que a coluna
 `it_tickets.urgency` do banco (`SMALLINT` 1-3, preenchida pelo analista na
@@ -338,7 +338,7 @@ ajustar categoria/matriz de prioridade no mesmo passo (RF-TI-004).
 ```
 Grava em histórico na tabela `it_ticket_priority_history` (confirmada em
 `BLOCO_2_TI_MODELO_DADOS.md` §3.4, migration `20260807-000151`; corrigido
-por auditoria cruzada — a versão original desta seção tratava a existência
+por revisao tecnica — a versão original desta seção tratava a existência
 dessa tabela como pendência em aberto): `ticket_id`, `changed_by`,
 `previous_priority`, `new_priority`, `reason`, `changed_at`.
 
@@ -617,7 +617,7 @@ execução; `revoke` dispensa aprovação prévia (BR-TI-012).
 `revoke` não exige `requested_profile_id` nem aprovação — vai direto a
 `pending`, elegível para `execute` imediatamente (RF-TI-034).
 
-**Nota (corrigida por auditoria cruzada, achado #7):** `corporate_email` e
+**Nota (corrigida por revisao tecnica, ajuste tecnico #7):** `corporate_email` e
 `equipment_needed` são persistidos em `it_access_requests.corporate_email`
 (`VARCHAR(150)`) e `it_access_requests.equipment_needed` (`JSONB`) —
 colunas ausentes na migration `20260807-000154` original apesar de já
@@ -641,9 +641,9 @@ real do equipamento sempre passa por `ItResponsibilityTerm` (UC-50) durante
 `approved_by`/`approved_at` sempre do JWT — payload não aceita esses campos
 (E2 do UC-51, spoofing).
 
-### 4.1 Elegibilidade do aprovador (pendência §5.2 do requisitos — RESOLVIDA pela auditoria cruzada)
+### 4.1 Elegibilidade do aprovador (pendência §5.2 do requisitos — RESOLVIDA pela revisao tecnica)
 
-**Corrigido por `AuditorIntegrador` (achado #2, `docs/business/BLOCO_2_TI_AUDITORIA.md`):**
+**Corrigido por `revisao tecnica` (ajuste tecnico #2, `docs/ROADMAP.md`):**
 a versão original desta seção afirmava que "não há tabela verificada no
 schema atual (`departments`) que aponte um responsável/gestor" — isso está
 **incorreto** e contradiz o próprio `BLOCO_2_TI_MODELO_DADOS.md` §1/§4, que
@@ -743,7 +743,7 @@ registro manual do teste de restore.
 **Efeito automático (RF-TI-040/BR-TI-017):** se `success: false`, a API cria
 automaticamente um `ItTicket` `urgent` na categoria "Sistema ERP"
 (`CreateTicketUseCase` chamado internamente com `requester_id: null` e
-`system_generated: true` — **resolvido pela auditoria cruzada**:
+`system_generated: true` — **resolvido pela revisao tecnica**:
 `it_tickets.requester_id` foi corrigido para `NULLABLE` e a coluna
 `system_generated` foi adicionada em `20260807-000150`, com `CHECK
 (requester_id IS NOT NULL OR system_generated = true)`; não há mais
@@ -879,7 +879,7 @@ sequenceDiagram
 | 043 | Chave `ti` em `ACCESS_MODULES` (tarefa do `programador`, ver §"RBAC — novo módulo `ti`") |
 | 044 | `authorizeSelfOrModule` (§0) aplicado a `POST /api/ti/tickets`, `GET /mine`, `GET /:id`, `POST /:id/comments`, `.../confirm`, `.../reopen` |
 | 045 | Fora de escopo de endpoint detalhado neste bloco — recomenda-se `GET /api/ti/dashboard` em incremento futuro, reaproveitando os mesmos repositórios (sem tabela adicional), mesmo padrão de pendência declarada em `BLOCO_1_SST_API.md` RF-SST-020 |
-| 046 | Todos os parâmetros (SLA por prioridade, dias de auto-close/reabertura, janelas de alerta de licença, frequência de restore) são lidos de `ti_settings` (tabela singleton, migration `20260807-000156` — decisão fechada pela auditoria cruzada); nenhuma rota deste contrato hard-codeia esses valores |
+| 046 | Todos os parâmetros (SLA por prioridade, dias de auto-close/reabertura, janelas de alerta de licença, frequência de restore) são lidos de `ti_settings` (tabela singleton, migration `20260807-000156` — decisão fechada pela revisao tecnica); nenhuma rota deste contrato hard-codeia esses valores |
 
 ---
 
@@ -934,8 +934,8 @@ reconta sub-recursos de forma dupla).
    pedido de compra" — mantém a origem única da cadeia de suprimentos
    (`CLAUDE.md` §7).
 
-**Pendências/perguntas para o `AdmDBA` — RESOLVIDAS pela auditoria cruzada
-(`docs/business/BLOCO_2_TI_AUDITORIA.md`), registro histórico abaixo:**
+**Pendências/perguntas para o `AdmDBA` — RESOLVIDAS pela revisao tecnica
+(`docs/ROADMAP.md`), registro histórico abaixo:**
 
 1. ~~Histórico de reclassificação de prioridade~~ — **RESOLVIDO:** tabela
    própria `it_ticket_priority_history` (migration `20260807-000151`),
@@ -970,7 +970,7 @@ reconta sub-recursos de forma dupla).
 deste contrato possa ser implementada — tarefas do `programador`, não deste
 bloco.
 
-**Sinalização para `AuditorIntegrador`:** validar que (a) o desenho de
+**Sinalização para `revisao tecnica`:** validar que (a) o desenho de
 `authorizeSelfOrModule` não abre brecha para um usuário sem módulo `ti`
 listar/ler chamados de terceiros via manipulação de `:id` (a checagem de
 posse deve ocorrer sempre no use case, nunca confiar em filtro de query

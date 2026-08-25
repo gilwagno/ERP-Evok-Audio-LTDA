@@ -4,7 +4,7 @@
  * IMPORTANTE: a rota `GET /load` deve ser registrada ANTES de `GET /:id`
  * para nao ser capturada pelo parametro `:id`.
  *
- * RETROFIT `authorizeModule('centros_de_trabalho')` (docs/governance/TODO.md,
+ * RETROFIT `authorizeModule('centros_de_trabalho')` (docs/ROADMAP.md,
  * Bloco 1.2 retrofit geral — substitui `authorize(role)` legado conforme
  * decisão de `docs/business/BUSINESS_RULES.md` §8): leituras exigem `view`
  * implicito, escritas exigem `operate`.

@@ -26,13 +26,13 @@ type ListPurchaseRequisitionsOutput = {
  * Lista requisições de compra com filtros e paginação, cobrindo o fluxo do
  * endpoint `GET /api/purchase-requisitions`.
  *
- * Bloco 3 (UC-40, docs/governance/TODO.md): cada linha ganha o campo
+ * Bloco 3 (UC-40, docs/ROADMAP.md): cada linha ganha o campo
  * aditivo `handoff_signal` (`green|yellow|red`), calculado via
  * `calculateHandoffSignal('purchase_requisition', ...)` — fila de
  * aprovação do gestor de Requisições (`pending` = amarelo, "aguardando
  * aprovação"). Campo sempre calculado on-the-fly, nunca persistido.
  *
- * Bloco C (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md):
+ * Bloco C (docs/ROADMAP.md):
  * `department_id` é aceito como filtro de query (`?department_id=`) para o
  * frontend restringir a fila às requisições do departamento do usuário
  * logado (Logística, Produção, Manutenção, Qualidade). Diferente de

@@ -16,8 +16,8 @@
  * NÃO duplica inventário de TI (`assets`, BR-TI-008) nem manutenção
  * (`maintenance_orders`, BR-TI-009) — apenas referencia por FK opcional.
  *
- * `requester_id` é NULLABLE (corrigido por auditoria cruzada
- * `docs/business/BLOCO_2_TI_AUDITORIA.md`, achado #3): o chamado `urgent`
+ * `requester_id` é NULLABLE (corrigido por revisao tecnica
+ * `docs/ROADMAP.md`, ajuste tecnico #3): o chamado `urgent`
  * gerado automaticamente por falha de backup (RF-TI-040/BR-TI-017) não tem
  * um usuário humano solicitante. Quando `requester_id IS NULL`,
  * `system_generated` deve ser `true` (CHECK garante que um dos dois esteja

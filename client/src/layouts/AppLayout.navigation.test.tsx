@@ -10,8 +10,8 @@ import { NAV_ITEMS_FOR_TEST } from '@/layouts/AppLayout';
 /**
  * 🛡️ Guarda de coerência da navegação por departamento.
  *
- * Nasceu da auditoria de 2026-08-11
- * (`docs/governance/auditorias/AUDITORIA_AMPLA_2026-08-11.md`, achados
+ * Nasceu da revisao tecnica de 2026-08-11
+ * (`docs/ROADMAP.md`, achados
  * F1–F5). O menu tinha dois itens — "Relatórios de Logística" e
  * "Relatórios de Compras" — apontando para o **mesmo** destino
  * (`/reports?tab=purchasing`). Como o departamento ativo é resolvido pelo

@@ -29,7 +29,7 @@
  *     coberto por `production-order-lifecycle.test.ts`).
  *
  * Âncoras:
- *   - BR-PP-001 — docs/coretriad/projects/ERP-LEGACY-001/discovery/BUSINESS_RULE_CANDIDATES_planejamento-producao.md:24-42
+ *   - BR-PP-001 — docs/ROADMAP.md:24-42
  *   - server/src/modules/production/domain/entities/ProductionOrderEntity.ts:60-67 (STATUS_TRANSITIONS, o grafo)
  *   - server/src/modules/production/domain/entities/ProductionOrderEntity.ts:157-213 (transitionTo — precedência
  *     self-transition x fora-do-grafo nas linhas 164-165; efeitos colaterais nas linhas 186-210)

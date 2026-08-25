@@ -1,7 +1,7 @@
 /**
  * Boot recusa subir em producao com o apontamento obrigatorio DESLIGADO.
  *
- * ## A brecha (auditoria de 2026-08-11)
+ * ## A brecha (revisao tecnica de 2026-08-11)
  *
  * `PRODUCTION_TRACKING_REQUIRED=warn` desliga, de uma vez, o G4 (apontamento
  * obrigatorio na conclusao da OP) e o G6 (gate de partida) — as duas regras

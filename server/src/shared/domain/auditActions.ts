@@ -17,7 +17,7 @@
  *
  * Um dos ausentes era `access_denied`: **tentativa de acesso indevido não
  * deixava rastro nenhum**. Ver
- * `docs/governance/auditorias/VARREDURA_ESCRITA_REAL_2026-08-10.md` §2.
+ * `docs/ROADMAP.md` §2.
  *
  * ## A decisão: vocabulário fechado + tabela de sinônimos
  *
@@ -240,7 +240,7 @@ export type AuditActionInput = AuditAction | AuditActionAlias;
  * Critério de escolha: **nunca mentir de categoria**. Um evento não-mutante
  * (`access_denied`, `read`, `read_sensitive`) só pode cair em outro valor
  * não-mutante (`reject`, `export`) — se caísse em `update`, uma leitura
- * passaria a contar como escrita e o relatório de auditoria ficaria pior do
+ * passaria a contar como escrita e o documento tecnico ficaria pior do
  * que sem a linha. Os cinco atos terminais caem em `status_change`, que é
  * literalmente o que eles são.
  *

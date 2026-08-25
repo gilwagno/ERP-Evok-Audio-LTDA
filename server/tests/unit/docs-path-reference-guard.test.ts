@@ -1,7 +1,7 @@
 /**
  * Guarda anti-regressão: caminho citado na documentação tem que existir.
  *
- * ## Por que este teste existe (auditoria de 2026-08-11)
+ * ## Por que este teste existe (revisao tecnica de 2026-08-11)
  *
  * A auditoria achou drift documental em 12+ arquivos. Uma fatia grande não
  * era prosa desatualizada — era **caminho errado**: `CLAUDE.md` mandava rodar

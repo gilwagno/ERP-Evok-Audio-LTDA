@@ -5,7 +5,7 @@ import type { ItemResponse, ListResponse } from './types';
  * Tipo de item de engenharia — nomenclatura alinhada ao módulo `Item` do
  * backend. `USO_E_CONSUMO` (MRO — material de uso e consumo, ex.: luva de
  * proteção, item de limpeza) e `ATIVO_IMOBILIZADO` foram adicionados no
- * Bloco A (`docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md`) para
+ * Bloco A (`docs/ROADMAP.md`) para
  * diferenciar o destino do item desde o cadastro, evitando poluir BOM/MRP
  * com itens que não são matéria-prima produtiva.
  */
@@ -49,7 +49,7 @@ export interface Item {
   custo_padrao?: string | number;
   /**
    * Opt-in de conversão automática do MRP (roadmap pós-Go-Live item 3,
-   * `docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md` seção 3): quando `true`, ordens
+   * `docs/ROADMAP.md` seção 3): quando `true`, ordens
    * planejadas geradas pelo MRP para este item são convertidas
    * automaticamente em requisição de compra, sem revisão humana. Default
    * `false`/`undefined` (conversão manual). Ver
@@ -105,7 +105,7 @@ export interface CreateItemInput {
  * consumo"/"ativo imobilizado" em `ProductsPage` (Bloco E) — itens
  * produtivos (`MATERIA_PRIMA`/`SUBCONJUNTO`/`PRODUTO_ACABADO`) continuam
  * sendo cadastrados via `POST /api/products` (modelo `Product`, dual-read
- * com `Item`, ver `docs/governance/HANDOFF_CODEX.md`).
+ * com `Item`, ver `docs/ROADMAP.md`).
  */
 export async function createItem(input: CreateItemInput) {
   const { data } = await httpClient.post<ItemResponse<Item>>('/api/items', input);

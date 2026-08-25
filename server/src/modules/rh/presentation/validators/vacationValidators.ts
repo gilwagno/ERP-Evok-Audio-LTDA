@@ -9,7 +9,7 @@
  * admissão (`ConcludeAdmissionProcessUseCase` →
  * `OpenVacationAccrualPeriodUseCase`).
  *
- * Nomes de payload × coluna (achado 9 da auditoria cruzada — mapeamento
+ * Nomes de payload × coluna (achado 9 da revisao tecnica — mapeamento
  * explícito, nunca 1:1 automático): `aviso_em` → `notice_sent_at`;
  * `override_team_limit_justification` → `fractioning_justification`;
  * `reason` (revisão) → `revision_reason`.

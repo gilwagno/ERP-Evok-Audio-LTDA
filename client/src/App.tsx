@@ -7,7 +7,7 @@ import LoginPage from '@/pages/LoginPage';
 import ForgotPasswordPage from '@/pages/ForgotPasswordPage';
 import ResetPasswordPage from '@/pages/ResetPasswordPage';
 // Sala de Comando da Diretoria — ocupa `/dashboard`, que era rota órfã
-// (auditoria de 2026-08-11). O antigo `DashboardPage` de 4 KPIs foi
+// (revisao tecnica de 2026-08-11). O antigo `DashboardPage` de 4 KPIs foi
 // substituído por esta visão de cadeia completa.
 const CommandCenterPage = lazy(() => import('@/pages/executive/CommandCenterPage'));
 // Módulo Diretoria (organograma, planejamento estratégico, atas, riscos
@@ -17,7 +17,7 @@ import HomePage from '@/pages/home/HomePage';
 
 // Landing institucional pública (`/`), exibida ANTES do login — chunk
 // próprio, sem AuthProvider/guard: não deve depender de sessão para
-// renderizar (docs/governance/HANDOFF_CODEX.md, entrada 2026-08-12).
+// renderizar (docs/ROADMAP.md, entrada 2026-08-12).
 const LandingPage = lazy(() => import('@/pages/landing/LandingPage'));
 
 // Paginas internas carregadas sob demanda (code-splitting): reduz o bundle

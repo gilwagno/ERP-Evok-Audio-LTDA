@@ -12,11 +12,11 @@
  * `enrollment_status='cancelado'` (nunca DELETE fisico, RF-RH-054) —
  * trigger bloqueia DELETE, igual ao padrao de `hr_vacation_schedules`.
  *
- * CORRIGIDO pelo `AuditorIntegrador` em 2026-08-09: `suspended_days`
+ * CORRIGIDO pelo `revisao tecnica` em 2026-08-09: `suspended_days`
  * faltava apesar de referenciado pelo contrato de API
  * (`docs/business/BLOCO_6_RH_API.md` §9.1, RF-RH-047 — suspensao de VT/VR
  * nos dias de afastamento grava `suspended_days` no vinculo, sem cancelar
- * a adesao). Ver `docs/business/BLOCO_6_RH_AUDITORIA.md` achado #3.
+ * a adesao). Ver `docs/ROADMAP.md` ajuste tecnico #3.
  */
 module.exports = {
   async up(queryInterface, Sequelize) {

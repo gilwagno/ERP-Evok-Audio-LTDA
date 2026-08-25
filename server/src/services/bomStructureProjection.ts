@@ -77,7 +77,7 @@ const { sequelize } = require('../models/index');
  * Status de BOM considerado vigente. Confirmado contra `pg_enum`
  * (`enum_bill_of_materials_status` = `draft, active, inactive, superseded`)
  * — literal de enum inexistente é a classe de defeito nº 2 catalogada em
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`,
+ * `docs/ROADMAP.md`,
  * e nem typecheck nem teste unitário a pegam.
  */
 const ACTIVE_BOM_STATUS = 'active';

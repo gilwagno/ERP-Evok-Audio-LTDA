@@ -17,12 +17,12 @@
  * confirmacao de envio eSocial); qualquer outra coluna alterada e
  * rejeitada. DELETE sempre bloqueado.
  *
- * CORRIGIDO pelo `AuditorIntegrador` em 2026-08-09: `pending_aso_risk_change`
+ * CORRIGIDO pelo `revisao tecnica` em 2026-08-09: `pending_aso_risk_change`
  * faltava apesar de referenciado pelo contrato de API
  * (`docs/business/BLOCO_6_RH_API.md` §13.1, RF-RH-066 — mudanca de
  * cargo/departamento com ASO de risco pendente marca o registro sem
  * bloquear a gravacao do historico). Ver
- * `docs/business/BLOCO_6_RH_AUDITORIA.md` achado #4.
+ * `docs/ROADMAP.md` ajuste tecnico #4.
  */
 module.exports = {
   async up(queryInterface, Sequelize) {

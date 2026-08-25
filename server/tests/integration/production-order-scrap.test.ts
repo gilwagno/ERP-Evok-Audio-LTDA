@@ -12,7 +12,7 @@ const describeIntegration = hasIntegrationPrerequisites() ? describe : describe.
  * A etapa e criada a mao (sem `production_route_step_id`), portanto o custeio
  * cai no fallback global `production_cost_settings.default_labor_rate_per_hour`.
  * Se ele estiver zerado, a conclusao falha com `G4-LABOR-RATE-MISSING` — ver
- * `docs/producao/04-ROTEIROS.md` §7 e `docs/governance/TODO.md`.
+ * `docs/producao/04-ROTEIROS.md` §7 e `docs/ROADMAP.md`.
  *
  * @param token - JWT do usuario de teste.
  * @param orderId - Id da OP.

@@ -236,7 +236,7 @@ exports.listLots = async (req: Request, res: Response, next: NextFunction) => {
  * digitado manualmente no mobile. `product_id` é opcional, usado apenas
  * para desambiguar quando o mesmo código existir em mais de um produto.
  *
- * Item 6 do roadmap (`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md`) —
+ * Item 6 do roadmap (`docs/ROADMAP.md`) —
  * rastreabilidade por lote/QR no chão de fábrica.
  *
  * @param {import('express').Request} req
@@ -532,7 +532,7 @@ exports.listWarehouses = async (req: Request, res: Response, next: NextFunction)
 
 /**
  * `POST /api/inventory/warehouses` — cria um novo depósito
- * (`authorizeModule('estoque', 'approve')`, docs/governance/TODO.md, Bloco
+ * (`authorizeModule('estoque', 'approve')`, docs/ROADMAP.md, Bloco
  * 4.2/4.3). `code` deve ser único; é normalizado para uppercase.
  *
  * @param {import('express').Request} req

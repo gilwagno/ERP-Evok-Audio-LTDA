@@ -1,9 +1,9 @@
 /**
  * Guarda anti-regressão: a documentação não pode contradizer o banco.
  *
- * ## Por que este teste existe (auditoria de 2026-08-10)
+ * ## Por que este teste existe
  *
- * `docs/governance/TODO.md` afirmava, no mesmo dia da verificação:
+ * `docs/ROADMAP.md` afirmava, no mesmo dia da verificação:
  * - "MIGRATION NÃO APLICADA — 20260810-000032/33/34/35" → as 4 aplicadas;
  * - "`purchase_orders.requester_id` é NULL-able" → `NOT NULL` desde a 000040;
  * - "tela do roteiro/Plano Mestre pendente" → ambas existem em `client/`.
@@ -16,7 +16,7 @@
  *
  * ## Ampliação de 2026-08-12
  *
- * A primeira versão olhava só o `TODO.md`. A auditoria de 2026-08-11 mostrou
+ * A primeira versão olhava só o `TODO.md`. A revisao tecnica de 2026-08-11 mostrou
  * que a mesma classe de mentira vivia em 12+ arquivos — inclusive no
  * `CLAUDE.md`, que todo agente lê antes de decidir o que fazer. A varredura
  * passou a cobrir **todo `docs/**\/*.md` + `CLAUDE.md` + `AGENTS.md`**, com a

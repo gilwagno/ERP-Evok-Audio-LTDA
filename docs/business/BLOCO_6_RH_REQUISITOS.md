@@ -85,7 +85,7 @@ sensibilidade) — ver §3 e §6.4.
 
 **Total: 81 RF-RH catalogados** (3 já implementados/renumerados, 1 já
 remediado, **19 P0, 49 P1, 8 P2** — números corrigidos pelo
-`AuditorIntegrador` em 2026-08-09: a versão original deste documento dizia
+`revisao tecnica` em 2026-08-09: a versão original deste documento dizia
 "25 P0, 40 P1, 12 P2", mas a contagem real de linhas `RF-RH-NNN` marcadas
 com cada prioridade em §1 é 19/49/8 (mais os 5 legados renumerados de
 §1.0, que não carregam tag de prioridade própria — 19+49+8+5=81, confere
@@ -682,7 +682,7 @@ mínimo viável). Nenhum RF acima cobre esses itens.
 
 ## 7. Priorização Consolidada
 
-**Nota de correção (`AuditorIntegrador`, 2026-08-09):** os totais por
+**Nota de correção (`revisao tecnica`, 2026-08-09):** os totais por
 prioridade abaixo foram recontados diretamente das 81 linhas `RF-RH-NNN`
 de §1 (grep determinístico, não estimativa) — a versão original desta
 seção citava 25/40/12, que não batia com a contagem real de tags `P0`/

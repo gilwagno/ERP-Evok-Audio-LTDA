@@ -6,7 +6,7 @@
  * ## D-M (2026-08-10) — cancelar a nota DEVOLVE o produto ao estoque
  *
  * Decisão do dono em
- * `docs/governance/PLANO_ACAO_CADEIA_PRODUTO_2026-08-09.md` §4: até esta
+ * `docs/ROADMAP.md` §4: até esta
  * data cancelar uma NF-e autorizada **não devolvia estoque** — comportamento
  * antigo, mantido de propósito no G9 para "baixado == faturado" seguir
  * valendo. *"Cancelou a nota, a mercadoria volta a existir."*
@@ -170,7 +170,7 @@ class CancelSaleNfeUseCase extends UseCase {
     // devolver o pedido inteiro seria pior que não devolver (criaria estoque
     // do nada em venda parcialmente faturada). Venda anterior ao histórico
     // multi-NF-e cai aqui; fica registrado como risco residual em
-    // `docs/governance/TODO.md`.
+    // `docs/ROADMAP.md`.
     const snapshot: any[] = Array.isArray(saleInvoice?.items) ? saleInvoice.items : [];
     if (snapshot.length === 0) {
       logger.warn('[D-M] NF-e cancelada sem snapshot de itens: estoque NAO devolvido', {

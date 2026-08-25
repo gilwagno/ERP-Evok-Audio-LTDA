@@ -1,8 +1,8 @@
 /**
  * Use case: desligar (soft delete) um funcionário.
  *
- * BLOCO 6 RH (2026-08-09) — pendência #13 da auditoria cruzada
- * (`docs/business/BLOCO_6_RH_AUDITORIA.md`), decisão do dono do produto:
+ * BLOCO 6 RH (2026-08-09) — pendencia operacional #13
+ * (`docs/ROADMAP.md`), decisão do dono do produto:
  * `DELETE /api/employees/:id` (este use case) é BLOQUEADO quando existe um
  * `HrTerminationProcess` aberto (`status` fora de `concluido`/`cancelado`)
  * para o mesmo funcionário — o desligamento formal passa a ser

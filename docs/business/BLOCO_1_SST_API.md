@@ -207,7 +207,7 @@ vencida na `data_entrega` (BR-SST-001): a entrega **não é criada**.
 { "tipo_evidencia": "aceite_eletronico", "arquivo_url": "https://.../assinatura-501.png" }
 ```
 `tipo_evidencia` (enum): `assinatura_digitalizada` / `aceite_eletronico` /
-`biometria` (exemplo corrigido na auditoria cruzada — o valor original,
+`biometria` (exemplo corrigido na revisao tecnica — o valor original,
 `"assinatura_eletronica"`, não é um dos 3 valores do ENUM
 `sst_entregas_epi.evidencia_tipo`, `server/migrations/20260806-000131-create-sst-entrega-epi.cjs`;
 falharia com violação de tipo ENUM se implementado literalmente).
@@ -244,8 +244,8 @@ Só aplicável a `EntregaEPI.status = "confirmada"` e a EPI reutilizável
 **não grava coluna na própria `sst_entregas_epi`** — cria uma linha em
 `sst_devolucoes_epi` (tabela própria, insert-only, decisão final do
 `AdmDBA`, `BLOCO_1_SST_MODELO_DADOS.md` §1.3/§14 item 3), referenciando
-`entrega_epi_id`. **Correção aplicada na auditoria cruzada
-(`AuditorIntegrador`, 2026-08-06):** a redação anterior desta seção
+`entrega_epi_id`. **Correcao tecnica aplicada
+(`revisao tecnica`, 2026-08-06):** a redação anterior desta seção
 ("grava em coluna própria devolucao_data/devolucao_condicao") descrevia um
 desenho de coluna-na-própria-tabela que o `AdmDBA` descartou em favor da
 tabela dedicada — o texto estava desalinhado com o schema real. O
@@ -536,7 +536,7 @@ eleitoral e criação de mandato exigem `approve`.
 ```
 `origem` (enum): `eleito` / `designado`. `papel` (enum): `presidente` /
 `vice_presidente` / `secretario` / `titular` / `suplente` (corrigido na
-auditoria cruzada — o texto original usava `vice`, que não corresponde ao
+revisao tecnica — o texto original usava `vice`, que não corresponde ao
 valor real do ENUM em `sst_membros_cipa.papel`,
 `server/migrations/20260806-000138-create-sst-cipa.cjs`: `vice_presidente`;
 se implementado como escrito, todo `POST` com `papel: "vice"` falharia com
@@ -600,7 +600,7 @@ vencimento.
   "epi_types_ids": [12], "data_revisao_prevista": "2028-06-01"
 }
 ```
-**Correção aplicada na auditoria cruzada (`AuditorIntegrador`, 2026-08-06):**
+**Correcao tecnica aplicada (`revisao tecnica`, 2026-08-06):**
 o exemplo original enviava `"setor": "Injeção"` (texto livre), mas
 `sst_riscos_ocupacionais.department_id` é uma FK `INTEGER NOT NULL` para
 `departments.id` (`server/migrations/20260806-000139-create-sst-pgr-ges.cjs`)
@@ -618,7 +618,7 @@ Manutenção/Patrimônio), nunca uma string livre.
 declaração explícita de que o setor não tem risco identificado —
 `categoria_agente` e `agente` passaram a `NULL`-áveis especificamente para
 esse caso, com `CHECK ck_sst_riscos_ocupacionais_ausencia_coerente`
-impedindo o meio-termo (ver correção de schema na auditoria cruzada,
+impedindo o meio-termo (ver correção de schema na revisao tecnica,
 `BLOCO_1_SST_MODELO_DADOS.md` §7). Este payload não estava documentado na
 primeira versão desta seção, mesmo sendo um requisito P0 (RF-SST-036).
 
@@ -655,12 +655,12 @@ Base: `/api/sst/training-matrix`, `/api/sst/trainings`.
 `identificacao_operador` (opcional, exigido na prática apenas quando
 `norma = "NR-11"`, RF-SST-047): crachá/identificação do operador de
 empilhadeira — mapeia direto para `sst_treinamentos.identificacao_operador`.
-Campo adicionado ao exemplo na auditoria cruzada (existia no dicionário de
+Campo adicionado ao exemplo na revisao tecnica (existia no dicionário de
 dados do `AdmDBA` mas não aparecia em nenhum payload de request deste
 contrato).
 `norma` (enum): `NR-6` / `NR-10` / `NR-11` / `NR-12` / `NR-17` / `NR-20` /
 `NR-23_brigada` / `primeiros_socorros` / `CIPA` / `DDS_tema` / `outro`
-(corrigido na auditoria cruzada — o texto original usava `brigada`/`cipa`,
+(corrigido na revisao tecnica — o texto original usava `brigada`/`cipa`,
 que não correspondem aos valores reais do ENUM
 `sst_treinamentos.norma`, `server/migrations/20260806-000140-create-sst-treinamento.cjs`:
 `NR-23_brigada`/`CIPA` — `DDS_tema` também existe nesse ENUM mas não em
@@ -719,7 +719,7 @@ já resolvido em Manutenção/Patrimônio.
   ]
 }
 ```
-`department_id` (corrigido na auditoria cruzada — mesma razão de
+`department_id` (corrigido na revisao tecnica — mesma razão de
 `/api/sst/risks` acima: `sst_inspecoes_seguranca.department_id` é FK
 `INTEGER NOT NULL`, não texto livre de setor).
 
@@ -734,7 +734,7 @@ tratativa imediata (RF-SST-049), aparecendo destacada no dashboard.
 
 Base: `/api/sst/corrective-actions`. `authorizeModule('sst', ...)`: leituras
 e criação `operate`, atualização de status/evidência `operate` (adicionado
-na auditoria cruzada — a versão original desta seção não declarava o nível
+na revisao tecnica — a versão original desta seção não declarava o nível
 de RBAC explicitamente, diferente de todas as outras 8 seções deste
 documento; comportamento assumido é o mesmo do resto do módulo `sst`, sem
 exceção de leitura enxuta aqui). Reutiliza o mesmo padrão de conceito de
@@ -874,7 +874,7 @@ sequenceDiagram
 ## Resumo — Handoff
 
 **Total de endpoints especificados neste contrato: 75** (recontado na
-auditoria cruzada, `AuditorIntegrador`, 2026-08-06 — a contagem original de
+revisao tecnica, `revisao tecnica`, 2026-08-06 — a contagem original de
 "65" estava desatualizada/incorreta; 75 é a contagem real de linhas
 `GET`/`POST`/`PUT`/`PATCH`/`DELETE` nas tabelas de rota acima), distribuídos em 9
 grupos de recurso (EPI, ASO/PCMSO, Acidente/CAT, Fila eSocial, CIPA,
@@ -917,7 +917,7 @@ de origem.
    (dados separados, conforme integração (d) do brief).
 
 **Pendências/perguntas para o `AdmDBA` (schema em paralelo) — RESOLVIDAS na
-auditoria cruzada (`AuditorIntegrador`, 2026-08-06):**
+revisao tecnica (`revisao tecnica`, 2026-08-06):**
 1. ~~Confirmar se `EntregaEPI` guarda devolução em coluna própria ou tabela
    dedicada~~ — **Resolvido:** o `AdmDBA` modelou como tabela própria
    (`sst_devolucoes_epi`, insert-only). `POST /:id/return` **cria um
@@ -931,7 +931,7 @@ auditoria cruzada (`AuditorIntegrador`, 2026-08-06):**
    `dias_perdidos`/`houve_cat`, sem trilha de quem/quando). Adicionada
    `sst_acidente_complementos` (insert-only:
    `acidente_id`/`campo`/`valor_anterior`/`valor_novo`/`motivo`/`registrado_por`)
-   na auditoria cruzada — `POST /:id/complements` grava nessa tabela E
+   na revisao tecnica — `POST /:id/complements` grava nessa tabela E
    atualiza a coluna consolidada em `sst_acidentes` na mesma transação.
 3. ~~`EventoESocialSST.entidade_origem` polimórfico vs. 3 FKs~~ —
    **Resolvido:** o `AdmDBA` modelou como par genérico `(origem_tipo,
@@ -954,7 +954,7 @@ auditoria cruzada (`AuditorIntegrador`, 2026-08-06):**
    use-case de desligamento do RH) ou um evento assíncrono (fila interna),
    já que o projeto não tem hoje um barramento de eventos formal entre
    módulos — todos os gatilhos entre RH/SST hoje seriam chamada direta de
-   use-case a use-case (acoplamento a definir com o `AuditorIntegrador`).
+   use-case a use-case (acoplamento a definir com o `revisao tecnica`).
 6. RF-SST-020 (relatório anual PCMSO) e RF-SST-050 (consumo de status de
    extintores/proteções do Patrimônio/Manutenção) ficaram fora do escopo de
    endpoint detalhado deste bloco — citados na tabela de rastreabilidade

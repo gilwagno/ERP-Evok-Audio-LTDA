@@ -14,7 +14,7 @@
  *   saindo como `''`, jamais `null`, mesmo com o campo novo no payload.
  *
  * ⚠️ Teste unitário usa repositório dublê e **não** prova escrita real — ver
- * `docs/governance/auditorias/CLASSE_DE_DEFEITO_VERIFICACAO_2026-08-10.md`.
+ * `docs/ROADMAP.md`.
  * A escrita real contra o PostgreSQL (INSERT com e sem CNAE, dentro de
  * transação revertida) foi executada à parte e está registrada no handoff.
  */

@@ -2,7 +2,7 @@
  * Test: netagem CONJUNTA de multiplas demandas + rateio por origem
  * (`GenerateMrpPlanUseCase` × `allocatePlanByOrigin`).
  *
- * Defeito CRITICO 1 da auditoria de 2026-08-11: o use case rodava o motor uma
+ * Defeito decisao tecnica 1 da revisao tecnica de 2026-08-11: o use case rodava o motor uma
  * vez POR demanda, sempre com o estoque integro, e cada demanda abatia o
  * saldo inteiro. Duas demandas de 100 contra 100 em estoque davam necessidade
  * liquida ZERO nas duas — o plano voltava vazio e **a fabrica comprava a

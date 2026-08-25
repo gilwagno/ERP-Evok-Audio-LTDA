@@ -22,8 +22,8 @@
  * revogado, equipamentos recolhidos, arquivos transferidos) — a validação
  * de estrutura fica na aplicação (RF-TI-033).
  *
- * `corporate_email`/`equipment_needed` (corrigido por auditoria cruzada
- * `docs/business/BLOCO_2_TI_AUDITORIA.md`, achado #7): o contrato de API
+ * `corporate_email`/`equipment_needed` (corrigido por revisao tecnica
+ * `docs/ROADMAP.md`, ajuste tecnico #7): o contrato de API
  * (`BLOCO_2_TI_API.md` §4, `POST /api/ti/access-requests`) já expunha esses
  * dois campos no payload de `grant` (RF-TI-031, do brief: "e-mail
  * corporativo, equipamentos necessários"), mas a migration original não os

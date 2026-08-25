@@ -8,7 +8,7 @@
  * "atual" (única), que fazia emissões parciais sucessivas sobrescreverem
  * chave/protocolo/XML umas das outras (ver
  * `server/src/modules/fiscal/application/use-cases/IssueSaleNfeUseCase.ts`,
- * seção "FATURAMENTO PARCIAL", e `docs/governance/TODO.md`).
+ * seção "FATURAMENTO PARCIAL", e `docs/ROADMAP.md`).
  *
  * PADRÃO EXPAND-CONTRACT (dual-write, decisão desta rodada 2026-08-06):
  * `Sale.nfe_*` NÃO foi removido — continua sendo atualizado com os dados da

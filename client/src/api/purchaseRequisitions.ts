@@ -83,7 +83,7 @@ export interface RequisitionListParams {
   status?: RequisitionStatus;
   /**
    * Filtro por departamento (Bloco C/E,
-   * `docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md`) — usado pelas
+   * `docs/ROADMAP.md`) — usado pelas
    * telas de requisição por departamento (Logística, Produção, Manutenção,
    * Qualidade) para restringir a listagem ao departamento do usuário
    * logado. Filtro de leitura, sem risco de spoofing.

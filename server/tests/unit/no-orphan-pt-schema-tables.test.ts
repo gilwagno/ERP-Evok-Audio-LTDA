@@ -1,13 +1,13 @@
 /**
  * Teste de guarda (anti-regressão) da Onda 2 de desarme de "bombas
- * latentes" (`docs/governance/auditorias/LEVANTAMENTO_ERP_2026-08-02.md`, seção "Bombas latentes
+ * latentes" (`docs/ROADMAP.md`, seção "Bombas latentes
  * conhecidas" / item 10 do roadmap — fase "contract" da unificação
  * legado/novo).
  *
  * Contexto: `01_schema.sql` (baseline `20260731-000001-baseline-schema`)
  * criou um schema-fantasma paralelo em português que NUNCA foi adotado
  * pelo app real (0 linhas em produção/dev, 0 models Sequelize, 0 uso em
- * `server/src` — confirmado por auditoria em 2026-08-06, ver migration
+ * `server/src` — confirmado por revisao tecnica em 2026-08-06, ver migration
  * `20260806-000042-comment-deprecated-orphan-pt-schema-tables`, que marca
  * estas 12 tabelas como `DEPRECATED` via `COMMENT ON TABLE` no banco).
  * O app real usa o equivalente em inglês (`users`, `suppliers`,

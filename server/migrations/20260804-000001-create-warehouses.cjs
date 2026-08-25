@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Bloco 4 (docs/governance/TODO.md) — Multiplos Depositos (UC-42).
+ * Bloco 4 (docs/ROADMAP.md) — Multiplos Depositos (UC-42).
  *
  * Cria `warehouses` (deposito cadastravel) e `product_warehouse_stock`
  * (saldo por par produto/deposito), adiciona `warehouse_id` nullable em

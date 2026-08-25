@@ -2,7 +2,7 @@
 
 /**
  * Bloco A do TODO de reorganizacao de departamentos
- * (docs/governance/TODO_REORGANIZACAO_DEPARTAMENTOS.md, secao 3): ativo
+ * (docs/ROADMAP.md, secao 3): ativo
  * (`Asset`) comprado com defeito precisa poder ser vinculado a uma NC,
  * assim como hoje ja acontece com `product_id`/`purchase_item_id`. Sem
  * este campo, `NonConformity` nao tem como apontar para `assets` —
