@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { SelectNative } from '@/components/ui/select-native';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { formatCurrency } from '@/lib/format';
 import {
   Dialog,
   DialogContent,
@@ -35,6 +36,11 @@ function toNumber(value: number | string | null | undefined): number {
 function formatRate(value: number | string | null | undefined): string {
   if (value === null || value === undefined) return '—';
   return `${(toNumber(value) * 100).toFixed(1).replace('.', ',')}%`;
+}
+
+function formatHourlyCost(value: number | string | null | undefined): string {
+  const currency = formatCurrency(value);
+  return currency === '-' ? '—' : `${currency}/h`;
 }
 
 function utilizationTone(rate: number | null): string {
@@ -64,6 +70,7 @@ const workCenterSchema = z.object({
   machines_count: z.coerce.number().int('Deve ser inteiro.').min(1, 'Mínimo 1.'),
   capacity_hours_per_day: z.coerce.number().gt(0, 'Deve ser maior que zero.').lte(24, 'Máximo 24h.'),
   efficiency_factor: z.coerce.number().gt(0, 'Deve ser maior que zero.').lte(1, 'Máximo 1 (100%).'),
+  cost_per_hour: z.coerce.number().min(0, 'Não pode ser negativo.').max(1_000_000, 'Máximo R$ 1.000.000/h.'),
   active: z.boolean().optional(),
 });
 
@@ -90,6 +97,7 @@ const DEFAULT_WORK_CENTER_VALUES: WorkCenterFormData = {
   machines_count: 1,
   capacity_hours_per_day: 8,
   efficiency_factor: 1,
+  cost_per_hour: 0,
   active: true,
 };
 
@@ -130,6 +138,7 @@ function WorkCenterFormDialog({
             machines_count: workCenter.machines_count,
             capacity_hours_per_day: toNumber(workCenter.capacity_hours_per_day),
             efficiency_factor: toNumber(workCenter.efficiency_factor),
+            cost_per_hour: toNumber(workCenter.cost_per_hour),
             active: workCenter.active,
           }
         : DEFAULT_WORK_CENTER_VALUES,
@@ -143,7 +152,7 @@ function WorkCenterFormDialog({
           <DialogTitle>{workCenter ? 'Editar centro de trabalho' : 'Novo centro de trabalho'}</DialogTitle>
         </DialogHeader>
         <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)} noValidate>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="wc-code">Código</Label>
               <Input id="wc-code" {...register('code')} />
@@ -159,7 +168,7 @@ function WorkCenterFormDialog({
             <Label htmlFor="wc-description">Descrição</Label>
             <Input id="wc-description" {...register('description')} />
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="wc-machines">Máquinas</Label>
               <Input id="wc-machines" type="number" step="1" min="1" {...register('machines_count')} />
@@ -178,6 +187,11 @@ function WorkCenterFormDialog({
               {errors.efficiency_factor && (
                 <p className="text-sm text-destructive">{errors.efficiency_factor.message}</p>
               )}
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="wc-cost-per-hour">Custo/hora (R$)</Label>
+              <Input id="wc-cost-per-hour" type="number" step="0.01" min="0" {...register('cost_per_hour')} />
+              {errors.cost_per_hour && <p className="text-sm text-destructive">{errors.cost_per_hour.message}</p>}
             </div>
           </div>
           {workCenter && (
@@ -406,6 +420,7 @@ export default function WorkCentersPage() {
         machines_count: values.machines_count,
         capacity_hours_per_day: values.capacity_hours_per_day,
         efficiency_factor: values.efficiency_factor,
+        cost_per_hour: values.cost_per_hour,
       });
     }
   }
@@ -512,16 +527,17 @@ export default function WorkCentersPage() {
                 <TableHead className="text-right">Máquinas</TableHead>
                 <TableHead className="text-right">Capacidade (h/dia)</TableHead>
                 <TableHead className="text-right">Eficiência</TableHead>
+                <TableHead className="text-right">Custo/hora</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {listQuery.isLoading ? (
-                <TableSkeletonRows rows={4} columns={7} />
+                <TableSkeletonRows rows={4} columns={8} />
               ) : workCenters.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="text-center text-muted-foreground">
+                  <TableCell colSpan={8} className="text-center text-muted-foreground">
                     Nenhum centro de trabalho cadastrado.
                   </TableCell>
                 </TableRow>
@@ -533,6 +549,7 @@ export default function WorkCentersPage() {
                     <TableCell className="text-right">{workCenter.machines_count}</TableCell>
                     <TableCell className="text-right">{toNumber(workCenter.capacity_hours_per_day)}</TableCell>
                     <TableCell className="text-right">{formatRate(workCenter.efficiency_factor)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{formatHourlyCost(workCenter.cost_per_hour)}</TableCell>
                     <TableCell>
                       <Badge variant={workCenter.active ? 'secondary' : 'outline'}>
                         {workCenter.active ? 'Ativo' : 'Inativo'}

@@ -17,6 +17,7 @@ export interface WorkCenter {
   machines_count: number;
   capacity_hours_per_day: number | string;
   efficiency_factor: number | string;
+  cost_per_hour: number | string;
   active: boolean;
   shifts?: WorkCenterShift[];
 }
@@ -34,6 +35,7 @@ export interface CreateWorkCenterInput {
   machines_count: number;
   capacity_hours_per_day: number;
   efficiency_factor: number;
+  cost_per_hour: number;
 }
 
 export interface UpdateWorkCenterInput {
@@ -43,6 +45,7 @@ export interface UpdateWorkCenterInput {
   machines_count?: number;
   capacity_hours_per_day?: number;
   efficiency_factor?: number;
+  cost_per_hour?: number;
   active?: boolean;
 }
 
