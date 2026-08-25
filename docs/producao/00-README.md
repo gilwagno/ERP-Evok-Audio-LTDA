@@ -10,7 +10,8 @@ docs/producao/
 ├── 03-MANUFATURA.md          <- Manufatura (Injeção, Montagem, Testes)
 ├── 04-ROTEIROS.md            <- Roteiros de fabricação detalhados
 ├── 05-CUSTOS.md              <- Custo industrial (MP, MOD, CIF)
-└── 06-BOM.md                 <- BOM (Bill of Materials), modelos, API, fluxos
+├── 06-BOM.md                 <- BOM (Bill of Materials), modelos, API, fluxos
+└── PESQUISA_BOM_REFERENCIAS.md <- Referencias externas e consenso sobre BOM
 ```
 
 ## Departamentos Cobertos

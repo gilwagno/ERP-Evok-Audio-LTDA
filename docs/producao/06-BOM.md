@@ -9,7 +9,7 @@
 
 ## 🎯 Papel do Módulo na Fábrica
 
-O módulo **BOM (Bill of Materials)** é o coração da Engenharia do Produto. Ele define **DO QUE** cada alto-falante é feito e **COMO** é montado.
+O módulo **BOM (Bill of Materials)** é o coração da Engenharia do Produto. Ele define **DO QUE** cada alto-falante é feito; o **COMO** operacional fica no roteiro de fabricação, vinculado à BOM quando necessário.
 
 ### Por que a BOM é crítica para a EVOK ÁUDIO?
 
