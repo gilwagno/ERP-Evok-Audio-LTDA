@@ -108,6 +108,30 @@ describe('BomPage', () => {
     expect(await screen.findByText(/insuficiente/)).toBeInTheDocument();
   });
 
+  it('envia a perda percentual do componente quando informada, e omite quando em branco', async () => {
+    const user = userEvent.setup();
+    mockedBomApi.createBom.mockResolvedValue({ id: 3, product_id: 10, revision: '01', status: 'active' });
+
+    renderPage();
+
+    await user.click(screen.getByRole('button', { name: /nova estrutura/i }));
+    await screen.findAllByRole('option', { name: /Alto-falante 12/ });
+
+    await user.selectOptions(screen.getByLabelText('Produto acabado'), '10');
+    await user.selectOptions(screen.getByLabelText('Componente', { exact: true }), '10');
+    const quantityInput = screen.getAllByPlaceholderText('Qtd.')[0];
+    await user.clear(quantityInput);
+    await user.type(quantityInput, '4');
+    await user.type(screen.getByLabelText('Perda percentual do componente'), '7.5');
+    await user.click(screen.getByRole('button', { name: 'Criar estrutura' }));
+
+    await waitFor(() => expect(mockedBomApi.createBom).toHaveBeenCalled());
+    expect(mockedBomApi.createBom.mock.calls[0][0]).toEqual({
+      product_id: 10,
+      items: [{ component_product_id: 10, quantity: 4, scrap_percentage: 7.5 }],
+    });
+  });
+
   it('bloqueia a criação sem produto/componente selecionados e mostra os erros de validação', async () => {
     const user = userEvent.setup();
     renderPage();

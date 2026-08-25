@@ -14,6 +14,8 @@ export interface Bom {
 export interface BomItemInput {
   component_product_id: number;
   quantity: number;
+  /** Perda percentual (0-100) aplicada na explosão: quantidade líquida = quantidade × (1 + perda/100). */
+  scrap_percentage?: number;
 }
 
 export interface CreateBomInput {

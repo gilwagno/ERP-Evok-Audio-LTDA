@@ -20,9 +20,16 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogT
 import { TableSkeletonRows } from '@/components/TableSkeletonRows';
 import { Pagination } from '@/components/Pagination';
 
+/** `<input>` vazio ('') vira "sem perda" (0%), não erro de validação nem `NaN` silencioso. */
+const emptyStringToUndefined = (value: unknown) => (value === '' ? undefined : value);
+
 const bomItemSchema = z.object({
   component_product_id: z.coerce.number().int().positive('Selecione um componente.'),
   quantity: z.coerce.number().positive('Quantidade deve ser maior que zero.'),
+  scrap_percentage: z.preprocess(
+    emptyStringToUndefined,
+    z.coerce.number().min(0, 'Perda não pode ser negativa.').max(100, 'Perda não pode passar de 100%.').optional(),
+  ),
 });
 
 const bomSchema = z.object({
@@ -30,7 +37,8 @@ const bomSchema = z.object({
   items: z.array(bomItemSchema).min(1, 'Adicione ao menos um componente.'),
 });
 
-type BomFormData = z.infer<typeof bomSchema>;
+type BomFormInput = z.input<typeof bomSchema>;
+type BomFormData = z.output<typeof bomSchema>;
 
 const BOM_STATUS: Record<bomApi.BomStatus, { label: string; variant: 'success' | 'secondary' | 'warning' }> = {
   active: { label: 'Ativa', variant: 'success' },
@@ -77,9 +85,9 @@ export default function BomPage() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<BomFormData>({
+  } = useForm<BomFormInput, unknown, BomFormData>({
     resolver: zodResolver(bomSchema),
-    defaultValues: { items: [{ component_product_id: undefined, quantity: 1 }] as never },
+    defaultValues: { items: [{ component_product_id: undefined, quantity: 1, scrap_percentage: undefined }] as never },
   });
   const { fields, append, remove } = useFieldArray({ control, name: 'items' });
 
@@ -89,7 +97,7 @@ export default function BomPage() {
       queryClient.invalidateQueries({ queryKey: ['boms'] });
       setOpen(false);
       setProductSearch('');
-      reset({ product_id: undefined, items: [{ component_product_id: undefined, quantity: 1 }] } as never);
+      reset({ product_id: undefined, items: [{ component_product_id: undefined, quantity: 1, scrap_percentage: undefined }] } as never);
       setFormError(null);
     },
     onError: (error) => setFormError(extractApiErrorMessage(error)),
@@ -224,6 +232,16 @@ export default function BomPage() {
                             className="w-24"
                             {...register(`items.${index}.quantity`)}
                           />
+                          <Input
+                            type="number"
+                            step="any"
+                            min="0"
+                            max="100"
+                            placeholder="Perda %"
+                            aria-label="Perda percentual do componente"
+                            className="w-24"
+                            {...register(`items.${index}.scrap_percentage`)}
+                          />
                           <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} disabled={fields.length === 1} aria-label="Remover componente">
                             <Trash2 className="size-4" />
                           </Button>
@@ -232,11 +250,19 @@ export default function BomPage() {
                           <p className="text-sm text-destructive">{itemErrors.component_product_id.message}</p>
                         )}
                         {itemErrors?.quantity && <p className="text-sm text-destructive">{itemErrors.quantity.message}</p>}
+                        {itemErrors?.scrap_percentage && (
+                          <p className="text-sm text-destructive">{itemErrors.scrap_percentage.message}</p>
+                        )}
                       </div>
                     );
                   })}
                   {errors.items?.message && <p className="text-sm text-destructive">{errors.items.message}</p>}
-                  <Button type="button" variant="outline" size="sm" onClick={() => append({ component_product_id: undefined, quantity: 1 } as never)}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => append({ component_product_id: undefined, quantity: 1, scrap_percentage: undefined } as never)}
+                  >
                     <Plus className="size-3" /> Adicionar componente
                   </Button>
                 </div>
