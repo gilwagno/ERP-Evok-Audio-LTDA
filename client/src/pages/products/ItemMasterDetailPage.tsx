@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowLeft, Plus } from 'lucide-react';
+import { ArrowLeft, ExternalLink, ListTree, Plus } from 'lucide-react';
 
 import * as itemsApi from '@/api/items';
 import * as itemSuppliersApi from '@/api/itemSuppliers';
@@ -12,7 +12,6 @@ import * as suppliersApi from '@/api/suppliers';
 import * as engineeringApi from '@/api/engineering';
 import { translateApiError, type DidacticError } from '@/lib/translateApiError';
 import { DidacticAlert } from '@/components/DidacticAlert';
-import { ItemSearchSelect } from '@/components/ItemSearchSelect';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -104,7 +103,7 @@ export default function ItemMasterDetailPage() {
           {tab === 'geral' && <GeneralTab item={item} />}
           {tab === 'tecnica' && <TechnicalSpecSection item={item} />}
           {tab === 'fornecedores' && <SuppliersSection item={item} />}
-          {tab === 'estrutura' && <StructureSection item={item} />}
+          {tab === 'estrutura' && <StructureSection />}
         </>
       )}
     </div>
@@ -730,140 +729,30 @@ function SuppliersSection({ item }: { item: itemsApi.Item }) {
 }
 
 // ---------------------------------------------------------------------
-// Aba: Estrutura (BOM do item mestre)
+// Aba: Estrutura produtiva oficial
 // ---------------------------------------------------------------------
 
-function StructureSection({ item }: { item: itemsApi.Item }) {
-  const { hasRole } = useAuth();
-  const canWrite = hasRole('admin', 'operator');
-  const [component, setComponent] = React.useState<itemsApi.Item | null>(null);
-  const [quantidade, setQuantidade] = React.useState('1');
-  const [perda, setPerda] = React.useState('');
-  const [createError, setCreateError] = React.useState<DidacticError | null>(null);
-  const [created, setCreated] = React.useState(false);
-
-  const [explodeQty, setExplodeQty] = React.useState('1');
-
-  const {
-    data: exploded,
-    isLoading: isExploding,
-    isError: isExplodeError,
-    refetch: refetchExplode,
-  } = useQuery({
-    queryKey: ['item-structure-explode', item.id, explodeQty],
-    queryFn: () => itemsApi.explodeItemStructure(item.id, { quantity: Number(explodeQty) || 1 }),
-  });
-
-  const createMutation = useMutation({
-    mutationFn: () =>
-      itemsApi.createItemStructure(item.id, {
-        item_componente_id: component!.id,
-        quantidade: Number(quantidade),
-        perda_percentual: perda ? Number(perda) : undefined,
-      }),
-    onSuccess: () => {
-      setCreated(true);
-      setCreateError(null);
-      setComponent(null);
-      setQuantidade('1');
-      setPerda('');
-      refetchExplode();
-    },
-    onError: (error) => setCreateError(translateApiError(error, 'Não foi possível adicionar o componente à estrutura')),
-  });
-
+function StructureSection() {
   return (
-    <div className="flex flex-col gap-4">
-      {canWrite && (
-        <Card>
-          <CardContent className="flex flex-col gap-3 pt-6">
-            <p className="text-sm font-semibold">Adicionar componente à estrutura</p>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <Label>Item componente</Label>
-                <ItemSearchSelect value={component} onChange={setComponent} />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="quantidade">Quantidade por unidade</Label>
-                <Input id="quantidade" type="number" step="any" value={quantidade} onChange={(event) => setQuantidade(event.target.value)} />
-              </div>
-            </div>
-            <div className="flex flex-col gap-1.5 max-w-xs">
-              <Label htmlFor="perda">Perda (%)</Label>
-              <Input id="perda" type="number" step="any" value={perda} onChange={(event) => setPerda(event.target.value)} />
-            </div>
-            {createError && <DidacticAlert error={createError} />}
-            {created && !createError && <p className="text-sm font-medium text-success">Componente adicionado com sucesso.</p>}
-            <div>
-              <Button
-                type="button"
-                disabled={!component || !quantidade || createMutation.isPending}
-                onClick={() => createMutation.mutate()}
-              >
-                {createMutation.isPending ? 'Adicionando...' : 'Adicionar componente'}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2">
-          <p className="text-sm font-semibold">Explosão da estrutura</p>
-          <Label htmlFor="explode-qty" className="text-sm text-muted-foreground">
-            Quantidade
-          </Label>
-          <Input
-            id="explode-qty"
-            type="number"
-            step="any"
-            className="w-28"
-            value={explodeQty}
-            onChange={(event) => setExplodeQty(event.target.value)}
-          />
+    <Card>
+      <CardContent className="flex flex-col gap-4 pt-6">
+        <div className="flex items-start gap-3">
+          <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
+            <ListTree className="size-5" />
+          </div>
+          <div className="space-y-1">
+            <h2 className="text-base font-semibold">Estrutura produtiva</h2>
+            <p className="text-sm text-muted-foreground">
+              A estrutura oficial de componentes, revisões e explosão de materiais é gerida no módulo Estrutura de Produto (BOM).
+            </p>
+          </div>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Não há um endpoint de listagem "rasa" da estrutura — esta tabela mostra a explosão agregada por nível
-          (mesmo cálculo usado pelo MRP), que é hoje a única forma de visualizar os componentes já cadastrados.
-        </p>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Nível</TableHead>
-              <TableHead>Código</TableHead>
-              <TableHead>Descrição</TableHead>
-              <TableHead>Quantidade bruta</TableHead>
-              <TableHead>Data de necessidade</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {isExploding && <TableSkeletonRows columns={5} />}
-            {isExplodeError && (
-              <TableRow>
-                <TableCell colSpan={5} className="text-center text-destructive">
-                  Não foi possível explodir a estrutura deste item.
-                </TableCell>
-              </TableRow>
-            )}
-            {exploded?.map((entry, index) => (
-              <TableRow key={`${entry.item_id}-${index}`}>
-                <TableCell>{entry.nivel}</TableCell>
-                <TableCell>{entry.codigo ?? '-'}</TableCell>
-                <TableCell>{entry.descricao ?? '-'}</TableCell>
-                <TableCell>{Number(entry.quantidade_bruta)}</TableCell>
-                <TableCell>{entry.data_necessidade ? new Date(entry.data_necessidade).toLocaleDateString('pt-BR') : '-'}</TableCell>
-              </TableRow>
-            ))}
-            {!isExploding && !isExplodeError && (exploded?.length ?? 0) === 0 && (
-              <TableRow>
-                <TableCell colSpan={5} className="text-center text-muted-foreground">
-                  Este item não tem estrutura/componentes cadastrados.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
-    </div>
+        <Button asChild className="w-fit">
+          <Link to="/production/bom">
+            Abrir Estrutura de Produto (BOM) <ExternalLink />
+          </Link>
+        </Button>
+      </CardContent>
+    </Card>
   );
 }

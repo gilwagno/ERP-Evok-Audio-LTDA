@@ -6,6 +6,8 @@ import { MemoryRouter } from 'react-router';
 import App from './App';
 import * as masterProductionApi from '@/api/masterProduction';
 import * as dashboardApi from '@/api/dashboard';
+import * as bomApi from '@/api/bom';
+import * as productsApi from '@/api/products';
 
 /**
  * Fiação de rota — o que nenhum teste de página pega.
@@ -40,9 +42,13 @@ vi.mock('@/context/AuthContext', () => ({
 
 vi.mock('@/api/masterProduction');
 vi.mock('@/api/dashboard');
+vi.mock('@/api/bom');
+vi.mock('@/api/products');
 
 const mockedMasterProduction = vi.mocked(masterProductionApi);
 const mockedDashboard = vi.mocked(dashboardApi);
+const mockedBom = vi.mocked(bomApi);
+const mockedProducts = vi.mocked(productsApi);
 
 /**
  * Monta o `App` (tabela de rotas real) num caminho.
@@ -70,6 +76,16 @@ describe('Fiacao de rotas — Plano Mestre de Producao', () => {
       success: true,
       data: [],
       pagination: { total: 0, page: 1, limit: 10, totalPages: 0 },
+    });
+    mockedBom.listBoms.mockResolvedValue({
+      success: true,
+      data: [],
+      pagination: { total: 0, page: 1, limit: 20, totalPages: 0 },
+    });
+    mockedProducts.listProducts.mockResolvedValue({
+      success: true,
+      data: [],
+      pagination: { total: 0, page: 1, limit: 50, totalPages: 0 },
     });
   });
 
@@ -106,5 +122,40 @@ describe('Fiacao de rotas — Plano Mestre de Producao', () => {
     // O guard tem de barrar ANTES de montar a página: consultar o plano e só
     // depois esconder a tela vazaria dado para quem não pode vê-lo.
     expect(mockedMasterProduction.listMasterPlans).not.toHaveBeenCalled();
+  });
+});
+
+describe('Fiação de rotas — Estrutura de Produto (BOM)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockedDashboard.getDashboardHandoffs.mockResolvedValue({} as never);
+    mockedBom.listBoms.mockResolvedValue({
+      success: true,
+      data: [],
+      pagination: { total: 0, page: 1, limit: 20, totalPages: 0 },
+    });
+    mockedProducts.listProducts.mockResolvedValue({
+      success: true,
+      data: [],
+      pagination: { total: 0, page: 1, limit: 50, totalPages: 0 },
+    });
+  });
+
+  it('o módulo bom libera a rota de BOM, mesmo sem o módulo producao', async () => {
+    permissionsMock.current = { bom: 'operate' };
+
+    renderAt('/production/bom');
+
+    expect(await screen.findByRole('heading', { name: /Estrutura de produto \(BOM\)/i })).toBeInTheDocument();
+    expect(mockedBom.listBoms).toHaveBeenCalled();
+  });
+
+  it('o módulo producao não libera a rota de BOM sem a permissão bom', async () => {
+    permissionsMock.current = { producao: 'operate' };
+
+    renderAt('/production/bom');
+
+    expect(await screen.findByRole('heading', { name: /Acesso negado/i })).toBeInTheDocument();
+    expect(mockedBom.listBoms).not.toHaveBeenCalled();
   });
 });

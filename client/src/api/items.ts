@@ -93,7 +93,6 @@ export interface CreateItemInput {
   descricao: string;
   tipo: ItemType;
   unidade: string;
-  estoque_atual?: number;
   estoque_seguranca?: number;
   lote_minimo?: number;
   lead_time_dias?: number;
@@ -150,44 +149,5 @@ export async function updateItem(id: string, input: UpdateItemInput) {
  */
 export async function deactivateItem(id: string) {
   const { data } = await httpClient.patch<ItemResponse<Item>>(`/api/items/${id}/inactivate`);
-  return data.data;
-}
-
-/** Ligação de estrutura (BOM do item mestre — `POST /api/items/:id/estrutura`). */
-export interface CreateItemStructureInput {
-  item_componente_id: string;
-  quantidade: number;
-  perda_percentual?: number;
-  nivel?: number;
-}
-
-/** `POST /api/items/:id/estrutura` — cria uma ligação de estrutura (componente do item pai `id`). */
-export async function createItemStructure(itemPaiId: string, input: CreateItemStructureInput) {
-  const { data } = await httpClient.post<ItemResponse<unknown>>(`/api/items/${itemPaiId}/estrutura`, input);
-  return data.data;
-}
-
-/** Linha da explosão de estrutura (`GET /api/items/:id/estrutura/explode`). */
-export interface ExplodedStructureEntry {
-  item_id: string;
-  codigo: string | null;
-  descricao: string | null;
-  quantidade_bruta: number;
-  nivel: number;
-  data_necessidade: string;
-}
-
-/**
- * `GET /api/items/:id/estrutura/explode?quantity=&due_date=` — explode a
- * estrutura ativa do item para a quantidade informada (agregada por nível).
- * Não existe um `GET` de listagem "rasa" (1 nível) da estrutura — este é o
- * único jeito real de "ver" a BOM cadastrada de um item, além de cadastrar
- * uma ligação nova via `createItemStructure`.
- */
-export async function explodeItemStructure(itemId: string, params: { quantity: number; due_date?: string }) {
-  const { data } = await httpClient.get<ItemResponse<ExplodedStructureEntry[]>>(
-    `/api/items/${itemId}/estrutura/explode`,
-    { params },
-  );
   return data.data;
 }

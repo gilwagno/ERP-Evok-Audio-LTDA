@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Plus, Trash2, GitBranch } from 'lucide-react';
+import { Plus, Trash2, GitBranch, Search } from 'lucide-react';
 
 import * as bomApi from '@/api/bom';
 import * as productsApi from '@/api/products';
@@ -31,6 +31,13 @@ const bomSchema = z.object({
 
 type BomFormData = z.infer<typeof bomSchema>;
 
+const BOM_STATUS: Record<bomApi.BomStatus, { label: string; variant: 'success' | 'secondary' | 'warning' }> = {
+  active: { label: 'Ativa', variant: 'success' },
+  draft: { label: 'Rascunho', variant: 'warning' },
+  inactive: { label: 'Inativa', variant: 'secondary' },
+  superseded: { label: 'Substituída', variant: 'secondary' },
+};
+
 /** `FE4`: estrutura de produto (BOM) — criar e explodir. */
 export default function BomPage() {
   const { hasRole } = useAuth();
@@ -38,15 +45,29 @@ export default function BomPage() {
   const queryClient = useQueryClient();
   const [open, setOpen] = React.useState(false);
   const [formError, setFormError] = React.useState<string | null>(null);
+  const [productSearch, setProductSearch] = React.useState('');
+  const [debouncedProductSearch, setDebouncedProductSearch] = React.useState('');
   const [explodedBom, setExplodedBom] = React.useState<bomApi.Bom | null>(null);
   const [exploded, setExploded] = React.useState<bomApi.ExplodedComponent[] | null>(null);
+  const [explosionQuantity, setExplosionQuantity] = React.useState('1');
+  const [isExploding, setIsExploding] = React.useState(false);
+  const [explosionError, setExplosionError] = React.useState<string | null>(null);
   const [page, setPage] = React.useState(1);
+
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedProductSearch(productSearch.trim()), 300);
+    return () => window.clearTimeout(timer);
+  }, [productSearch]);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['boms', page],
     queryFn: () => bomApi.listBoms({ limit: 20, page }),
   });
-  const { data: products } = useQuery({ queryKey: ['products-all'], queryFn: () => productsApi.listProducts({ limit: 200 }) });
+  const { data: products, isLoading: isLoadingProducts } = useQuery({
+    queryKey: ['bom-products', debouncedProductSearch],
+    queryFn: () => productsApi.listProducts({ search: debouncedProductSearch || undefined, limit: 50 }),
+    enabled: open,
+  });
 
   const {
     register,
@@ -65,6 +86,7 @@ export default function BomPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['boms'] });
       setOpen(false);
+      setProductSearch('');
       reset({ product_id: undefined, items: [{ component_product_id: undefined, quantity: 1 }] } as never);
       setFormError(null);
     },
@@ -72,14 +94,31 @@ export default function BomPage() {
   });
 
   async function handleExplode(bom: bomApi.Bom) {
+    const quantity = Number(explosionQuantity);
+    if (!Number.isFinite(quantity) || quantity <= 0) {
+      setExplosionError('Informe uma quantidade maior que zero.');
+      return;
+    }
+
     setExplodedBom(bom);
+    setExploded(null);
+    setExplosionError(null);
+    setIsExploding(true);
     try {
-      const result = await bomApi.explodeBom(bom.id, 1);
+      const result = await bomApi.explodeBom(bom.id, quantity);
       setExploded(result.components);
     } catch (error) {
-      window.alert(extractApiErrorMessage(error, 'Não foi possível explodir a estrutura.'));
-      setExplodedBom(null);
+      setExplosionError(extractApiErrorMessage(error, 'Não foi possível explodir a estrutura.'));
+    } finally {
+      setIsExploding(false);
     }
+  }
+
+  function closeExplosion() {
+    setExplodedBom(null);
+    setExploded(null);
+    setExplosionError(null);
+    setIsExploding(false);
   }
 
   return (
@@ -95,7 +134,16 @@ export default function BomPage() {
           </div>
         </div>
         {canWrite && (
-          <Dialog open={open} onOpenChange={setOpen}>
+          <Dialog
+            open={open}
+            onOpenChange={(nextOpen) => {
+              setOpen(nextOpen);
+              if (!nextOpen) {
+                setProductSearch('');
+                setFormError(null);
+              }
+            }}
+          >
             <DialogTrigger asChild>
               <Button>
                 <Plus /> Nova estrutura
@@ -107,10 +155,24 @@ export default function BomPage() {
               </DialogHeader>
               <form className="flex flex-col gap-3" onSubmit={handleSubmit((values) => createMutation.mutate(values))} noValidate>
                 <div className="flex flex-col gap-1.5">
+                  <Label htmlFor="bom-product-search">Buscar produto</Label>
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      id="bom-product-search"
+                      className="pl-9"
+                      placeholder="Código ou nome do produto..."
+                      value={productSearch}
+                      onChange={(event) => setProductSearch(event.target.value)}
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground">A lista traz até 50 resultados da busca atual.</p>
+                </div>
+                <div className="flex flex-col gap-1.5">
                   <Label htmlFor="product_id">Produto acabado</Label>
-                  <SelectNative id="product_id" {...register('product_id')} defaultValue="">
+                  <SelectNative id="product_id" {...register('product_id')} defaultValue="" disabled={isLoadingProducts}>
                     <option value="" disabled>
-                      Selecione...
+                      {isLoadingProducts ? 'Buscando produtos...' : 'Selecione...'}
                     </option>
                     {products?.data.map((product) => (
                       <option key={product.id} value={product.id}>
@@ -126,9 +188,9 @@ export default function BomPage() {
                   {fields.map((field, index) => (
                     <div key={field.id} className="flex items-end gap-2">
                       <div className="flex-1">
-                        <SelectNative {...register(`items.${index}.component_product_id`)} defaultValue="">
+                        <SelectNative {...register(`items.${index}.component_product_id`)} defaultValue="" disabled={isLoadingProducts}>
                           <option value="" disabled>
-                            Componente...
+                            {isLoadingProducts ? 'Buscando produtos...' : 'Componente...'}
                           </option>
                           {products?.data.map((product) => (
                             <option key={product.id} value={product.id}>
@@ -138,7 +200,7 @@ export default function BomPage() {
                         </SelectNative>
                       </div>
                       <Input type="number" step="any" placeholder="Qtd." className="w-24" {...register(`items.${index}.quantity`)} />
-                      <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} disabled={fields.length === 1}>
+                      <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} disabled={fields.length === 1} aria-label="Remover componente">
                         <Trash2 className="size-4" />
                       </Button>
                     </div>
@@ -161,6 +223,22 @@ export default function BomPage() {
         )}
       </div>
 
+      <div className="flex flex-wrap items-end gap-2">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="explosion-quantity">Quantidade para explosão</Label>
+          <Input
+            id="explosion-quantity"
+            type="number"
+            min="0.000001"
+            step="any"
+            className="w-44"
+            value={explosionQuantity}
+            onChange={(event) => setExplosionQuantity(event.target.value)}
+          />
+        </div>
+        <p className="pb-2 text-xs text-muted-foreground">A quantidade é aplicada ao abrir a explosão de uma estrutura.</p>
+      </div>
+
       <Table>
         <TableHeader>
           <TableRow>
@@ -179,22 +257,23 @@ export default function BomPage() {
               </TableCell>
             </TableRow>
           )}
-          {data?.data.map((bom) => (
-            <TableRow key={bom.id} className="hover:bg-accent/50">
-              <TableCell>{bom.product?.name ?? bom.product_id}</TableCell>
-              <TableCell>{bom.revision ?? '-'}</TableCell>
-              <TableCell>
-                <Badge variant={bom.status === 'active' ? 'success' : 'secondary'}>
-                  {bom.status === 'active' ? 'Ativa' : 'Inativa'}
-                </Badge>
-              </TableCell>
-              <TableCell>
-                <Button size="sm" variant="outline" onClick={() => handleExplode(bom)}>
-                  Ver explosão
-                </Button>
-              </TableCell>
-            </TableRow>
-          ))}
+          {data?.data.map((bom) => {
+            const status = BOM_STATUS[bom.status];
+            return (
+              <TableRow key={bom.id} className="hover:bg-accent/50">
+                <TableCell>{bom.product?.name ?? bom.product_id}</TableCell>
+                <TableCell>{bom.revision ?? '-'}</TableCell>
+                <TableCell>
+                  <Badge variant={status.variant}>{status.label}</Badge>
+                </TableCell>
+                <TableCell>
+                  <Button size="sm" variant="outline" onClick={() => handleExplode(bom)}>
+                    Ver explosão
+                  </Button>
+                </TableCell>
+              </TableRow>
+            );
+          })}
           {!isLoading && !isError && data?.data.length === 0 && (
             <TableRow>
               <TableCell colSpan={4} className="text-center text-muted-foreground">
@@ -207,28 +286,25 @@ export default function BomPage() {
 
       <Pagination pagination={data?.pagination} onPageChange={setPage} />
 
-      <Dialog
-        open={Boolean(explodedBom)}
-        onOpenChange={(open) => {
-          if (!open) {
-            setExplodedBom(null);
-            setExploded(null);
-          }
-        }}
-      >
+      <Dialog open={Boolean(explodedBom)} onOpenChange={(nextOpen) => !nextOpen && closeExplosion()}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Explosão — {explodedBom?.product?.name}</DialogTitle>
           </DialogHeader>
-          <ul className="flex flex-col gap-1 text-sm">
-            {exploded?.map((component, index) => (
-              <li key={index} className="flex justify-between border-b py-1">
-                <span>{component.component_name ?? component.component_id}</span>
-                <span>{component.quantity}</span>
-              </li>
-            ))}
-            {exploded?.length === 0 && <li className="text-muted-foreground">Sem componentes.</li>}
-          </ul>
+          <p className="text-sm text-muted-foreground">Quantidade solicitada: {explosionQuantity}</p>
+          {isExploding && <p className="text-sm text-muted-foreground">Calculando explosão...</p>}
+          {explosionError && <p className="text-sm text-destructive">{explosionError}</p>}
+          {!isExploding && !explosionError && (
+            <ul className="flex flex-col gap-1 text-sm">
+              {exploded?.map((component) => (
+                <li key={component.component_id} className="flex justify-between border-b py-1">
+                  <span>{component.component_name ?? component.component_id}</span>
+                  <span>{component.quantity}</span>
+                </li>
+              ))}
+              {exploded?.length === 0 && <li className="text-muted-foreground">Sem componentes.</li>}
+            </ul>
+          )}
         </DialogContent>
       </Dialog>
     </div>
