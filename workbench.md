@@ -1,0 +1,40 @@
+# Gauntlet Loop — Cobertura de Teste do Frontend (workbench)
+
+Acompanhamento humano do loop descrito no prompt "Gauntlet Loop — Finalização do
+ERP-BOM". Ver `CLAUDE.md` seção "Gauntlet Loop" para o estado mínimo que
+sobrevive a compactação/nova sessão.
+
+Rubrica: 0-44 reprovado, 45 cumpriu o pedido (não é suficiente), 46 achou
+pendência mas não corrigiu (reprovado), 47 achou e corrigiu (aprovação
+mínima), 48-50 superou a expectativa.
+
+## Fila (ordem de prioridade)
+
+1. `financial/` — **aprovado (47/50)** — PR `test/financial`
+2. `hr/`
+3. `juridico/`
+4. `sales/`
+5. e2e vendas (`sales/`) + limpeza `DashboardPage.tsx`
+6. Pergunta humana: Assistente WhatsApp segue ativo? — **respondido: sim, continua ativo como backlog futuro, planejamento fica para depois deste loop. Nenhuma ação de código agora.**
+7. Demais 23 módulos, maior → menor por LOC, intercalando e2e de compras/financeiro/RH
+
+## Status por subtarefa
+
+| Módulo/subtarefa | Status | Nota | Achado + correção | Cobertura antes → depois | PR |
+|---|---|---|---|---|---|
+| financial/ | aprovado | 47/50 | Selects opcionais "Tipo de nota"/"Centro de custo" no valor padrão (`""`) faziam o zod rejeitar silenciosamente — "Nova conta a pagar" não chamava a API nem mostrava erro. Corrigido com `setValueAs` convertendo `""` → `undefined` antes do resolver. Confirmado pelo crítico: teste falha sem a correção, passa com ela. | 0% → 91,1% linha (agregado do módulo; `FinancialPage.tsx` isolado 86,8%) | branch `test/financial` push feita — abrir em https://github.com/gilwagno/ERP-Evok-Audio-LTDA/pull/new/test/financial |
+
+### Financial — notas do crítico para a próxima rodada (não bloqueiam a aprovação)
+- `updatePayableCostCenter`/`updateReceivableCostCenter` (reatribuição inline de centro de custo) mockados mas nunca exercitados/asseverados.
+- Caminhos de erro de `payMutation`/`receiveMutation` (`window.alert`) sem teste.
+- `@vitest/coverage-v8` não está declarado em `client/package.json` (resolve só transitivamente) e `coverage/` não está no `.gitignore` — resolver antes do gate de cobertura no CI (seção 5).
+
+## Notas
+
+- CoreTriad foi removido do repositório neste ciclo (pull `d532ae2`) — este
+  loop roda como iniciativa de engenharia comum, sem findings formais.
+- "Opus 4.8" do prompt original mapeado para **Opus 5** (modelo robusto
+  disponível neste ambiente).
+- Infraestrutura de CI/CD (Action, branch protection, Stryker) entra como
+  arquivos versionados primeiro; mudanças reais de settings do GitHub só
+  com confirmação explícita antes de aplicar.
